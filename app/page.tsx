@@ -6,7 +6,7 @@ import Image from "next/image";
 import Lenis from "lenis";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
-const VSL_ID = "LGyxic3d7yg";
+const VSL_ID = "mgEPakRqe3k";
 const WHATSAPP = "https://api.whatsapp.com/send/?phone=5514981450413&text=Ol%C3%A1%2C+tenho+d%C3%BAvidas+sobre+o+Curso+Arpejos+e+Escalas.&type=phone_number&app_absent=0";
 
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
@@ -453,20 +453,25 @@ export default function LandingPage() {
               O que os alunos dizem
             </h2>
           </FadeIn>
-          {/* Placeholder - será substituído por vídeos YouTube quando José enviar */}
           <div className="grid md:grid-cols-3 gap-5">
-            {[1, 2, 3].map((i) => (
-              <FadeIn key={i} delay={i * 0.1}>
+            {[
+              { id: "LGyxic3d7yg", label: "Alunos do curso" },
+              { id: "RKI9OOMT0So", label: "Aluno do curso" },
+              { id: "V80sziU7L2o", label: "Alunos do curso" },
+            ].map((video, i) => (
+              <FadeIn key={video.id} delay={i * 0.1}>
                 <div className="bg-[#161616] border border-[#2a2a2a] rounded-2xl overflow-hidden">
-                  <div className="aspect-video bg-[#1a1a1a] flex items-center justify-center">
-                    <div className="text-center text-[#555550]">
-                      <div className="text-4xl mb-2">▶</div>
-                      <div className="text-xs">Depoimento em vídeo</div>
-                      <div className="text-xs opacity-60 mt-1">em breve</div>
-                    </div>
+                  <div className="aspect-video">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${video.id}`}
+                      title="Depoimento de aluno"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
                   </div>
                   <div className="p-4">
-                    <div className="text-[#888880] text-xs">Aluno do curso</div>
+                    <div className="text-[#888880] text-xs">{video.label}</div>
                   </div>
                 </div>
               </FadeIn>
