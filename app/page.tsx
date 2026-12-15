@@ -135,17 +135,17 @@ export default function LandingPage() {
           </FadeIn>
           <div className="grid md:grid-cols-2 gap-4">
             {[
-              { emoji: "🎵", text: "A música muda de tom e você fica perdido" },
-              { emoji: "📋", text: "Precisa correr atrás da cifra enquanto toca, perdendo o ritmo" },
-              { emoji: "😰", text: "Se o cavaco improvisar, você congela" },
-              { emoji: "👂", text: "Sabe que deveria tocar de ouvido, mas na hora... branco total" },
-              { emoji: "😔", text: "Vê os outros tocando solto e pensa: por que eu não consigo?" },
-              { emoji: "🔄", text: "Memoriza posições novas mas esquece as antigas" },
-            ].map((item, i) => (
+              "A música muda de tom e você fica perdido",
+              "Precisa correr atrás da cifra enquanto toca, perdendo o ritmo",
+              "Se o cavaco improvisar, você congela",
+              "Sabe que deveria tocar de ouvido, mas na hora... branco total",
+              "Vê os outros tocando solto e pensa: por que eu não consigo?",
+              "Memoriza posições novas mas esquece as antigas",
+            ].map((text, i) => (
               <FadeIn key={i} delay={i * 0.08}>
-                <div className="bg-[#161616] border border-[#2a2a2a] rounded-xl p-4 flex gap-3 items-start">
-                  <span className="text-xl mt-0.5">{item.emoji}</span>
-                  <span className="text-[#c8c0b0] text-sm leading-relaxed">{item.text}</span>
+                <div className="bg-[#161616] border border-[#2a2a2a] rounded-2xl p-4 flex gap-3 items-start">
+                  <span className="text-[#d4a85360] mt-1 shrink-0">—</span>
+                  <span className="text-[#c8c0b0] text-sm leading-relaxed">{text}</span>
                 </div>
               </FadeIn>
             ))}
@@ -214,7 +214,7 @@ export default function LandingPage() {
               <div className="bg-[#0d1a08] border border-[#2a4a1a] rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-5">
                   <span className="text-2xl">✅</span>
-                  <span className="font-bold text-[#6adc40] text-lg">É pra você se:</span>
+                  <span className="font-bold text-[#68b845] text-lg">É pra você se:</span>
                 </div>
                 <ul className="space-y-3">
                   {[
@@ -327,7 +327,7 @@ export default function LandingPage() {
             <div className="bg-[#0d1a08] border border-[#2a4a1a] rounded-xl p-5 flex items-center justify-center gap-3 text-center">
               <span className="text-3xl">🏆</span>
               <div>
-                <p className="text-[#6adc40] font-bold text-lg">+500 alunos atendidos</p>
+                <p className="text-[#68b845] font-bold text-lg">+500 alunos atendidos</p>
                 <p className="text-[#888880] text-sm">Didática aprovada e resultado comprovado</p>
               </div>
             </div>
@@ -352,14 +352,9 @@ export default function LandingPage() {
               { title: "Improvisar nas baixarias", desc: "Quando você entende a lógica, consegue adaptar pra qualquer tom e contexto. Isso é liberdade musical." },
             ].map((item, i) => (
               <FadeIn key={i} delay={i * 0.1}>
-                <div className="bg-[#161616] border border-[#d4a85320] rounded-2xl p-6 h-full">
-                  <div className="flex gap-3 items-start">
-                    <div className="text-[#d4a853] text-xl font-black mt-0.5 shrink-0">→</div>
-                    <div>
-                      <h3 className="font-bold text-[#d4a853] mb-1 text-sm uppercase tracking-wide">{item.title}</h3>
-                      <p className="text-[#888880] text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
+                <div className="bg-[#161616] border border-[#d4a85320] border-l-2 border-l-[#d4a853] rounded-2xl p-6 h-full">
+                  <h3 className="font-bold text-[#e8e0d0] mb-2 text-base">{item.title}</h3>
+                  <p className="text-[#888880] text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </FadeIn>
             ))}
@@ -403,7 +398,7 @@ export default function LandingPage() {
                   <div className="text-xs text-[#d4a853] font-semibold uppercase tracking-wider mb-2">Bônus {b.num}</div>
                   <h3 className="font-bold text-lg text-[#e8e0d0] mb-3 pr-16">{b.title}</h3>
                   <p className="text-[#888880] text-sm leading-relaxed mb-4">{b.content}</p>
-                  <div className="text-[#6adc40] font-bold text-sm">GRÁTIS para você</div>
+                  <div className="text-[#68b845] font-bold text-sm">GRÁTIS para você</div>
                 </div>
               </FadeIn>
             ))}
@@ -429,7 +424,7 @@ export default function LandingPage() {
           <FadeIn>
             <div className="bg-[#161616] border border-[#d4a85340] rounded-3xl p-8 md:p-12 text-center shadow-2xl">
               <div className="inline-block bg-[#d4a85320] border border-[#d4a85340] rounded-full px-4 py-1 text-xs text-[#d4a853] font-semibold uppercase tracking-wider mb-6">
-                Esta oferta vai terminar em breve
+                Acesso imediato · Preço de lançamento
               </div>
               <div className="text-[#888880] text-sm mb-2 line-through">de R$791</div>
               <div className="text-5xl font-black text-[#d4a853] mb-1">R$397</div>
@@ -448,16 +443,16 @@ export default function LandingPage() {
       <section className="py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <FadeIn className="text-center mb-12">
-            <GoldLabel>Didática aprovada</GoldLabel>
+            <GoldLabel>Resultado real</GoldLabel>
             <h2 className="text-3xl md:text-4xl font-bold">
               O que os alunos dizem
             </h2>
           </FadeIn>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { id: "LGyxic3d7yg", label: "Alunos do curso" },
-              { id: "RKI9OOMT0So", label: "Aluno do curso" },
-              { id: "V80sziU7L2o", label: "Alunos do curso" },
+              { id: "LGyxic3d7yg", label: "Compilado de alunos" },
+              { id: "RKI9OOMT0So", label: "Aluno — Mentoria José Miranda" },
+              { id: "V80sziU7L2o", label: "Alunos — Mentoria José Miranda" },
             ].map((video, i) => (
               <FadeIn key={video.id} delay={i * 0.1}>
                 <div className="bg-[#161616] border border-[#2a2a2a] rounded-2xl overflow-hidden">
@@ -541,7 +536,7 @@ export default function LandingPage() {
           <FadeIn>
             <div className="bg-[#0d1a08] border-2 border-[#2a4a1a] rounded-3xl p-8 md:p-10 text-center">
               <div className="text-6xl mb-5">🛡️</div>
-              <p className="text-[#6adc40] font-black text-xl uppercase tracking-wide mb-4">
+              <p className="text-[#68b845] font-black text-xl uppercase tracking-wide mb-4">
                 Garantia de 30 dias — 100% de risco zero
               </p>
               <p className="text-[#888880] leading-relaxed mb-4">
@@ -630,7 +625,7 @@ function FaqItem({ question, answer, delay = 0 }: { question: string; answer: st
     <FadeIn delay={delay}>
       <details
         ref={ref}
-        className="group bg-[#161616] border border-[#2a2a2a] rounded-xl overflow-hidden cursor-pointer"
+        className="group bg-[#161616] border border-[#2a2a2a] rounded-2xl overflow-hidden cursor-pointer"
       >
         <summary className="flex items-center justify-between p-5 font-semibold text-[#e8e0d0] list-none">
           {question}
