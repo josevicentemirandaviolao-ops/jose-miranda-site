@@ -115,8 +115,8 @@ export default function LandingPage() {
         </motion.div>
 
         {/* Texto — lado esquerdo */}
-        <div className="relative z-30 max-w-7xl mx-auto px-6 md:px-12 min-h-screen flex items-center">
-          <div className="w-full md:w-[55%] pt-28 pb-24">
+        <div className="relative z-30 max-w-7xl mx-auto px-6 md:px-12 md:min-h-screen flex flex-col md:flex-row md:items-center">
+          <div className="w-full md:w-[55%] pt-28 md:pb-24 pb-6">
             <motion.div
               initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -133,6 +133,22 @@ export default function LandingPage() {
               <CtaButton size="lg" />
               <TrustBadges />
             </motion.div>
+          </div>
+
+          {/* Foto mobile — aparece abaixo do texto em telas pequenas */}
+          <div className="md:hidden relative w-full h-80 pb-8 overflow-hidden">
+            <div
+              className="absolute inset-0 z-[1] pointer-events-none"
+              style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212,168,83,0.18) 0%, transparent 70%)` }}
+            />
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0d0d0d] to-transparent z-[2]" />
+            <Image
+              src="/images/jose-hero.png"
+              alt="José Miranda tocando violão"
+              fill
+              className="object-cover object-[center_20%] z-[1]"
+              priority
+            />
           </div>
         </div>
       </section>
