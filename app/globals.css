@@ -42,24 +42,44 @@ h1, h2, h3, h4 {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
 
-/* CTA Button */
+/* CTA Button — shimmer */
+@keyframes shimmer-move {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
 .btn-cta {
   display: inline-block;
-  background: linear-gradient(135deg, #e8903a 0%, #c97020 100%);
+  background: linear-gradient(
+    110deg,
+    #b86010 0%,
+    #c97020 20%,
+    #e8903a 40%,
+    #f5aa60 50%,
+    #e8903a 60%,
+    #c97020 80%,
+    #b86010 100%
+  );
+  background-size: 300% 100%;
+  animation: shimmer-move 3s linear infinite;
   color: #fff;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  border-radius: 8px;
+  letter-spacing: 0.04em;
+  border-radius: 10px;
   text-align: center;
   cursor: pointer;
   border: none;
+  box-shadow:
+    0 4px 24px rgba(232, 144, 58, 0.30),
+    0 1px 0 rgba(255,255,255,0.08) inset;
   transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 24px #e8903a30;
 }
 
 .btn-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px #e8903a50;
+  box-shadow:
+    0 8px 40px rgba(232, 144, 58, 0.45),
+    0 1px 0 rgba(255,255,255,0.08) inset;
 }
 
 .btn-cta:active {
@@ -68,6 +88,6 @@ h1, h2, h3, h4 {
 
 /* Gold divider */
 .gold-line {
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4a85360, transparent);
 }
