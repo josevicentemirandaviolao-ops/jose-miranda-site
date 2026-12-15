@@ -24,7 +24,7 @@ export function BlurFade({
   blur = "8px",
 }: BlurFadeProps) {
   const ref = useRef(null);
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin as Parameters<typeof useInView>[1]["margin"] });
+  const inViewResult = useInView(ref, { once: true, margin: inViewMargin as `${number}px` });
   const isVisible = !inView || inViewResult;
 
   const variants: Variants = {
