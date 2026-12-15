@@ -81,40 +81,66 @@ export default function LandingPage() {
     <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
 
       {/* ── HERO ─────────────────────────────────────── */}
-      <section className="min-h-screen flex flex-col justify-center relative pt-16 pb-20 px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a1200] via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-5xl mx-auto w-full">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      <section className="relative min-h-screen overflow-hidden">
+        {/* Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1000] via-[#0d0d0d] to-[#0d0d0d] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0d0d0d] to-transparent pointer-events-none z-20" />
+        {/* Gradiente lateral: funde o texto com a foto */}
+        <div className="hidden md:block absolute top-0 bottom-0 left-[42%] w-48 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d80] to-transparent pointer-events-none z-20" />
 
+        {/* Foto — lado direito, absoluta, ocupa metade da tela */}
+        <motion.div
+          className="hidden md:block absolute right-0 top-0 bottom-0 w-[52%] z-10"
+          initial={{ opacity: 0, x: 80 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Image
+            src="/images/jose-hero.png"
+            alt="José Miranda tocando violão"
+            fill
+            className="object-cover object-[center_bottom]"
+            priority
+          />
+        </motion.div>
+
+        {/* Texto — lado esquerdo */}
+        <div className="relative z-30 max-w-7xl mx-auto px-6 md:px-12 min-h-screen flex items-center">
+          <div className="w-full md:w-[55%] pt-28 pb-24">
             <SlideIn from="left" delay={0.1}>
               <GoldLabel>Conservatório de Tatuí · +20 anos de ensino</GoldLabel>
-              <h1 className="text-4xl md:text-5xl font-bold leading-tight text-[#e8e0d0] mb-6">
+              <h1 className="text-4xl md:text-6xl lg:text-[5.5rem] font-bold leading-[1.0] text-[#e8e0d0] mb-6">
                 Mapeie os arpejos, escalas e cromatismos do{" "}
                 <span className="text-[#d4a853]">violão brasileiro</span>
               </h1>
-              <p className="text-[#888880] text-lg leading-relaxed mb-8">
+              <p className="text-[#888880] text-lg leading-relaxed mb-10 max-w-lg">
                 Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.
               </p>
               <CtaButton size="lg" />
               <TrustBadges />
             </SlideIn>
-
-            <SlideIn from="right" delay={0.2} className="relative">
-              <div className="relative rounded-2xl overflow-hidden aspect-video shadow-2xl ring-1 ring-[#d4a85330]">
-                <iframe
-                  src={`https://www.youtube.com/embed/${VSL_ID}`}
-                  title="Vídeo de vendas"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-              </div>
-              <p className="text-center text-xs text-[#555550] mt-3">
-                Assista ao vídeo e entenda o método
-              </p>
-            </SlideIn>
-
           </div>
+        </div>
+      </section>
+
+      {/* ── VSL ─────────────────────────────────────── */}
+      <section className="py-16 px-4 bg-[#0d0d0d]">
+        <div className="max-w-3xl mx-auto">
+          <FadeIn className="text-center mb-8">
+            <p className="text-[#888880] text-sm uppercase tracking-widest mb-2">Assista antes de decidir</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#e8e0d0]">Veja como o método funciona</h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="relative rounded-2xl overflow-hidden aspect-video shadow-2xl ring-1 ring-[#d4a85330]">
+              <iframe
+                src={`https://www.youtube.com/embed/${VSL_ID}`}
+                title="Vídeo de vendas"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          </FadeIn>
         </div>
       </section>
 
