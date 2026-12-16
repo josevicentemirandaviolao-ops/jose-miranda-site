@@ -498,19 +498,14 @@ export default function OpcoesBio() {
             background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)`
           }} />
 
-          {/* [VB] Linear baixo→cima-direita — reforça legibilidade do texto sem afetar rosto */}
+          {/* [VB] Linear idêntico ao VB — cobre o fundo quente da foto igual ao VB */}
           <div className="absolute inset-0 pointer-events-none" style={{
-            background: `linear-gradient(to top right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 15%, rgba(0,0,0,0.28) 32%, rgba(0,0,0,0.08) 50%, transparent 65%)`
+            background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)`
           }} />
 
           {/* [VB] Clareador do rosto — radial preciso só na pele */}
           <div className="absolute inset-0 pointer-events-none" style={{
             background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
-          }} />
-
-          {/* Apaga luz quente do fundo da foto (lado direito) */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `radial-gradient(ellipse 45% 50% at 72% 33%, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.40) 50%, transparent 100%)`
           }} />
 
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
