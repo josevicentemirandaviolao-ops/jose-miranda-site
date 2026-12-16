@@ -145,7 +145,7 @@ export default function OpcoesPergunta() {
               <span className="h-px w-8 bg-[#d4a853]" />
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">{PERGUNTA}</h2>
-            <p className="text-[#666] text-sm">Se sim, este método foi feito para você.</p>
+            <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>Se sim, este método foi feito para você.</p>
           </div>
         </section>
 
