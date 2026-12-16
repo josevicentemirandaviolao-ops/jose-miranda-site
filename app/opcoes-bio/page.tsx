@@ -485,30 +485,19 @@ export default function OpcoesBio() {
       </div>
       <div id="g5-vX">
         <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VX · Radial VA + Linear VB</div>
-        <section className="relative overflow-hidden" style={{
-          height: "115vh",
-          background: `radial-gradient(ellipse 350% 280% at -5% 115%, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.90) 15%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.52) 45%, rgba(0,0,0,0.30) 60%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0.03) 87%, transparent 95%), #080808`
-        }}>
-          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+        <section className="relative overflow-hidden bg-black" style={{ height: "115vh", isolation: "isolate" }}>
 
-          {/* Vinheta borda */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)`
+          {/* Gradiente ATRÁS da foto — rosto claro, tudo ao redor escuro */}
+          <div className="absolute inset-0" style={{
+            background: `radial-gradient(ellipse 60% 70% at 57% 23%, #c8c8c8 0%, #707070 32%, #202020 60%, #000000 85%)`
           }} />
 
-          {/* Linear VB para legibilidade do texto */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)`
-          }} />
+          {/* Foto multiplica contra o gradiente atrás — rosto preservado, bordas escurecem */}
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" style={{ mixBlendMode: "multiply" }} />
 
-          {/* Escurece lado direito — apaga luz do palco que vem da direita na foto */}
+          {/* Linear VB para texto legível */}
           <div className="absolute inset-0 pointer-events-none" style={{
-            background: `linear-gradient(to left, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.35) 20%, rgba(0,0,0,0.08) 42%, transparent 58%)`
-          }} />
-
-          {/* Clareador do rosto */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
+            background: `linear-gradient(to top right, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.12) 55%, transparent 70%)`
           }} />
 
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
