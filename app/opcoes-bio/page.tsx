@@ -345,18 +345,32 @@ export default function OpcoesBio() {
         </p>
       </div>
 
-      {/* V1: texto levemente acima, fundo escuro */}
+      {/* V1 refinado: texto no pescoço, gradiente escuro-para-claro de baixo para cima */}
       <div id="g5-v1">
-        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V1 · Texto +3cm acima · fundo escuro médio</div>
-        <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V1 refinado · Texto começa no pescoço · escuro embaixo, claro na direção do rosto</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          {/* Foto — rosto no topo */}
           <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
-          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
-          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 70% 65% at 8% 90%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.70) 45%, transparent 100%)` }} />
-          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
-          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)` }} />
-          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+
+          {/* Vinheta sutil nas bordas laterais e topo */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+
+          {/* Gradiente principal: escuro embaixo, claro subindo em direção ao rosto
+              — centro do radial na parte inferior-esquerda, fade natural para cima */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 90% 65% at 28% 110%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.80) 28%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.10) 70%, transparent 100%)`
+          }} />
+
+          {/* Fundo sólido só na borda inferior (transição para próxima seção) */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+
+          {/* Warm glow no rosto */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
+
+          {/* Texto — começa na metade do pescoço (~52% do topo) */}
+          <div className="absolute left-0 z-10 px-8 md:px-16 max-w-xl" style={{ top: "52%" }}>
             <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
             {BIO_TEXT}
             <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-8 bg-[#d4a85350]" />
