@@ -125,20 +125,120 @@ function BioD({ n }: { n: number }) {
   );
 }
 
+/* ─── Layout E — Reverso: foto ESQUERDA, texto direita, sem moldura ─────── */
+function BioE({ n }: { n: number }) {
+  return (
+    <section className="relative min-h-[80vh] overflow-hidden bg-[#0d0d0d] flex items-center">
+      {/* Foto esquerda */}
+      <div className="hidden md:block absolute left-0 top-0 bottom-0 w-[48%]">
+        <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[center_top]" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#0d0d0d] via-[#0d0d0d40] to-transparent" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 70% 60% at 52% 42%, rgba(212,168,83,0.14) 0%, transparent 70%)` }} />
+      </div>
+      {/* Foto mobile */}
+      <div className="md:hidden relative w-full h-64">
+        <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[center_top]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
+      </div>
+      {/* Texto direita */}
+      <div className="relative z-10 w-full md:w-[55%] md:ml-auto px-8 md:px-16 py-16">
+        <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-4">Quem criou este método</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#e8e0d0] mb-6">José Miranda</h2>
+          {BIO_TEXT}
+          <div className="mt-6 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#d4a85350]" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Layout F — Faixa: foto panorâmica no topo, texto emerge embaixo ───── */
+function BioF({ n }: { n: number }) {
+  return (
+    <section className="relative overflow-hidden bg-[#0a0800]">
+      {/* Foto — faixa panorâmica */}
+      <div className="relative w-full" style={{ height: "55vh" }}>
+        <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[center_15%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0800] via-transparent to-[#0a0800]" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0a0800] to-transparent" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 55% 55% at 50% 38%, rgba(212,168,83,0.16) 0%, transparent 65%)` }} />
+        {/* Nome sobreposto na foto */}
+        <div className="absolute bottom-8 left-0 right-0 text-center z-10">
+          <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-2">Quem criou este método</p>
+          <h2 className="text-5xl md:text-7xl font-bold text-white leading-none">José Miranda</h2>
+        </div>
+      </div>
+      {/* Texto abaixo */}
+      <div className="relative z-10 max-w-2xl mx-auto px-6 py-12 text-center">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="inline-flex items-center gap-2 border border-[#d4a85340] rounded-full px-4 py-1.5 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853]" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+          </div>
+          {BIO_TEXT}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Layout G — Grande: foto ocupa largura total, texto no canto esq. ──── */
+/* Rosto visível — gradiente só na parte inferior e lateral esquerda */
+function BioG({ n }: { n: number }) {
+  return (
+    <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+      {/* Foto full-width */}
+      <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[60%_15%]" />
+      {/* Gradiente — preserva rosto, escurece lado esquerdo e inferior */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#000000dd] via-[#00000066] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#080808] to-transparent" />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 50% 60% at 62% 40%, rgba(212,168,83,0.12) 0%, transparent 65%)` }} />
+      {/* Texto — canto esquerdo inferior */}
+      <div className="absolute bottom-0 left-0 z-10 p-8 md:p-16 max-w-xl">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+          {BIO_TEXT}
+          <div className="mt-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#d4a85350]" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Página ─────────────────────────────────────────────────────────────── */
 export default function OpcoesBio() {
   return (
     <div className="bg-[#0d0d0d]">
 
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex flex-wrap justify-center gap-x-4 gap-y-1 py-2 px-4 bg-black/95 backdrop-blur text-[10px] tracking-widest uppercase">
+      <nav className="fixed top-0 left-0 right-0 z-50 flex flex-wrap justify-center gap-x-3 gap-y-1 py-2 px-4 bg-black/95 backdrop-blur text-[10px] tracking-widest uppercase">
         <span className="text-[#d4a853]">B:</span>
         {FOTOS.map((f, i) => (
           <a key={`nb${f.n}`} href={`#b-${f.n}`} className="text-[#555] hover:text-white transition-colors">B{i + 1}</a>
         ))}
-        <span className="text-[#d4a853] ml-3">D:</span>
+        <span className="text-[#d4a853] ml-2">D:</span>
         {FOTOS.map((f, i) => (
           <a key={`nd${f.n}`} href={`#d-${f.n}`} className="text-[#555] hover:text-white transition-colors">D{i + 1}</a>
+        ))}
+        <span className="text-[#d4a853] ml-2">E:</span>
+        {FOTOS.map((f, i) => (
+          <a key={`ne${f.n}`} href={`#e-${f.n}`} className="text-[#555] hover:text-white transition-colors">E{i + 1}</a>
+        ))}
+        <span className="text-[#d4a853] ml-2">F:</span>
+        {FOTOS.map((f, i) => (
+          <a key={`nf${f.n}`} href={`#f-${f.n}`} className="text-[#555] hover:text-white transition-colors">F{i + 1}</a>
+        ))}
+        <span className="text-[#d4a853] ml-2">G:</span>
+        {FOTOS.map((f, i) => (
+          <a key={`ng${f.n}`} href={`#g-${f.n}`} className="text-[#555] hover:text-white transition-colors">G{i + 1}</a>
         ))}
       </nav>
 
@@ -169,6 +269,45 @@ export default function OpcoesBio() {
         <div key={`d${f.n}`} id={`d-${f.n}`}>
           <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">D{i + 1} · {f.label}</div>
           <BioD n={f.n} />
+        </div>
+      ))}
+
+      {/* ── E ── */}
+      <div className="px-6 pt-6 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          Layout E — Reverso · foto esquerda, texto direita (sem moldura)
+        </p>
+      </div>
+      {FOTOS.map((f, i) => (
+        <div key={`e${f.n}`} id={`e-${f.n}`}>
+          <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">E{i + 1} · {f.label}</div>
+          <BioE n={f.n} />
+        </div>
+      ))}
+
+      {/* ── F ── */}
+      <div className="px-6 pt-6 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          Layout F — Faixa · foto panorâmica no topo, nome sobreposto, texto abaixo
+        </p>
+      </div>
+      {FOTOS.map((f, i) => (
+        <div key={`f${f.n}`} id={`f-${f.n}`}>
+          <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">F{i + 1} · {f.label}</div>
+          <BioF n={f.n} />
+        </div>
+      ))}
+
+      {/* ── G ── */}
+      <div className="px-6 pt-6 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          Layout G — Grande · foto full-width, rosto visível, texto no canto inferior esquerdo
+        </p>
+      </div>
+      {FOTOS.map((f, i) => (
+        <div key={`g${f.n}`} id={`g-${f.n}`}>
+          <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">G{i + 1} · {f.label}</div>
+          <BioG n={f.n} />
         </div>
       ))}
 
