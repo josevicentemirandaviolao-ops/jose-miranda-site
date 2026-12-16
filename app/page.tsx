@@ -72,7 +72,7 @@ export default function LandingPage() {
       <section className="relative min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
         <div className="relative w-full" style={{ height: "65vh" }}>
           <Image
-            src="/images/ze-foto-6.webp"
+            src="/images/ze-capa.webp"
             alt="José Miranda"
             fill
             className="object-cover object-[center_15%]"
