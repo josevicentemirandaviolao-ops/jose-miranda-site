@@ -508,11 +508,6 @@ export default function OpcoesBio() {
             background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
           }} />
 
-          {/* Warm spotlight */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.13) 0%, transparent 65%)`
-          }} />
-
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
 
           {/* Texto na posição do VB */}
