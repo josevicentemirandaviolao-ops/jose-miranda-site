@@ -508,6 +508,11 @@ export default function OpcoesBio() {
             background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
           }} />
 
+          {/* Apaga luz quente do fundo da foto (lado direito) */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 45% 50% at 72% 33%, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.40) 50%, transparent 100%)`
+          }} />
+
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
 
           {/* Texto na posição do VB */}
