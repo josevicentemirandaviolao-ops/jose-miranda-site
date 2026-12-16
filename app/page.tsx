@@ -318,26 +318,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── 7 STRINGS DOUBT ───────────────────────────── */}
-      <section className="py-20 px-4">
-        <div className="max-w-2xl mx-auto">
-          <BlurFade inView>
-            <div className="bg-[#141414] border border-[#d4a85330] rounded-2xl p-8 md:p-10"
-              style={{ boxShadow: "0 0 40px rgba(212,168,83,0.05)" }}
-            >
-              <p className="text-[#d4a853] text-xs font-bold uppercase tracking-[0.2em] mb-4">A maior dúvida que recebo</p>
-              <h3 className="text-2xl md:text-3xl font-bold mb-6">
-                Preciso ter um violão 7 cordas?
-              </h3>
-              <div className="text-5xl font-black text-[#d4a853] mb-5 tracking-tight">NÃO.</div>
-              <p className="text-[#888880] leading-relaxed mb-4">
-                O violão 7 cordas não é a ferramenta — é a <strong className="text-[#e8e0d0]">linguagem</strong> que importa. Uma forma de pensar, de construir a harmonia, de entender como os acordes se movem.
-              </p>
-              <p className="text-[#888880] leading-relaxed">
-                Você aprende <strong className="text-[#e8e0d0]">toda essa linguagem</strong> num violão de 6 cordas. Quando (se) quiser comprar o 7 depois, vai tocar naturalmente. 6 cordas é mais que suficiente.
-              </p>
-            </div>
-          </BlurFade>
+      {/* ── 7 STRINGS DOUBT — layout D2 cinematográfico ── */}
+      <section className="relative bg-[#060606] overflow-hidden min-h-[85vh] flex items-center justify-center">
+        <div className="absolute inset-0" style={{ filter: "brightness(0.55) contrast(1.2) saturate(0.6)" }}>
+          <Image src="/images/ze-pergunta-2.webp" alt="José Miranda" fill className="object-contain object-center" />
+        </div>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 25%, rgba(6,6,6,0.6) 55%, rgba(6,6,6,0.95) 85%)" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, #060606 0%, transparent 20%, transparent 65%, #060606 100%)" }} />
+        <div className="relative z-10 text-center px-8 max-w-2xl">
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <span className="h-px w-8 bg-[#d4a853]" />
+            <span className="text-[11px] tracking-[0.3em] uppercase text-[#d4a853]">Para quem toca violão</span>
+            <span className="h-px w-8 bg-[#d4a853]" />
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">
+            Você já tentou aprender arpejos e escalas no violão de 7 cordas e travou?
+          </h2>
+          <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>Se sim, este método foi feito para você.</p>
         </div>
       </section>
 
@@ -556,74 +553,36 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── BIO ───────────────────────────────────────── */}
-      <section className="py-24 px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-[1fr_1.1fr] gap-12 items-center">
-
-            {/* Foto editorial — com glow de palco */}
-            <BlurFade delay={0.1} inView>
-              <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-[#111111]">
-                {/* Spotlight atrás do José */}
-                <div
-                  className="absolute inset-0 z-[1]"
-                  style={{
-                    background: `radial-gradient(ellipse 80% 65% at 50% 65%,
-                      rgba(212, 168, 83, 0.18) 0%,
-                      rgba(212, 168, 83, 0.06) 50%,
-                      transparent 75%
-                    )`,
-                  }}
-                />
-                <Image
-                  src="/images/jose-bio.png"
-                  alt="José Miranda"
-                  fill
-                  className="object-contain object-bottom z-[2]"
-                />
-                {/* Badge */}
-                <div className="absolute bottom-0 left-0 right-0 z-[3] p-4">
-                  <div className="bg-black/70 backdrop-blur-sm rounded-xl p-3 text-center border border-[#d4a85320]">
-                    <p className="text-[10px] text-[#d4a853] font-bold uppercase tracking-[0.2em]">Diplomado em Choro</p>
-                    <p className="text-[10px] text-[#555550] mt-0.5">Conservatório de Tatuí/SP</p>
-                  </div>
-                </div>
-              </div>
-            </BlurFade>
-
-            {/* Texto bio */}
-            <BlurFade delay={0.2} inView>
-              <GoldLabel>Quem criou este método</GoldLabel>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                José Miranda
-              </h2>
-              <div className="space-y-4 text-[#888880] leading-relaxed">
-                <p>
-                  Violonista, compositor e professor diplomado em Choro pelo{" "}
-                  <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, uma das maiores referências de música brasileira do país.
-                </p>
-                <p>
-                  Com mais de <strong className="text-[#e8e0d0]">20 anos de experiência</strong> e quase{" "}
-                  <strong className="text-[#e8e0d0]">100 mil seguidores no YouTube</strong>, José já tocou em diversos países e é reconhecido pela precisão técnica e didática cristalina.
-                </p>
-                <p>
-                  Seus alunos elogiam consistentemente a clareza dos materiais e a qualidade do ensino — exatamente o que você vai receber neste curso.
-                </p>
-              </div>
-              <div className="flex gap-8 mt-10">
-                {[
-                  { num: "+20", label: "anos ensinando" },
-                  { num: "100k", label: "seguidores" },
-                  { num: "+500", label: "alunos" },
-                ].map((stat) => (
-                  <div key={stat.num} className="text-center">
-                    <div className="text-2xl font-black text-[#d4a853] tracking-tight">{stat.num}</div>
-                    <div className="text-xs text-[#555550] mt-1 uppercase tracking-widest">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </BlurFade>
-
+      {/* ── BIO — layout VX cinematográfico ──────────── */}
+      <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+        <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+        {/* Vinheta borda */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+        {/* Radial VA do canto */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)` }} />
+        {/* Linear VB */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)` }} />
+        {/* Backlight sutil atrás de José */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 36%, rgba(212,168,83,0.10) 0%, transparent 70%)` }} />
+        {/* Clareador rosto — posicionado via editor interativo */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 8% 24% at 35.1% 29.4%, rgba(255,230,190,0.10) 0%, rgba(255,230,190,0.03) 60%, transparent 100%)` }} />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+        <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+          <p className="text-[#b0a890] leading-relaxed mb-4">
+            Violonista, compositor e professor diplomado pelo{" "}
+            <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, uma das maiores escolas de música clássica brasileira do país.
+          </p>
+          <p className="text-[#b0a890] leading-relaxed mb-4">
+            Com mais de <strong className="text-[#e8e0d0]">20 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube, José tocou em rodas de choro, sambas e palcos por todo o Brasil.
+          </p>
+          <p className="text-[#b0a890] leading-relaxed">
+            Seus alunos elogiam consistentemente a qualidade do ensino — a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.
+          </p>
+          <div className="mt-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#d4a85350]" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
           </div>
         </div>
       </section>
