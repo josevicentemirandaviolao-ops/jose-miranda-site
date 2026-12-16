@@ -1,0 +1,177 @@
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+
+// Fotos disponíveis (sem a ze-foto-3 que vai para a capa)
+const FOTOS = [
+  { n: 2, label: "Sorrindo tocando · camisa azul floral · olhando pra câmera" },
+  { n: 4, label: "Tocando · camisa branca · olhando pro violão" },
+  { n: 5, label: "Tocando · camisa floral preta · olhando pro violão" },
+  { n: 6, label: "Sorrindo · camisa branca · olhando pra câmera" },
+  { n: 7, label: "Rindo tocando · camisa azul floral · olhando pra câmera" },
+  { n: 8, label: "Sorrindo tocando · camisa azul clara · olhando pra câmera" },
+];
+
+const BIO_TEXT = (
+  <>
+    <p className="text-[#b0a890] leading-relaxed mb-4">
+      Violonista, compositor e professor diplomado pelo{" "}
+      <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, uma das maiores escolas de música clássica brasileira do país.
+    </p>
+    <p className="text-[#b0a890] leading-relaxed mb-4">
+      Com mais de <strong className="text-[#e8e0d0]">20 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube, José tocou em rodas de choro, sambas e palcos por todo o Brasil.
+    </p>
+    <p className="text-[#b0a890] leading-relaxed">
+      Seus alunos elogiam consistentemente a qualidade do ensino — a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.
+    </p>
+  </>
+);
+
+/* ─── Layout B aplicado à bio ───────────────────────────────────────────── */
+/* Foto à direita ocupando 50%, texto à esquerda com credenciais */
+function BioB({ n }: { n: number }) {
+  return (
+    <section className="relative min-h-[80vh] overflow-hidden bg-[#0d0d0d] flex items-center">
+      {/* Foto direita */}
+      <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[50%]">
+        <Image
+          src={`/images/ze-foto-${n}.webp`}
+          alt="José Miranda"
+          fill
+          className="object-cover object-[center_top]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d50] to-transparent" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: `radial-gradient(ellipse 70% 60% at 48% 42%, rgba(212,168,83,0.14) 0%, transparent 70%)` }}
+        />
+      </div>
+
+      {/* Foto mobile */}
+      <div className="md:hidden relative w-full h-64">
+        <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[center_top]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
+      </div>
+
+      {/* Texto esquerda */}
+      <div className="relative z-10 w-full md:w-[55%] px-8 md:px-16 py-16">
+        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+          {/* Badge credencial */}
+          <div className="inline-flex items-center gap-2 border border-[#d4a85340] rounded-full px-4 py-1.5 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853]" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#e8e0d0] mb-6">José Miranda</h2>
+          {BIO_TEXT}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Layout D — Editorial íntimo ───────────────────────────────────────── */
+/* Foto em moldura portrait à esquerda, texto à direita com tipografia grande */
+function BioD({ n }: { n: number }) {
+  return (
+    <section className="relative overflow-hidden bg-[#0d0d0d] py-20 px-6 md:px-16">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+
+        {/* Foto — moldura portrait */}
+        <motion.div
+          className="relative w-full md:w-[38%] flex-shrink-0"
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Spotlight atrás */}
+          <div
+            className="absolute -inset-8 pointer-events-none"
+            style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212,168,83,0.12) 0%, transparent 70%)` }}
+          />
+          {/* Moldura */}
+          <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-[#d4a85318]">
+            <Image
+              src={`/images/ze-foto-${n}.webp`}
+              alt="José Miranda"
+              fill
+              className="object-cover object-[center_top]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d80] via-transparent to-transparent" />
+          </div>
+          {/* Nome sobreposto na moldura */}
+          <div className="absolute bottom-4 left-4 right-4">
+            <p className="text-[9px] tracking-[0.25em] uppercase text-[#d4a853] mb-1">Diplomado em Choro</p>
+            <p className="text-white font-bold text-lg">José Miranda</p>
+          </div>
+        </motion.div>
+
+        {/* Texto */}
+        <motion.div
+          className="flex-1"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-4">Quem criou este método</p>
+          <h2 className="text-5xl md:text-6xl font-bold text-[#e8e0d0] leading-[1.0] mb-8">
+            José<br />Miranda
+          </h2>
+          {BIO_TEXT}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Página ─────────────────────────────────────────────────────────────── */
+export default function OpcoesBio() {
+  return (
+    <div className="bg-[#0d0d0d]">
+
+      {/* Nav */}
+      <nav className="fixed top-0 left-0 right-0 z-50 flex flex-wrap justify-center gap-x-4 gap-y-1 py-2 px-4 bg-black/95 backdrop-blur text-[10px] tracking-widest uppercase">
+        <span className="text-[#d4a853]">B:</span>
+        {FOTOS.map((f, i) => (
+          <a key={`nb${f.n}`} href={`#b-${f.n}`} className="text-[#555] hover:text-white transition-colors">B{i + 1}</a>
+        ))}
+        <span className="text-[#d4a853] ml-3">D:</span>
+        {FOTOS.map((f, i) => (
+          <a key={`nd${f.n}`} href={`#d-${f.n}`} className="text-[#555] hover:text-white transition-colors">D{i + 1}</a>
+        ))}
+      </nav>
+
+      <div className="pt-12 pb-4 text-center">
+        <p className="text-[#444] text-[10px] tracking-widest uppercase">seção bio · 12 combinações · escolha e me avisa</p>
+      </div>
+
+      {/* ── B ── */}
+      <div className="px-6 pt-2 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          Layout B — Cinematográfica · foto direita 50%, texto esquerda
+        </p>
+      </div>
+      {FOTOS.map((f, i) => (
+        <div key={`b${f.n}`} id={`b-${f.n}`}>
+          <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">B{i + 1} · {f.label}</div>
+          <BioB n={f.n} />
+        </div>
+      ))}
+
+      {/* ── D ── */}
+      <div className="px-6 pt-6 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          Layout D — Editorial íntimo · moldura portrait à esquerda, texto à direita
+        </p>
+      </div>
+      {FOTOS.map((f, i) => (
+        <div key={`d${f.n}`} id={`d-${f.n}`}>
+          <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">D{i + 1} · {f.label}</div>
+          <BioD n={f.n} />
+        </div>
+      ))}
+
+    </div>
+  );
+}
