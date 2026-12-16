@@ -187,17 +187,40 @@ function BioF({ n }: { n: number }) {
 }
 
 /* ─── Layout G — Grande: foto ocupa largura total, texto no canto esq. ──── */
-/* Rosto visível — gradiente só na parte inferior e lateral esquerda */
 function BioG({ n }: { n: number }) {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#080808]">
-      {/* Foto full-width */}
-      <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[60%_15%]" />
-      {/* Gradiente — preserva rosto, escurece lado esquerdo e inferior */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#000000dd] via-[#00000066] to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#080808] to-transparent" />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 50% 60% at 62% 40%, rgba(212,168,83,0.12) 0%, transparent 65%)` }} />
-      {/* Texto — canto esquerdo inferior */}
+      {/* Foto full-width — rosto posicionado no centro-direita */}
+      <Image src={`/images/ze-foto-${n}.webp`} alt="José Miranda" fill className="object-cover object-[62%_top]" />
+
+      {/* Vinheta nas bordas apenas — NÃO cobre o rosto */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)`,
+        }}
+      />
+
+      {/* Escuro APENAS atrás do bloco de texto — canto inferior esquerdo */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse 65% 60% at 10% 95%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 50%, transparent 100%)`,
+        }}
+      />
+
+      {/* Fundo inferior para fundir com a próxima seção */}
+      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+
+      {/* Warm spotlight no rosto — centro-direita */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)`,
+        }}
+      />
+
+      {/* Texto — canto inferior esquerdo */}
       <div className="absolute bottom-0 left-0 z-10 p-8 md:p-16 max-w-xl">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
