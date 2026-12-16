@@ -485,7 +485,10 @@ export default function OpcoesBio() {
       </div>
       <div id="g5-vX">
         <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VX · Radial VA + Linear VB</div>
-        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+        <section className="relative overflow-hidden" style={{
+          height: "115vh",
+          background: `radial-gradient(ellipse 350% 280% at -5% 115%, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.90) 15%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.52) 45%, rgba(0,0,0,0.30) 60%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0.03) 87%, transparent 95%), #080808`
+        }}>
           <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
 
           {/* Vinheta borda */}
@@ -493,17 +496,17 @@ export default function OpcoesBio() {
             background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)`
           }} />
 
-          {/* [VA] Radial do canto inferior-esq — fundo do site e área do rosto */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)`
-          }} />
-
-          {/* [VB] Linear idêntico ao VB — cobre o fundo quente da foto igual ao VB */}
+          {/* Linear VB para legibilidade do texto */}
           <div className="absolute inset-0 pointer-events-none" style={{
             background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)`
           }} />
 
-          {/* [VB] Clareador do rosto — radial preciso só na pele */}
+          {/* Escurece lado direito — apaga luz do palco que vem da direita na foto */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `linear-gradient(to left, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.35) 20%, rgba(0,0,0,0.08) 42%, transparent 58%)`
+          }} />
+
+          {/* Clareador do rosto */}
           <div className="absolute inset-0 pointer-events-none" style={{
             background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
           }} />
