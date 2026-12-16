@@ -270,6 +270,7 @@ export default function OpcoesBio() {
         {["A","B","C"].map(v => (
           <a key={`va${v}`} href={`#g5-v${v}`} className="text-[#f0a000] hover:text-white transition-colors font-semibold">V{v}</a>
         ))}
+        <a href="#g5-vX" className="text-[#00e5ff] hover:text-white transition-colors font-bold ml-1">VX</a>
         <span className="text-white ml-3">🖤</span>
         {[1,2,3].map(v => (
           <a key={`cp${v}`} href={`#g5-cp${v}`} className="text-white hover:text-[#d4a853] transition-colors font-semibold">CP{v}</a>
@@ -467,6 +468,57 @@ export default function OpcoesBio() {
           <div className="absolute bottom-20 left-0 z-10 p-8 md:p-16 max-w-xl">
             <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
             <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ── VX — Híbrido: radial VA (rosto/fundo) + linear VB (texto) ── */}
+      <div className="px-6 pt-8 mb-1">
+        <p className="text-[#00e5ff] text-[10px] tracking-widest uppercase border-b border-[#00e5ff30] pb-2">
+          VX · Híbrido: fundo/rosto do VA + sombreamento do texto do VB
+        </p>
+      </div>
+      <div id="g5-vX">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VX · Radial VA + Linear VB</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+
+          {/* Vinheta borda */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)`
+          }} />
+
+          {/* [VA] Radial do canto inferior-esq — fundo do site e área do rosto */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)`
+          }} />
+
+          {/* [VB] Linear baixo→cima-direita — reforça legibilidade do texto sem afetar rosto */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `linear-gradient(to top right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 15%, rgba(0,0,0,0.28) 32%, rgba(0,0,0,0.08) 50%, transparent 65%)`
+          }} />
+
+          {/* [VB] Clareador do rosto — radial preciso só na pele */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 11% 14% at 55% 21%, rgba(255,230,185,0.18) 0%, rgba(255,230,185,0.06) 65%, transparent 100%)`
+          }} />
+
+          {/* Warm spotlight */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.13) 0%, transparent 65%)`
+          }} />
+
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+
+          {/* Texto na posição do VB */}
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
             {BIO_TEXT}
             <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-8 bg-[#d4a85350]" />
