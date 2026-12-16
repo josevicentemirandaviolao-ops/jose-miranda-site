@@ -495,8 +495,6 @@ export default function OpcoesBio() {
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)` }} />
           {/* Linear VB */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)` }} />
-          {/* Clareador sutil rosto — 35% x 20%, bem leve */}
-          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 9% 12% at 35% 20%, rgba(255,235,195,0.12) 0%, rgba(255,235,195,0.03) 55%, transparent 100%)` }} />
           {/* Backlight sutil atrás de José */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 36%, rgba(212,168,83,0.10) 0%, transparent 70%)` }} />
 
