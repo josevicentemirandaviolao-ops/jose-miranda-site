@@ -267,6 +267,9 @@ export default function OpcoesBio() {
         {[1,2,3,4,5].map(v => (
           <a key={`v${v}`} href={`#g5-v${v}`} className="text-[#f0a000] hover:text-white transition-colors font-semibold">V{v}</a>
         ))}
+        {["A","B","C"].map(v => (
+          <a key={`va${v}`} href={`#g5-v${v}`} className="text-[#f0a000] hover:text-white transition-colors font-semibold">V{v}</a>
+        ))}
       </nav>
 
       <div className="pt-12 pb-4 text-center">
@@ -464,6 +467,90 @@ export default function OpcoesBio() {
             <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-8 bg-[#d4a85350]" />
               <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ── VA VB VC — baseadas no V4, sem borda, gradiente baixo-para-cima ── */}
+      <div className="px-6 pt-8 mb-1">
+        <p className="text-[#f0a000] text-[10px] tracking-widest uppercase border-b border-[#f0a00030] pb-2">
+          G5 baseadas no V4 · legível sem borda · gradiente baixo → cima
+        </p>
+      </div>
+
+      {/* VA: radial do canto inferior-esquerdo — claro sobe em direção ao rosto */}
+      <div id="g5-vA">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VA · Radial do canto inferior-esq · fade natural para cima</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+          {/* Escuro sobe do canto inferior-esq em direção ao rosto */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)`
+          }} />
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* VB: painel esquerdo com gradiente linear baixo-para-cima, borda direita suave */}
+      <div id="g5-vB">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VB · Gradiente linear baixo→cima · só no lado esquerdo</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+          {/* Painel esquerdo: escuro embaixo, claro em cima, fade para direita */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)`
+          }} />
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* VC: como V4 mas o card usa gradiente baixo-para-cima (sem borda dura) */}
+      <div id="g5-vC">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VC · Card como V4 mas preenchido com gradiente (sem borda visível)</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            {/* Gradiente baixo→cima cobrindo o texto — sem borda dura */}
+            <div className="absolute inset-0 pointer-events-none" style={{
+              margin: "-32px -32px -32px -32px",
+              background: `linear-gradient(to top, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.80) 30%, rgba(0,0,0,0.55) 60%, transparent 100%)`,
+              maskImage: `radial-gradient(ellipse 100% 100% at 50% 100%, black 40%, transparent 100%)`,
+              WebkitMaskImage: `radial-gradient(ellipse 100% 100% at 50% 100%, black 40%, transparent 100%)`,
+            }} />
+            <div className="relative z-10">
+              <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+              {BIO_TEXT}
+              <div className="mt-5 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#d4a85350]" />
+                <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+              </div>
             </div>
           </div>
         </section>
