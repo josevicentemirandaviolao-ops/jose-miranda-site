@@ -590,6 +590,11 @@ export default function OpcoesBio() {
           <div className="absolute inset-0 pointer-events-none" style={{
             background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)`
           }} />
+          {/* Clareador SÓ no rosto — radial pontual, não afeta o resto */}
+          <div className="absolute inset-0 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 18% 22% at 55% 22%, rgba(255,220,160,0.22) 0%, rgba(255,220,160,0.08) 50%, transparent 100%)`,
+            mixBlendMode: "screen"
+          }} />
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
           <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
