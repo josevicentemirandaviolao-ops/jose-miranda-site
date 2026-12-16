@@ -367,8 +367,8 @@ export default function OpcoesBio() {
           {/* Warm glow no rosto */}
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 40% 45% at 60% 30%, rgba(212,168,83,0.14) 0%, transparent 65%)` }} />
 
-          {/* Texto — começa na metade do pescoço (~52% do topo) */}
-          <div className="absolute left-0 z-10 px-8 md:px-16 max-w-xl" style={{ top: "52%" }}>
+          {/* Texto — começa na metade do pescoço (~36% do topo) */}
+          <div className="absolute left-0 z-10 px-8 md:px-16 max-w-xl" style={{ top: "36%" }}>
             <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
             {BIO_TEXT}
