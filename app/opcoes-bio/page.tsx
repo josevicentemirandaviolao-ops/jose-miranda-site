@@ -271,6 +271,7 @@ export default function OpcoesBio() {
           <a key={`va${v}`} href={`#g5-v${v}`} className="text-[#f0a000] hover:text-white transition-colors font-semibold">V{v}</a>
         ))}
         <a href="#g5-vX" className="text-[#00e5ff] hover:text-white transition-colors font-bold ml-1">VX</a>
+        <a href="#g5-vY" className="text-[#00e5ff] hover:text-white transition-colors font-bold">VY</a>
         <span className="text-white ml-3">🖤</span>
         {[1,2,3].map(v => (
           <a key={`cp${v}`} href={`#g5-cp${v}`} className="text-white hover:text-[#d4a853] transition-colors font-semibold">CP{v}</a>
@@ -483,26 +484,47 @@ export default function OpcoesBio() {
           VX · Híbrido: fundo/rosto do VA + sombreamento do texto do VB
         </p>
       </div>
+      {/* VX — Híbrido limpo: radial VA (fundo) + linear VB (texto) */}
       <div id="g5-vX">
-        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VX · Radial VA + Linear VB</div>
-        <section className="relative overflow-hidden bg-black" style={{ height: "115vh", isolation: "isolate" }}>
-
-          {/* Gradiente ATRÁS da foto — rosto claro, tudo ao redor escuro */}
-          <div className="absolute inset-0" style={{
-            background: `radial-gradient(ellipse 60% 70% at 57% 23%, #c8c8c8 0%, #707070 32%, #202020 60%, #000000 85%)`
-          }} />
-
-          {/* Foto multiplica contra o gradiente atrás — rosto preservado, bordas escurecem */}
-          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" style={{ mixBlendMode: "multiply" }} />
-
-          {/* Linear VB para texto legível */}
-          <div className="absolute inset-0 pointer-events-none" style={{
-            background: `linear-gradient(to top right, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.12) 55%, transparent 70%)`
-          }} />
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">VX · Radial VA + Linear VB (sem bola)</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          {/* Vinheta borda */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+          {/* Radial VA do canto */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)` }} />
+          {/* Linear VB */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)` }} />
 
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
 
           {/* Texto na posição do VB */}
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ── VY — V5 sombreamento + backlight quente atrás de José ── */}
+      <div id="g5-vY">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#00e5ff] tracking-wide">VY · Sombreamento V5 + backlight quente atrás</div>
+        <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          {/* Vinheta borda */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          {/* V5: escuridão concentrada embaixo à esquerda (texto) */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 60% 55% at 5% 88%, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.50) 55%, transparent 100%)` }} />
+          {/* Bottom fade */}
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          {/* Backlight quente ATRÁS de José — luz de palco no ombro/fundo */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 50% 55% at 62% 36%, rgba(212,168,83,0.30) 0%, rgba(212,168,83,0.12) 50%, transparent 80%)` }} />
+          {/* Texto na posição VB */}
           <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
             <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
