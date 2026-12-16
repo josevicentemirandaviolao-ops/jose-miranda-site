@@ -263,6 +263,10 @@ export default function OpcoesBio() {
         {FOTOS.map((f, i) => (
           <a key={`ng${f.n}`} href={`#g-${f.n}`} className="text-[#555] hover:text-white transition-colors">G{i + 1}</a>
         ))}
+        <span className="text-[#f0a000] ml-3 font-bold">▶ G5:</span>
+        {[1,2,3,4,5].map(v => (
+          <a key={`v${v}`} href={`#g5-v${v}`} className="text-[#f0a000] hover:text-white transition-colors font-semibold">V{v}</a>
+        ))}
       </nav>
 
       <div className="pt-12 pb-4 text-center">
@@ -333,6 +337,123 @@ export default function OpcoesBio() {
           <BioG n={f.n} />
         </div>
       ))}
+
+      {/* ── G5 Variações (foto-7) ── */}
+      <div className="px-6 pt-8 mb-1">
+        <p className="text-[#d4a853] text-[10px] tracking-widest uppercase border-b border-[#d4a85330] pb-2">
+          G5 Variações · foto-7 · 5 opções de posição do texto + escuridão do fundo
+        </p>
+      </div>
+
+      {/* V1: texto levemente acima, fundo escuro */}
+      <div id="g5-v1">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V1 · Texto +3cm acima · fundo escuro médio</div>
+        <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 70% 65% at 8% 90%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.70) 45%, transparent 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* V2: texto mais acima, fundo muito escuro */}
+      <div id="g5-v2">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V2 · Texto +5cm acima · fundo muito escuro</div>
+        <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 75% 70% at 8% 92%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.80) 40%, rgba(0,0,0,0.30) 70%, transparent 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-28 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* V3: texto centralizado verticalmente, fundo escuro amplo */}
+      <div id="g5-v3">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V3 · Texto no meio da tela · fundo escuro amplo atrás</div>
+        <section className="relative min-h-screen overflow-hidden bg-[#080808] flex items-end md:items-center">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          {/* Faixa escura vertical esquerda mais ampla */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to right, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.80) 30%, rgba(0,0,0,0.30) 55%, transparent 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)` }} />
+          <div className="relative z-10 p-8 md:p-16 max-w-xl mb-16 md:mb-0">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* V4: texto acima, fundo com card semitransparente */}
+      <div id="g5-v4">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V4 · Texto +3cm acima · card escuro atrás das letras</div>
+        <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.13) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+            {/* Card semitransparente atrás do texto */}
+            <div className="absolute inset-0 rounded-2xl" style={{ background: `rgba(0,0,0,0.65)`, backdropFilter: `blur(2px)`, margin: `-16px` }} />
+            <div className="relative z-10">
+              <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+              {BIO_TEXT}
+              <div className="mt-5 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#d4a85350]" />
+                <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* V5: texto acima, faixa escura diagonal */}
+      <div id="g5-v5">
+        <div className="px-6 py-2 bg-[#111] text-[11px] text-[#444] tracking-wide">V5 · Texto +4cm acima · fundo radial escuro concentrado</div>
+        <section className="relative min-h-screen overflow-hidden bg-[#080808]">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)` }} />
+          {/* Escuridão concentrada apenas embaixo à esquerda */}
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 60% 55% at 5% 88%, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.50) 55%, transparent 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 38%, rgba(212,168,83,0.15) 0%, transparent 65%)` }} />
+          <div className="absolute bottom-20 left-0 z-10 p-8 md:p-16 max-w-xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.0]">José<br />Miranda</h2>
+            {BIO_TEXT}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#d4a85350]" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            </div>
+          </div>
+        </section>
+      </div>
 
     </div>
   );
