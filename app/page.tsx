@@ -68,88 +68,42 @@ export default function LandingPage() {
   return (
     <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
 
-      {/* ── HERO ─────────────────────────────────────── */}
-      <section className="relative min-h-screen overflow-hidden">
-
-        {/* Fundo escuro quente */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1000] via-[#0d0d0d] to-[#0d0d0d]" />
-
-        {/* Gradiente de fundo na saída inferior */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0d0d0d] to-transparent z-20 pointer-events-none" />
-
-        {/* Gradiente lateral: funde texto com foto */}
-        <div className="hidden md:block absolute top-0 bottom-0 left-[40%] w-56 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d99] to-transparent z-20 pointer-events-none" />
-
-        {/* Stage spotlight — luz de palco âmbar por trás do José */}
-        <div
-          className="hidden md:block absolute right-0 top-0 bottom-0 w-[52%] z-[5] pointer-events-none"
-          style={{
-            background: `
-              radial-gradient(ellipse 70% 75% at 48% 55%,
-                rgba(212, 168, 83, 0.22) 0%,
-                rgba(212, 168, 83, 0.09) 40%,
-                transparent 70%
-              ),
-              radial-gradient(ellipse 40% 38% at 52% 28%,
-                rgba(255, 235, 170, 0.12) 0%,
-                transparent 55%
-              )
-            `,
-          }}
-        />
-
-        {/* Foto — editorial, lado direito */}
-        <motion.div
-          className="hidden md:block absolute right-0 top-0 bottom-0 w-[52%] z-10"
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
+      {/* ── HERO — layout C5 (retrato) ───────────────── */}
+      <section className="relative min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
+        <div className="relative w-full" style={{ height: "65vh" }}>
           <Image
-            src="/images/jose-hero.png"
-            alt="José Miranda tocando violão"
+            src="/images/ze-foto-6.webp"
+            alt="José Miranda"
             fill
-            className="object-cover object-[center_bottom]"
+            className="object-cover object-[center_15%]"
             priority
           />
-        </motion.div>
-
-        {/* Texto — lado esquerdo */}
-        <div className="relative z-30 max-w-7xl mx-auto px-6 md:px-12 md:min-h-screen flex flex-col md:flex-row md:items-center">
-          <div className="w-full md:w-[55%] pt-28 md:pb-24 pb-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <GoldLabel>Conservatório de Tatuí · +20 anos de ensino</GoldLabel>
-              <h1 className="text-4xl md:text-6xl lg:text-[5.5rem] font-bold leading-[1.0] text-[#e8e0d0] mb-6">
-                Mapeie os arpejos, escalas e cromatismos do{" "}
-                <span className="text-[#d4a853]">violão brasileiro</span>
-              </h1>
-              <p className="text-[#888880] text-lg leading-relaxed mb-10 max-w-lg">
-                Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.
-              </p>
-              <CtaButton size="lg" />
-              <TrustBadges />
-            </motion.div>
-          </div>
-
-          {/* Foto mobile — aparece abaixo do texto em telas pequenas */}
-          <div className="md:hidden relative w-full h-80 pb-8 overflow-hidden">
-            <div
-              className="absolute inset-0 z-[1] pointer-events-none"
-              style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212,168,83,0.18) 0%, transparent 70%)` }}
-            />
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0d0d0d] to-transparent z-[2]" />
-            <Image
-              src="/images/jose-hero.png"
-              alt="José Miranda tocando violão"
-              fill
-              className="object-cover object-[center_20%] z-[1]"
-              priority
-            />
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0800] via-transparent to-[#0a0800]" />
+          <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0a0800] to-transparent" />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: `radial-gradient(ellipse 60% 60% at 50% 38%, rgba(212,168,83,0.18) 0%, transparent 65%)` }}
+          />
+        </div>
+        <div className="relative z-10 flex flex-col items-center text-center px-6 -mt-20 pb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-5">
+              Conservatório de Tatuí · +20 anos de ensino
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold leading-[1.05] text-white mb-5">
+              Mapeie os arpejos, escalas<br />e cromatismos do{" "}
+              <span className="text-[#d4a853]">violão brasileiro</span>
+            </h1>
+            <p className="text-[#999] text-base leading-relaxed max-w-lg mx-auto mb-10">
+              Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.
+            </p>
+            <CtaButton size="lg" />
+            <TrustBadges />
+          </motion.div>
         </div>
       </section>
 
