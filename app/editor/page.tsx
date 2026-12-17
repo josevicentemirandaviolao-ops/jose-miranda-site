@@ -30,7 +30,7 @@ const SECOES = [
       { key: "subtitulo", label: "Subtítulo", valor: "Existe um momento que separa quem realmente domina o violão de quem só decorou padrões: a roda ao vivo.", multiline: true },
       { key: "itens", label: "Bullets de dor (um por linha)", valor: "A música muda de tom e você fica perdido\nPrecisa correr atrás da cifra enquanto toca\nSe o cavaco improvisar, você congela\nSabe que deveria tocar de ouvido, mas na hora... branco total\nVê os outros tocando solto e pensa: por que eu não consigo?\nMemoriza posições novas mas esquece as antigas", multiline: true },
       { key: "culpa_titulo", label: "Caixa final — título", valor: "A culpa não é sua." },
-      { key: "culpa_texto", label: "Caixa final — texto", valor: "A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS — funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.", multiline: true },
+      { key: "culpa_texto", label: "Caixa final — texto", valor: "A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS. Funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.", multiline: true },
     ],
   },
   {
@@ -124,58 +124,9 @@ const SECOES = [
 type Campo = { key: string; label: string; valor: string; multiline?: boolean };
 type Secao = { id: string; label: string; campos: Campo[] };
 
-function SecaoEditor({ secao, valores, onChange }: {
-  secao: Secao;
-  valores: Record<string, string>;
-  onChange: (key: string, val: string) => void;
-}) {
-  const [aberta, setAberta] = useState(false);
-  const temMudanca = secao.campos.some(c => valores[c.key] !== undefined && valores[c.key] !== c.valor);
-
-  return (
-    <div className={`border rounded-xl overflow-hidden transition-all ${temMudanca ? "border-yellow-500" : "border-zinc-700"}`}>
-      <button
-        onClick={() => setAberta(!aberta)}
-        className="w-full flex items-center justify-between px-4 py-3 bg-zinc-900 hover:bg-zinc-800 transition-colors text-left"
-      >
-        <span className="text-xs font-bold tracking-widest text-zinc-400">{secao.label}</span>
-        <span className="flex items-center gap-2">
-          {temMudanca && <span className="text-[10px] text-yellow-500 font-bold">EDITADO</span>}
-          <span className="text-zinc-600 text-sm">{aberta ? "▲" : "▼"}</span>
-        </span>
-      </button>
-      {aberta && (
-        <div className="bg-zinc-950 p-4 space-y-4">
-          {secao.campos.map(campo => (
-            <div key={campo.key}>
-              <label className="block text-[10px] text-zinc-500 uppercase tracking-widest mb-1">{campo.label}</label>
-              {campo.multiline ? (
-                <textarea
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-yellow-600 resize-none"
-                  rows={3}
-                  value={valores[campo.key] ?? campo.valor}
-                  onChange={e => onChange(campo.key, e.target.value)}
-                />
-              ) : (
-                <input
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-yellow-600"
-                  value={valores[campo.key] ?? campo.valor}
-                  onChange={e => onChange(campo.key, e.target.value)}
-                />
-              )}
-              {valores[campo.key] !== undefined && valores[campo.key] !== campo.valor && (
-                <p className="text-[10px] text-zinc-600 mt-1 italic">original: {campo.valor.slice(0, 60)}{campo.valor.length > 60 ? "..." : ""}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function Editor() {
   const [valores, setValores] = useState<Record<string, Record<string, string>>>({});
+  const [secaoAtiva, setSecaoAtiva] = useState("hero");
   const [copiado, setCopiado] = useState(false);
 
   function handleChange(secaoId: string, key: string, val: string) {
@@ -211,40 +162,109 @@ export default function Editor() {
     setTimeout(() => setCopiado(false), 2000);
   }
 
+  const secaoAtual = SECOES.find(s => s.id === secaoAtiva)!;
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      <div className="sticky top-0 z-50 bg-zinc-900 border-b border-zinc-800 px-4 py-3 flex items-center justify-between">
-        <div>
-          <p className="text-xs font-bold text-yellow-500 tracking-widest">EDITOR DE COPY</p>
-          <p className="text-[10px] text-zinc-500">Edite e copie o resumo para mandar pro Claude</p>
+    <div className="flex h-screen bg-zinc-950 text-white overflow-hidden">
+
+      {/* ESQUERDA: iframe do site */}
+      <div className="flex-1 flex flex-col border-r border-zinc-800">
+        <div className="bg-zinc-900 px-4 py-2 flex items-center gap-2 border-b border-zinc-800 shrink-0">
+          <span className="text-[10px] text-zinc-500 uppercase tracking-widest">Preview do site</span>
         </div>
-        <button
-          onClick={copiar}
-          disabled={!temMudancas}
-          className={`px-4 py-2 rounded-lg text-xs font-bold tracking-widest transition-all ${
-            temMudancas
-              ? "bg-yellow-500 text-black hover:bg-yellow-400"
-              : "bg-zinc-800 text-zinc-600 cursor-not-allowed"
-          }`}
-        >
-          {copiado ? "COPIADO!" : "COPIAR MUDANÇAS"}
-        </button>
+        <iframe
+          src="/"
+          className="flex-1 w-full"
+          title="Preview"
+        />
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-6 space-y-3">
-        {SECOES.map(secao => (
-          <SecaoEditor
-            key={secao.id}
-            secao={secao}
-            valores={valores[secao.id] ?? {}}
-            onChange={(key, val) => handleChange(secao.id, key, val)}
-          />
-        ))}
+      {/* DIREITA: painel de edição */}
+      <div className="w-[420px] shrink-0 flex flex-col">
 
+        {/* Header */}
+        <div className="bg-zinc-900 px-4 py-3 border-b border-zinc-800 flex items-center justify-between shrink-0">
+          <div>
+            <p className="text-xs font-bold text-yellow-500 tracking-widest">EDITOR DE COPY</p>
+            <p className="text-[10px] text-zinc-500">Edite e copie o resumo para mandar pro Claude</p>
+          </div>
+          <button
+            onClick={copiar}
+            disabled={!temMudancas}
+            className={`px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest transition-all ${
+              temMudancas
+                ? "bg-yellow-500 text-black hover:bg-yellow-400"
+                : "bg-zinc-800 text-zinc-600 cursor-not-allowed"
+            }`}
+          >
+            {copiado ? "COPIADO!" : "COPIAR MUDANÇAS"}
+          </button>
+        </div>
+
+        {/* Tabs das seções */}
+        <div className="bg-zinc-900 border-b border-zinc-800 overflow-x-auto shrink-0">
+          <div className="flex">
+            {SECOES.map(s => {
+              const vals = valores[s.id] ?? {};
+              const temMudanca = s.campos.some(c => vals[c.key] !== undefined && vals[c.key] !== c.valor);
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => setSecaoAtiva(s.id)}
+                  className={`px-3 py-2 text-[9px] font-bold tracking-widest whitespace-nowrap border-b-2 transition-all ${
+                    secaoAtiva === s.id
+                      ? "border-yellow-500 text-yellow-500"
+                      : "border-transparent text-zinc-500 hover:text-zinc-300"
+                  } ${temMudanca ? "text-yellow-400" : ""}`}
+                >
+                  {s.label}
+                  {temMudanca && <span className="ml-1 text-yellow-500">•</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Campos da seção ativa */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          {secaoAtual.campos.map(campo => {
+            const vals = valores[secaoAtual.id] ?? {};
+            const valAtual = vals[campo.key] ?? campo.valor;
+            const mudou = valAtual !== campo.valor;
+            return (
+              <div key={campo.key}>
+                <label className={`block text-[10px] uppercase tracking-widest mb-1 ${mudou ? "text-yellow-500" : "text-zinc-500"}`}>
+                  {campo.label} {mudou && "✎"}
+                </label>
+                {campo.multiline ? (
+                  <textarea
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-yellow-600 resize-none leading-relaxed"
+                    rows={4}
+                    value={valAtual}
+                    onChange={e => handleChange(secaoAtual.id, campo.key, e.target.value)}
+                  />
+                ) : (
+                  <input
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-yellow-600"
+                    value={valAtual}
+                    onChange={e => handleChange(secaoAtual.id, campo.key, e.target.value)}
+                  />
+                )}
+                {mudou && (
+                  <p className="text-[10px] text-zinc-600 mt-1 italic">
+                    original: {campo.valor.slice(0, 70)}{campo.valor.length > 70 ? "..." : ""}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Resumo das mudanças */}
         {temMudancas && (
-          <div className="bg-zinc-900 border border-zinc-700 rounded-xl p-4">
-            <p className="text-[10px] text-zinc-500 uppercase tracking-widest mb-2">Preview do resumo</p>
-            <pre className="text-xs text-zinc-400 whitespace-pre-wrap leading-relaxed">{gerarResumo()}</pre>
+          <div className="border-t border-zinc-800 p-4 max-h-48 overflow-y-auto shrink-0">
+            <p className="text-[10px] text-zinc-500 uppercase tracking-widest mb-2">Resumo para colar no Claude</p>
+            <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap leading-relaxed">{gerarResumo()}</pre>
           </div>
         )}
       </div>
