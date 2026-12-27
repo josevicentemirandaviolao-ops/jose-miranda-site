@@ -42,7 +42,7 @@ function CtaButton({ size = "lg" }: { size?: "lg" | "md" }) {
 }
 
 function TrustBadges() {
-  const items = ["Acesso imediato", "Garantia 30 dias", "R$1,31/dia", "100% seguro"];
+  const items = ["Acesso imediato", "Garantia 15 dias", "R$1,31/dia", "100% seguro"];
   return (
     <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5">
       {items.map((t) => (
@@ -69,7 +69,7 @@ export default function LandingPage() {
     <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
 
       {/* ── HERO — layout C5 (retrato) ───────────────── */}
-      <section className="relative min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
+      <section id="hero" className="relative min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
         <div className="relative w-full" style={{ height: "65vh" }}>
           <Image
             src="/images/ze-capa.webp"
@@ -108,7 +108,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── VSL ─────────────────────────────────────── */}
-      <section className="py-20 px-4">
+      <section id="vsl" className="py-20 px-4">
         <div className="max-w-3xl mx-auto">
           <BlurFade className="text-center mb-10" inView>
             <GoldLabel>Assista antes de decidir</GoldLabel>
@@ -133,7 +133,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── PAIN POINTS ───────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="dor" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-3xl mx-auto">
           <BlurFade inView>
             <GoldLabel>A verdade que ninguém fala</GoldLabel>
@@ -156,7 +156,7 @@ export default function LandingPage() {
             ].map((text, i) => (
               <BlurFade key={i} delay={i * 0.07} inView>
                 <div className="bg-[#141414] border border-[#252525] rounded-xl p-4 flex gap-3 items-start">
-                  <span className="text-[#d4a85340] mt-0.5 shrink-0 font-light">—</span>
+                  <span className="text-[#d4a85340] mt-0.5 shrink-0 font-light">•</span>
                   <span className="text-[#c0b8a8] text-sm leading-relaxed">{text}</span>
                 </div>
               </BlurFade>
@@ -166,7 +166,7 @@ export default function LandingPage() {
             <div className="bg-[#1a1200] border border-[#d4a85325] rounded-2xl p-6 text-center">
               <p className="text-[#d4a853] font-semibold text-lg mb-2">A culpa não é sua.</p>
               <p className="text-[#888880] leading-relaxed">
-                A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS — funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.
+                A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS: funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.
               </p>
             </div>
           </BlurFade>
@@ -174,7 +174,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── SOLUTION ─────────────────────────────────── */}
-      <section className="py-24 px-4">
+      <section id="solucao" className="py-24 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <BlurFade inView>
             <GoldLabel>A diferença</GoldLabel>
@@ -214,7 +214,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── FOR WHO ───────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="para_quem" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <h2 className="text-3xl md:text-4xl font-bold">
@@ -255,9 +255,9 @@ export default function LandingPage() {
                 </div>
                 <ul className="space-y-3.5">
                   {[
-                    "Nunca tocou violão — você precisa de conhecimento básico do instrumento",
-                    "Quer decorar padrões prontos — aqui você aprende a entender, não a memorizar",
-                    "Busca um hack rápido em 7 dias — a linguagem leva prática, garantida em 6 meses",
+                    "Nunca tocou violão: você precisa de conhecimento básico do instrumento",
+                    "Quer decorar padrões prontos: aqui você aprende a entender, não a memorizar",
+                    "Busca um hack rápido em 7 dias: a linguagem leva prática, garantida em 6 meses",
                     "Não está disposto a dedicar 20 a 30 minutos por dia de estudo",
                   ].map((t, i) => (
                     <li key={i} className="flex gap-3 text-sm text-[#c0b8a8] leading-relaxed">
@@ -273,7 +273,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── 7 STRINGS DOUBT — layout D2 cinematográfico ── */}
-      <section className="relative bg-[#060606] overflow-hidden min-h-[85vh] flex items-center justify-center">
+      <section id="pergunta" className="relative bg-[#060606] overflow-hidden min-h-[85vh] flex items-center justify-center">
         <div className="absolute inset-0" style={{ filter: "brightness(0.55) contrast(1.2) saturate(0.6)" }}>
           <Image src="/images/ze-pergunta-2.webp" alt="José Miranda" fill className="object-contain object-center" />
         </div>
@@ -295,7 +295,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── WHAT YOU GET ─────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="o_que_recebe" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-14" inView>
             <GoldLabel>O que você vai receber</GoldLabel>
@@ -309,7 +309,7 @@ export default function LandingPage() {
               {
                 num: "01",
                 title: "Mais de 120 vídeos em alta qualidade",
-                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades. Dicas de um professor com +20 anos. Não só teoria — como aplicar na prática.",
+                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades. Dicas de um professor com +20 anos. Não só teoria, como aplicar na prática.",
               },
               {
                 num: "02",
@@ -388,7 +388,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── BONUSES ───────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="bonus" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Bônus exclusivos</GoldLabel>
@@ -403,7 +403,7 @@ export default function LandingPage() {
               {
                 num: "Bônus 01",
                 title: "Masterclass: Cromatismos Essenciais",
-                content: "2 aulas completas (47 min) + 4 apostilas em partitura e tablatura — maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam pra improvisar nas baixarias.",
+                content: "2 aulas completas (47 min) + 4 apostilas em partitura e tablatura, maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam pra improvisar nas baixarias.",
                 value: "R$147",
               },
               {
@@ -442,7 +442,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── PRICING ───────────────────────────────────── */}
-      <section className="py-24 px-4">
+      <section id="preco" className="py-24 px-4">
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div
@@ -481,8 +481,6 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-5">
             {[
               { id: "LGyxic3d7yg", label: "Compilado de alunos" },
-              { id: "RKI9OOMT0So", label: "Aluno — Mentoria José Miranda" },
-              { id: "V80sziU7L2o", label: "Alunos — Mentoria José Miranda" },
             ].map((video, i) => (
               <BlurFade key={video.id} delay={i * 0.1} inView>
                 <div className="bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden"
@@ -508,7 +506,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── BIO — layout VX cinematográfico ──────────── */}
-      <section className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
+      <section id="bio" className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
         <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
         {/* Vinheta borda */}
         <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
@@ -532,7 +530,7 @@ export default function LandingPage() {
             Com mais de <strong className="text-[#e8e0d0]">20 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube, José tocou em rodas de choro, sambas e palcos por todo o Brasil.
           </p>
           <p className="text-[#b0a890] leading-relaxed">
-            Seus alunos elogiam consistentemente a qualidade do ensino — a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.
+            Seus alunos elogiam consistentemente a qualidade do ensino: a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <span className="h-px w-8 bg-[#d4a85350]" />
@@ -544,20 +542,20 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── GUARANTEE ────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="garantia" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div className="bg-[#0a1806] border-2 border-[#1e3a12] rounded-3xl p-8 md:p-10 text-center">
               {/* Badge numérico */}
               <div className="w-20 h-20 rounded-full border-2 border-[#2a5018] bg-[#0d2008] flex flex-col items-center justify-center mx-auto mb-6">
-                <span className="text-[#5aaa30] text-2xl font-black leading-none">30</span>
+                <span className="text-[#5aaa30] text-2xl font-black leading-none">15</span>
                 <span className="text-[#2a5018] text-[9px] uppercase tracking-[0.15em] font-bold mt-0.5">dias</span>
               </div>
               <p className="text-[#5aaa30] font-black text-xl uppercase tracking-wide mb-5">
                 Garantia 100% sem risco
               </p>
               <p className="text-[#888880] leading-relaxed mb-4">
-                Você vai entrar, assistir as aulas, e em 30 dias vai saber se a metodologia funciona com você. Se não gostar por qualquer motivo,{" "}
+                Você vai entrar, assistir as aulas, e em 15 dias vai saber se a metodologia funciona com você. Se não gostar por qualquer motivo,{" "}
                 <strong className="text-[#e8e0d0]">seu dinheiro volta inteiro. Sem perguntas.</strong>
               </p>
               <p className="text-[#3a7a18] text-sm">
@@ -582,7 +580,7 @@ export default function LandingPage() {
               },
               {
                 q: "Como funciona o prazo de garantia?",
-                a: "Você terá 30 dias para testar e solicitar o reembolso, não importa o motivo. Nenhuma pergunta será feita.",
+                a: "Você terá 15 dias para testar e solicitar o reembolso, não importa o motivo. Nenhuma pergunta será feita.",
               },
               {
                 q: "Como acessar o produto?",
