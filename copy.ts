@@ -105,8 +105,8 @@ export const COPY = {
       },
       {
         num: "03",
-        titulo: "Cadernos de exercícios práticos",
-        desc: "Roteiros pra treinar cada ferramenta até ficar natural. Exercícios progressivos do básico ao avançado.",
+        titulo: "Cadernos de exercícios de cromatismos e bordaduras",
+        desc: "Exercícios para treinar os cromatismos e as bordaduras em vários tons, montados sobre padrões que aparecem nas músicas, para você absorver o estilo do samba e do choro.",
       },
       {
         num: "04",
