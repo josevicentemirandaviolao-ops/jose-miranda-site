@@ -34,15 +34,15 @@ function CtaButton({ size = "lg" }: { size?: "lg" | "md" }) {
       className={`btn-cta ${pad} block w-full max-w-md mx-auto`}
     >
       QUERO DOMINAR O VIOLÃO BRASILEIRO
-      <div className="text-xs font-normal opacity-70 mt-1 tracking-wide">
-        12x de R$39,92 &nbsp;·&nbsp; ou R$397 à vista
+      <div className="text-xs font-normal opacity-70 mt-1 tracking-wide tabular-nums">
+        R$397 à vista &nbsp;·&nbsp; ou parcelado em até 12x
       </div>
     </a>
   );
 }
 
 function TrustBadges() {
-  const items = ["Acesso imediato", "Garantia 15 dias", "R$1,31/dia", "100% seguro"];
+  const items = ["Acesso imediato", "Garantia 15 dias", "Acesso vitalício", "100% seguro"];
   return (
     <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5">
       {items.map((t) => (
@@ -136,26 +136,26 @@ export default function LandingPage() {
       <section id="dor" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-3xl mx-auto">
           <BlurFade inView>
-            <GoldLabel>A verdade que ninguém fala</GoldLabel>
+            <GoldLabel>O que trava a maioria</GoldLabel>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Você toca. Você estuda.<br />
-              <span className="text-[#d4a853]">Mas na roda ao vivo você trava.</span>
+              Você aprende baixaria atrás de baixaria.<br />
+              <span className="text-[#d4a853]">Mas a lógica por trás continua invisível.</span>
             </h2>
             <p className="text-[#888880] text-lg mb-10">
-              Existe um momento que separa quem realmente domina o violão de quem só decorou padrões: a roda ao vivo.
+              Dá pra decorar dezenas de frases e mesmo assim não saber por que elas funcionam. Sem esse entendimento, cada música nova começa do zero.
             </p>
           </BlurFade>
           <div className="grid md:grid-cols-2 gap-3">
             {[
-              "A música muda de tom e você fica perdido",
-              "Precisa correr atrás da cifra enquanto toca",
-              "Se o cavaco improvisar, você congela",
-              "Sabe que deveria tocar de ouvido, mas na hora... branco total",
-              "Vê os outros tocando solto e pensa: por que eu não consigo?",
-              "Memoriza posições novas mas esquece as antigas",
+              "Você toca a baixaria certa e não sabe explicar por que ela serve ali",
+              "Aprende a frase num tom e ela não serve em nenhum outro",
+              "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
+              "Sabe o desenho do arpejo, mas não sabe de onde ele vem",
+              "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
+              "Quer montar a sua própria baixaria e não tem de onde partir",
             ].map((text, i) => (
-              <BlurFade key={i} delay={i * 0.07} inView>
-                <div className="bg-[#141414] border border-[#252525] rounded-xl p-4 flex gap-3 items-start">
+              <BlurFade key={i} delay={i * 0.07} inView className="h-full">
+                <div className="bg-[#141414] border border-[#252525] rounded-xl p-4 flex gap-3 items-start h-full">
                   <span className="text-[#d4a85340] mt-0.5 shrink-0 font-light">•</span>
                   <span className="text-[#c0b8a8] text-sm leading-relaxed">{text}</span>
                 </div>
@@ -184,16 +184,16 @@ export default function LandingPage() {
               {" "}do violão 7 cordas,<br className="hidden md:block" /> não só os desenhos.
             </h2>
             <p className="text-[#888880] text-lg leading-relaxed mb-12">
-              Quando você entende como os arpejos se constroem, como as escalas se movem e como o cromatismo funciona, você consegue tocar qualquer coisa. Qualquer tom. Qualquer improvisação.
+              Aqui você não recebe frases prontas pra copiar. Você recebe o raciocínio: como o arpejo se constrói, como a escala se move e onde o cromatismo entra. É esse entendimento que faz a baixaria parar de ser desenho decorado.
             </p>
           </BlurFade>
           <div className="grid md:grid-cols-3 gap-6 mb-14">
             {[
-              { title: "Tocar de ouvido", desc: "Adaptando pra qualquer tom em tempo real, sem cifra." },
-              { title: "Autonomia total", desc: "Você pensa e executa. Não memoriza e repete." },
-              { title: "Tocar na roda", desc: "Com confiança, improvisar nas baixarias quando precisar." },
+              { title: "Pensar em graus, não em posições", desc: "Primeira, terça, quinta, sétima. Quando cada nota tem nome e função, o braço deixa de ser um mapa decorado." },
+              { title: "Entender a baixaria que você ouve", desc: "Você analisa a frase, vê por que ela funciona naquele acorde e consegue levá-la pra outro tom." },
+              { title: "Montar as suas próprias frases", desc: "Com arpejo, escala e cromatismo no lugar certo, a baixaria deixa de ser cópia e passa a ser sua." },
             ].map((card, i) => (
-              <BlurFade key={i} delay={i * 0.1} inView>
+              <BlurFade key={i} delay={i * 0.1} inView className="h-full">
                 <div className="bg-[#161616] border border-[#d4a85318] rounded-2xl p-6 text-left h-full"
                   style={{ boxShadow: "inset 0 1px 0 rgba(212,168,83,0.08)" }}
                 >
@@ -221,9 +221,9 @@ export default function LandingPage() {
               O curso é <span className="text-[#d4a853]">pra você</span>?
             </h2>
           </BlurFade>
-          <div className="grid md:grid-cols-2 gap-6">
-            <BlurFade delay={0.1} inView>
-              <div className="bg-[#0a1806] border border-[#1e3a12] rounded-2xl p-6">
+          <div className="grid md:grid-cols-2 gap-6 items-stretch">
+            <BlurFade delay={0.1} inView className="h-full">
+              <div className="bg-[#0a1806] border border-[#1e3a12] rounded-2xl p-6 h-full">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-5 h-5 rounded-full bg-[#1e3a12] border border-[#2a5018] flex items-center justify-center">
                     <span className="text-[#5aaa30] text-xs font-black leading-none">✓</span>
@@ -245,8 +245,8 @@ export default function LandingPage() {
                 </ul>
               </div>
             </BlurFade>
-            <BlurFade delay={0.2} inView>
-              <div className="bg-[#160808] border border-[#3a1212] rounded-2xl p-6">
+            <BlurFade delay={0.2} inView className="h-full">
+              <div className="bg-[#160808] border border-[#3a1212] rounded-2xl p-6 h-full">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-5 h-5 rounded-full bg-[#3a1212] border border-[#4a1a1a] flex items-center justify-center">
                     <span className="text-[#cc3030] text-xs font-black leading-none">×</span>
@@ -286,9 +286,9 @@ export default function LandingPage() {
             <span className="h-px w-8 bg-[#d4a853]" />
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">
-            Você já tentou aprender arpejos e escalas no violão de 7 cordas e travou?
+            Você sabe que precisa estudar arpejos e escalas, mas não sabe quais nem por onde começar.
           </h2>
-          <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>Se sim, este método foi feito para você.</p>
+          <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>O curso começa exatamente aí.</p>
         </div>
       </section>
 
@@ -417,7 +417,7 @@ export default function LandingPage() {
                 <div className="bg-[#1a1200] border border-[#d4a85330] rounded-2xl p-7 relative overflow-hidden h-full"
                   style={{ boxShadow: "0 0 40px rgba(212,168,83,0.05)" }}
                 >
-                  <div className="absolute top-5 right-5 text-[#d4a85350] text-xs font-bold line-through">{b.value}</div>
+                  <div className="absolute top-5 right-5 text-[#d4a85350] text-xs font-bold line-through tabular-nums tracking-tight">{b.value}</div>
                   <div className="text-[10px] text-[#d4a853] font-bold uppercase tracking-[0.2em] mb-3">{b.num}</div>
                   <h3 className="font-bold text-lg text-[#e8e0d0] mb-3 pr-16">{b.title}</h3>
                   <p className="text-[#888880] text-sm leading-relaxed mb-5">{b.content}</p>
@@ -428,12 +428,12 @@ export default function LandingPage() {
           </div>
           <BlurFade delay={0.2} inView>
             <div className="bg-[#161616] border border-[#2a2a2a] rounded-xl p-5 text-center">
-              <p className="text-[#555550] text-sm mb-1">
+              <p className="text-[#555550] text-sm mb-1 tabular-nums">
                 <span className="line-through">Curso R$547 + Bônus R$244 = R$791</span>
               </p>
               <p className="text-[#e8e0d0] font-bold text-lg">
                 Hoje você leva tudo por apenas{" "}
-                <span className="text-[#e8903a] text-2xl font-black">R$397</span>
+                <span className="text-[#e8903a] text-2xl font-black tabular-nums">R$397</span>
                 {" "}à vista
               </p>
             </div>
@@ -456,10 +456,10 @@ export default function LandingPage() {
                 </span>
                 <span className="h-px w-8 bg-[#d4a85340]" />
               </div>
-              <div className="text-[#555550] text-sm mb-2 line-through">de R$791</div>
-              <div className="text-6xl font-black text-[#d4a853] mb-1 tracking-tight">R$397</div>
+              <div className="text-[#555550] text-sm mb-2 line-through tabular-nums">de R$791</div>
+              <div className="text-6xl font-black text-[#d4a853] mb-1 tracking-tight tabular-nums">R$397</div>
               <div className="text-[#555550] text-sm mb-1">à vista</div>
-              <div className="text-[#e8e0d0] text-lg mb-10">ou 12x de R$39,92</div>
+              <div className="text-[#888880] text-sm mb-10 tabular-nums">ou 12x de R$39,92 no cartão</div>
               <CtaButton size="lg" />
               <TrustBadges />
             </div>
@@ -478,7 +478,7 @@ export default function LandingPage() {
               O que os alunos dizem
             </h2>
           </BlurFade>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="max-w-2xl mx-auto">
             {[
               { id: "LGyxic3d7yg", label: "Compilado de alunos" },
             ].map((video, i) => (
@@ -547,9 +547,13 @@ export default function LandingPage() {
           <BlurFade inView>
             <div className="bg-[#0a1806] border-2 border-[#1e3a12] rounded-3xl p-8 md:p-10 text-center">
               {/* Badge numérico */}
-              <div className="w-20 h-20 rounded-full border-2 border-[#2a5018] bg-[#0d2008] flex flex-col items-center justify-center mx-auto mb-6">
-                <span className="text-[#5aaa30] text-2xl font-black leading-none">15</span>
-                <span className="text-[#2a5018] text-[9px] uppercase tracking-[0.15em] font-bold mt-0.5">dias</span>
+              <div className="w-24 h-24 rounded-full border-2 border-[#2a5018] bg-[#0d2008] flex items-center justify-center mx-auto mb-6"
+                style={{ boxShadow: "inset 0 0 0 5px #0a1806, inset 0 0 0 6px #1e3a12" }}
+              >
+                <div className="flex flex-col items-center justify-center leading-none">
+                  <span className="text-[#5aaa30] text-[30px] font-black leading-none tabular-nums tracking-tight">15</span>
+                  <span className="text-[#3a7a18] text-[9px] uppercase tracking-[0.18em] font-bold mt-1">dias</span>
+                </div>
               </div>
               <p className="text-[#5aaa30] font-black text-xl uppercase tracking-wide mb-5">
                 Garantia 100% sem risco

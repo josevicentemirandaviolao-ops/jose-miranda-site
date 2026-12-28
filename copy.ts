@@ -16,9 +16,9 @@ export const COPY = {
     titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
     subtitulo: "Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",
-    preco_parcelado: "12x de R$39,92",
-    preco_avista: "ou R$397 à vista",
-    badges: ["Acesso imediato", "Garantia 30 dias", "R$1,31/dia", "100% seguro"],
+    preco_avista: "R$397 à vista",
+    preco_parcelado: "ou parcelado em até 12x",
+    badges: ["Acesso imediato", "Garantia 15 dias", "Acesso vitalício", "100% seguro"],
   },
 
   // ── VSL ────────────────────────────────────────────────────
@@ -29,17 +29,17 @@ export const COPY = {
 
   // ── DOR (PAIN POINTS) ──────────────────────────────────────
   dor: {
-    rotulo: "A verdade que ninguém fala",
-    titulo_normal: "Você toca. Você estuda.",
-    titulo_destaque: "Mas na roda ao vivo você trava.",
-    subtitulo: "Existe um momento que separa quem realmente domina o violão de quem só decorou padrões: a roda ao vivo.",
+    rotulo: "O que trava a maioria",
+    titulo_normal: "Você aprende baixaria atrás de baixaria.",
+    titulo_destaque: "Mas a lógica por trás continua invisível.",
+    subtitulo: "Dá pra decorar dezenas de frases e mesmo assim não saber por que elas funcionam. Sem esse entendimento, cada música nova começa do zero.",
     itens: [
-      "A música muda de tom e você fica perdido",
-      "Precisa correr atrás da cifra enquanto toca",
-      "Se o cavaco improvisar, você congela",
-      "Sabe que deveria tocar de ouvido, mas na hora... branco total",
-      "Vê os outros tocando solto e pensa: por que eu não consigo?",
-      "Memoriza posições novas mas esquece as antigas",
+      "Você toca a baixaria certa e não sabe explicar por que ela serve ali",
+      "Aprende a frase num tom e ela não serve em nenhum outro",
+      "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
+      "Sabe o desenho do arpejo, mas não sabe de onde ele vem",
+      "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
+      "Quer montar a sua própria baixaria e não tem de onde partir",
     ],
     culpa_titulo: "A culpa não é sua.",
     culpa_texto: "A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS — funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.",
@@ -51,11 +51,11 @@ export const COPY = {
     titulo_normal: "Aprenda a",
     titulo_destaque: "linguagem",
     titulo_complemento: "do violão 7 cordas,\nnão só os desenhos.",
-    subtitulo: "Quando você entende como os arpejos se constroem, como as escalas se movem e como o cromatismo funciona, você consegue tocar qualquer coisa. Qualquer tom. Qualquer improvisação.",
+    subtitulo: "Aqui você não recebe frases prontas pra copiar. Você recebe o raciocínio: como o arpejo se constrói, como a escala se move e onde o cromatismo entra. É esse entendimento que faz a baixaria parar de ser desenho decorado.",
     cards: [
-      { titulo: "Tocar de ouvido", desc: "Adaptando pra qualquer tom em tempo real, sem cifra." },
-      { titulo: "Autonomia total", desc: "Você pensa e executa. Não memoriza e repete." },
-      { titulo: "Tocar na roda", desc: "Com confiança, improvisar nas baixarias quando precisar." },
+      { titulo: "Pensar em graus, não em posições", desc: "Primeira, terça, quinta, sétima. Quando cada nota tem nome e função, o braço deixa de ser um mapa decorado." },
+      { titulo: "Entender a baixaria que você ouve", desc: "Você analisa a frase, vê por que ela funciona naquele acorde e consegue levá-la pra outro tom." },
+      { titulo: "Montar as suas próprias frases", desc: "Com arpejo, escala e cromatismo no lugar certo, a baixaria deixa de ser cópia e passa a ser sua." },
     ],
   },
 
@@ -83,8 +83,8 @@ export const COPY = {
   // ── PERGUNTA 7 CORDAS ──────────────────────────────────────
   pergunta_7cordas: {
     rotulo: "Para quem toca violão",
-    titulo: "Você já tentou aprender arpejos e escalas no violão de 7 cordas e travou?",
-    subtitulo: "Se sim, este método foi feito para você.",
+    titulo: "Você sabe que precisa estudar arpejos e escalas, mas não sabe quais nem por onde começar.",
+    subtitulo: "O curso começa exatamente aí.",
   },
 
   // ── O QUE VOCÊ RECEBE ──────────────────────────────────────
@@ -162,7 +162,7 @@ export const COPY = {
     de: "de R$791",
     por: "R$397",
     avista_label: "à vista",
-    parcelado: "ou 12x de R$39,92",
+    parcelado: "ou 12x de R$39,92 no cartão",
   },
 
   // ── DEPOIMENTOS ────────────────────────────────────────────
@@ -171,8 +171,6 @@ export const COPY = {
     titulo: "O que os alunos dizem",
     videos: [
       { id: "LGyxic3d7yg", label: "Compilado de alunos" },
-      { id: "RKI9OOMT0So", label: "Aluno — Mentoria José Miranda" },
-      { id: "V80sziU7L2o", label: "Alunos — Mentoria José Miranda" },
     ],
   },
 
@@ -192,9 +190,9 @@ export const COPY = {
   garantia: {
     rotulo: "Risco zero",
     titulo_normal: "Garantia de",
-    titulo_destaque: "30 dias",
+    titulo_destaque: "15 dias",
     titulo_complemento: "ou seu dinheiro de volta",
-    texto: "Se em 30 dias você não sentir que o curso valeu cada centavo, é só pedir o reembolso. Sem burocracia, sem perguntas. O risco é 100% nosso.",
+    texto: "Você vai entrar, assistir as aulas, e em 15 dias vai saber se a metodologia funciona com você. Se não gostar por qualquer motivo, seu dinheiro volta inteiro. Sem perguntas.",
     cta_final: "QUERO COMEÇAR AGORA",
   },
 };
