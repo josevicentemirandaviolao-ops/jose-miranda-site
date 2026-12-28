@@ -30,6 +30,9 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-playfair), 'Playfair Display', serif;
+  /* Playfair usa algarismos antigos por padrao: alguns digitos descem abaixo
+     da linha de base e o numero fica torto no meio do titulo. */
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 ::selection {
