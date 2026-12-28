@@ -529,7 +529,7 @@ export default function LandingPage() {
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
           </p>
           <p className="text-[#b0a890] leading-relaxed mb-4">
-            São mais de <strong className="text-[#e8e0d0]">30 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Espanha e na Itália.
+            São mais de <strong className="text-[#e8e0d0]">30 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Bélgica, na França, na Inglaterra, na Espanha e na Itália.
           </p>
           <p className="text-[#b0a890] leading-relaxed">
             O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.

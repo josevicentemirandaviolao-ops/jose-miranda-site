@@ -180,7 +180,7 @@ export const COPY = {
     nome: "José\nMiranda",
     paragrafos: [
       "Violonista, compositor e professor diplomado pelo Conservatório de Tatuí, a maior escola de música e teatro da América Latina.",
-      "São mais de 30 anos de experiência e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Espanha e na Itália.",
+      "São mais de 30 anos de experiência e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Bélgica, na França, na Inglaterra, na Espanha e na Itália.",
       "O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.",
     ],
     credencial: "Diplomado em Choro · Conservatório de Tatuí/SP",
