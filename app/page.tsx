@@ -274,10 +274,10 @@ export default function LandingPage() {
 
       {/* ── 7 STRINGS DOUBT — layout D2 cinematográfico ── */}
       <section id="pergunta" className="relative bg-[#060606] overflow-hidden min-h-[85vh] flex items-center justify-center">
-        <div className="absolute inset-0" style={{ filter: "brightness(0.55) contrast(1.2) saturate(0.6)" }}>
+        <div className="absolute inset-0" style={{ filter: "brightness(0.8) contrast(1.1) saturate(0.75)" }}>
           <Image src="/images/ze-pergunta-2.webp" alt="José Miranda" fill className="object-contain object-center" />
         </div>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 25%, rgba(6,6,6,0.6) 55%, rgba(6,6,6,0.95) 85%)" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 32%, rgba(6,6,6,0.45) 60%, rgba(6,6,6,0.9) 88%)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, #060606 0%, transparent 20%, transparent 65%, #060606 100%)" }} />
         <div className="relative z-10 text-center px-8 max-w-2xl">
           <div className="flex items-center justify-center gap-3 mb-8">
