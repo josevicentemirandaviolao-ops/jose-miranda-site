@@ -92,14 +92,14 @@ export default function LandingPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-5">
-              Conservatório de Tatuí · +20 anos de ensino
+              Conservatório de Tatuí · +30 anos de ensino
             </p>
             <h1 className="text-4xl md:text-6xl font-bold leading-[1.05] text-white mb-5">
               Mapeie os arpejos, escalas<br />e cromatismos do{" "}
               <span className="text-[#d4a853]">violão brasileiro</span>
             </h1>
             <p className="text-[#999] text-base leading-relaxed max-w-lg mx-auto mb-10">
-              Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.
+              Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.
             </p>
             <CtaButton size="lg" />
             <TrustBadges />
@@ -148,11 +148,11 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-2 gap-3">
             {[
               "Você toca a baixaria certa e não sabe explicar por que ela serve ali",
-              "Aprende a frase num tom e ela não serve em nenhum outro",
-              "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
-              "Sabe o desenho do arpejo, mas não sabe de onde ele vem",
-              "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
               "Quer montar a sua própria baixaria e não tem de onde partir",
+              "Aprende a frase num tom e ela não serve em nenhum outro",
+              "Sabe que o caminho passa pelos arpejos, mas ninguém te mostrou como estudar",
+              "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
+              "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
             ].map((text, i) => (
               <BlurFade key={i} delay={i * 0.07} inView className="h-full">
                 <div className="bg-[#141414] border border-[#252525] rounded-xl p-4 flex gap-3 items-start h-full">
@@ -166,7 +166,7 @@ export default function LandingPage() {
             <div className="bg-[#1a1200] border border-[#d4a85325] rounded-2xl p-6 text-center">
               <p className="text-[#d4a853] font-semibold text-lg mb-2">A culpa não é sua.</p>
               <p className="text-[#888880] leading-relaxed">
-                A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS: funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.
+                A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica enche o braço de posições soltas, que não conversam entre si. Enquanto a música for a mesma, funciona. Na primeira mudança, não sobra do que se segurar.
               </p>
             </div>
           </BlurFade>
@@ -181,7 +181,7 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Aprenda a{" "}
               <span className="text-[#d4a853]">linguagem</span>
-              {" "}do violão 7 cordas,<br className="hidden md:block" /> não só os desenhos.
+              {" "}do violão 6 e 7 cordas,<br className="hidden md:block" /> não só os desenhos.
             </h2>
             <p className="text-[#888880] text-lg leading-relaxed mb-12">
               Aqui você não recebe frases prontas pra copiar. Você recebe o raciocínio: como o arpejo se constrói, como a escala se move e onde o cromatismo entra. É esse entendimento que faz a baixaria parar de ser desenho decorado.
@@ -189,9 +189,9 @@ export default function LandingPage() {
           </BlurFade>
           <div className="grid md:grid-cols-3 gap-6 mb-14">
             {[
-              { title: "Pensar em graus, não em posições", desc: "Primeira, terça, quinta, sétima. Quando cada nota tem nome e função, o braço deixa de ser um mapa decorado." },
+              { title: "Pensar em graus, não em posições", desc: "1ª, 3ª, 5ª, 7ª. Quando você sabe qual grau está tocando, o braço deixa de ser um mapa decorado." },
               { title: "Entender a baixaria que você ouve", desc: "Você analisa a frase, vê por que ela funciona naquele acorde e consegue levá-la pra outro tom." },
-              { title: "Montar as suas próprias frases", desc: "Com arpejo, escala e cromatismo no lugar certo, a baixaria deixa de ser cópia e passa a ser sua." },
+              { title: "Fazer a baixaria copiada virar sua", desc: "Copiar os mestres continua sendo parte do caminho. A diferença é que a frase copiada vira vocabulário, em vez de mais um desenho solto." },
             ].map((card, i) => (
               <BlurFade key={i} delay={i * 0.1} inView className="h-full">
                 <div className="bg-[#161616] border border-[#d4a85318] rounded-2xl p-6 text-left h-full"
@@ -232,10 +232,10 @@ export default function LandingPage() {
                 </div>
                 <ul className="space-y-3.5">
                   {[
-                    "Já toca violão e quer entender a lógica por trás da linguagem do violão 7 cordas",
+                    "Já toca violão e quer entender a lógica por trás da linguagem do violão 6 e 7 cordas",
                     "Quer evoluir em 6 meses o que levaria 1 a 2 anos tentando sozinho",
                     "Tem violão de 6 ou 7 cordas e está comprometido com a prática regular",
-                    "Quer improvisar nas baixarias com confiança",
+                    "Quer as ferramentas para entender as baixarias que sustentam o samba e o choro",
                   ].map((t, i) => (
                     <li key={i} className="flex gap-3 text-sm text-[#c0b8a8] leading-relaxed">
                       <span className="text-[#3a7a18] mt-0.5 shrink-0">·</span>
@@ -257,7 +257,7 @@ export default function LandingPage() {
                   {[
                     "Nunca tocou violão: você precisa de conhecimento básico do instrumento",
                     "Quer decorar padrões prontos: aqui você aprende a entender, não a memorizar",
-                    "Busca um hack rápido em 7 dias: a linguagem leva prática, garantida em 6 meses",
+                    "Busca um atalho de 7 dias, porque fundamento não se resolve em atalho",
                     "Não está disposto a dedicar 20 a 30 minutos por dia de estudo",
                   ].map((t, i) => (
                     <li key={i} className="flex gap-3 text-sm text-[#c0b8a8] leading-relaxed">
@@ -309,7 +309,7 @@ export default function LandingPage() {
               {
                 num: "01",
                 title: "Mais de 120 vídeos em alta qualidade",
-                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades. Dicas de um professor com +20 anos. Não só teoria, como aplicar na prática.",
+                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +30 anos. Não só teoria, como aplicar na prática.",
               },
               {
                 num: "02",
@@ -343,13 +343,13 @@ export default function LandingPage() {
             ))}
           </div>
           <BlurFade delay={0.3} inView className="mt-8">
-            <div className="border border-[#1e3a12] bg-[#0a1806] rounded-xl p-5 flex items-center justify-center gap-4 text-center">
+            <div className="border border-[#1e3a12] bg-[#0a1806] rounded-xl p-5 flex items-center justify-center gap-4">
               <div className="w-10 h-10 rounded-full border border-[#2a5018] bg-[#0d2008] flex items-center justify-center shrink-0">
-                <span className="text-[#5aaa30] text-xs font-black">+</span>
+                <span className="text-[#5aaa30] text-xs font-black leading-none">+</span>
               </div>
-              <div className="text-left">
-                <p className="text-[#5aaa30] font-bold">+500 alunos atendidos</p>
-                <p className="text-[#888880] text-xs mt-0.5">Didática aprovada e resultado comprovado</p>
+              <div className="text-center">
+                <p className="text-[#5aaa30] font-bold leading-tight tabular-nums">+500 alunos atendidos</p>
+                <p className="text-[#888880] text-xs mt-1">Didática aprovada e resultado comprovado</p>
               </div>
             </div>
           </BlurFade>
@@ -368,9 +368,9 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-2 gap-5">
             {[
               { title: "Entender a lógica por trás dos arpejos e escalas", desc: "Não só decorar desenhos. Você vai construir qualquer arpejo partindo da teoria, em qualquer tom." },
-              { title: "Dominar cromatismos e bordaduras", desc: "As características que dão swing e profissionalismo à sua condução no choro e no samba." },
+              { title: "Dominar cromatismos e bordaduras", desc: "O detalhe que dá sotaque brasileiro à sua condução no choro e no samba." },
               { title: "Tocar baixarias com confiança", desc: "O que separa o amador do profissional no violão brasileiro. Você vai fazer isso fluir naturalmente." },
-              { title: "Improvisar nas baixarias", desc: "Quando você entende a lógica, consegue adaptar pra qualquer tom e contexto. Isso é liberdade musical." },
+              { title: "Levar a baixaria para qualquer tom", desc: "Entendendo a construção, a frase que você aprendeu num tom passa a servir em todos os outros." },
             ].map((item, i) => (
               <BlurFade key={i} delay={i * 0.1} inView>
                 <div className="bg-[#161616] rounded-2xl p-6 h-full border-l-2 border-l-[#d4a853] border border-[#242424]"
@@ -403,24 +403,26 @@ export default function LandingPage() {
               {
                 num: "Bônus 01",
                 title: "Masterclass: Cromatismos Essenciais",
-                content: "2 aulas completas (47 min) + 4 apostilas em partitura e tablatura, maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam pra improvisar nas baixarias.",
+                content: "2 aulas completas (50 min) + 4 apostilas em partitura e tablatura, maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam nas baixarias.",
                 value: "R$147",
               },
               {
                 num: "Bônus 02",
                 title: "Bordaduras: O Toque Profissional",
-                content: "4 aulas (22 min) + partituras e tablatura em todos os tons. As bordaduras que dão swing e deixam seu som profissional. O detalhe que separa o amador do músico experiente.",
+                content: "4 aulas sobre as bordaduras que dão sotaque brasileiro ao seu som. O detalhe que separa o amador do músico experiente.",
                 value: "R$97",
               },
             ].map((b, i) => (
               <BlurFade key={i} delay={i * 0.15} inView>
-                <div className="bg-[#1a1200] border border-[#d4a85330] rounded-2xl p-7 relative overflow-hidden h-full"
+                <div className="bg-[#1a1200] border border-[#d4a85330] rounded-2xl p-7 overflow-hidden h-full flex flex-col"
                   style={{ boxShadow: "0 0 40px rgba(212,168,83,0.05)" }}
                 >
-                  <div className="absolute top-5 right-5 text-[#d4a85350] text-xs font-bold line-through tabular-nums tracking-tight">{b.value}</div>
-                  <div className="text-[10px] text-[#d4a853] font-bold uppercase tracking-[0.2em] mb-3">{b.num}</div>
-                  <h3 className="font-bold text-lg text-[#e8e0d0] mb-3 pr-16">{b.title}</h3>
-                  <p className="text-[#888880] text-sm leading-relaxed mb-5">{b.content}</p>
+                  <div className="flex items-baseline justify-between gap-4 mb-3">
+                    <span className="text-[10px] text-[#d4a853] font-bold uppercase tracking-[0.2em]">{b.num}</span>
+                    <span className="text-[10px] text-[#d4a85350] font-bold uppercase tracking-[0.2em] line-through tabular-nums">{b.value}</span>
+                  </div>
+                  <h3 className="font-bold text-lg text-[#e8e0d0] mb-3">{b.title}</h3>
+                  <p className="text-[#888880] text-sm leading-relaxed mb-5 flex-1">{b.content}</p>
                   <div className="text-[#5aaa30] text-xs font-bold tracking-widest uppercase">Incluído sem custo</div>
                 </div>
               </BlurFade>
@@ -524,13 +526,13 @@ export default function LandingPage() {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
           <p className="text-[#b0a890] leading-relaxed mb-4">
             Violonista, compositor e professor diplomado pelo{" "}
-            <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, uma das maiores escolas de música clássica brasileira do país.
+            <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
           </p>
           <p className="text-[#b0a890] leading-relaxed mb-4">
-            Com mais de <strong className="text-[#e8e0d0]">20 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube, José tocou em rodas de choro, sambas e palcos por todo o Brasil.
+            São mais de <strong className="text-[#e8e0d0]">30 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Espanha e na Itália.
           </p>
           <p className="text-[#b0a890] leading-relaxed">
-            Seus alunos elogiam consistentemente a qualidade do ensino: a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.
+            O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <span className="h-px w-8 bg-[#d4a85350]" />
@@ -596,12 +598,25 @@ export default function LandingPage() {
               },
               {
                 q: "Quanto tempo preciso dedicar por dia?",
-                a: "O recomendado é 20 a 30 minutos de prática diária. Com essa dedicação, você vai notar resultado em semanas e dominar a linguagem em até 6 meses.",
+                a: "O recomendado é 20 a 30 minutos de prática diária. Com essa dedicação, você nota resultado em semanas e, em 6 meses, é outro músico no instrumento.",
               },
             ].map((item, i) => (
               <FaqItem key={i} question={item.q} answer={item.a} delay={i * 0.05} />
             ))}
           </div>
+          <BlurFade delay={0.2} inView className="mt-8 text-center">
+            <p className="text-[#888880] text-sm">
+              Ficou com outra dúvida?{" "}
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#d4a853] font-semibold underline underline-offset-4 decoration-[#d4a85350] hover:decoration-[#d4a853] transition-colors"
+              >
+                Me chame no WhatsApp
+              </a>
+            </p>
+          </BlurFade>
         </div>
       </section>
 
@@ -623,16 +638,20 @@ export default function LandingPage() {
       </section>
 
       {/* ── FOOTER ───────────────────────────────────── */}
-      <footer className="py-10 px-4 border-t border-[#1e1e1e] text-center text-[#444440] text-xs">
-        <p className="mb-3">© José Miranda Violão. Todos os direitos reservados.</p>
+      <footer className="py-12 px-4 border-t border-[#1e1e1e] text-center">
         <a
           href={WHATSAPP}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#d4a85370] hover:text-[#d4a853] transition-colors"
+          className="inline-flex items-center gap-2.5 border border-[#d4a85350] hover:border-[#d4a853] hover:bg-[#d4a85310] rounded-xl px-7 py-4 text-[#d4a853] font-semibold text-sm transition-colors"
         >
-          Dúvidas? Fale no WhatsApp
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
+            <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z" />
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.21-8.24 8.21z" />
+          </svg>
+          Ficou com dúvida? Fale comigo no WhatsApp
         </a>
+        <p className="mt-8 text-[#444440] text-xs">© José Miranda Violão. Todos os direitos reservados.</p>
       </footer>
 
     </main>

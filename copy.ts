@@ -12,9 +12,9 @@ export const COPY = {
 
   // ── CAPA ───────────────────────────────────────────────────
   hero: {
-    rotulo: "Conservatório de Tatuí · +20 anos de ensino",
+    rotulo: "Conservatório de Tatuí · +30 anos de ensino",
     titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
-    subtitulo: "Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda, em qualquer tom, sem depender de cifra.",
+    subtitulo: "Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",
     preco_avista: "R$397 à vista",
     preco_parcelado: "ou parcelado em até 12x",
@@ -35,14 +35,14 @@ export const COPY = {
     subtitulo: "Dá pra decorar dezenas de frases e mesmo assim não saber por que elas funcionam. Sem esse entendimento, cada música nova começa do zero.",
     itens: [
       "Você toca a baixaria certa e não sabe explicar por que ela serve ali",
-      "Aprende a frase num tom e ela não serve em nenhum outro",
-      "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
-      "Sabe o desenho do arpejo, mas não sabe de onde ele vem",
-      "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
       "Quer montar a sua própria baixaria e não tem de onde partir",
+      "Aprende a frase num tom e ela não serve em nenhum outro",
+      "Sabe que o caminho passa pelos arpejos, mas ninguém te mostrou como estudar",
+      "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
+      "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
     ],
     culpa_titulo: "A culpa não é sua.",
-    culpa_texto: "A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica é como dirigir olhando só pro GPS — funciona enquanto a rota é a mesma. Quando sai do caminho, você se perde.",
+    culpa_texto: "A culpa é do método que você aprendeu. Decorar desenho sem entender a lógica enche o braço de posições soltas, que não conversam entre si. Enquanto a música for a mesma, funciona. Na primeira mudança, não sobra do que se segurar.",
   },
 
   // ── SOLUÇÃO ────────────────────────────────────────────────
@@ -50,12 +50,12 @@ export const COPY = {
     rotulo: "A diferença",
     titulo_normal: "Aprenda a",
     titulo_destaque: "linguagem",
-    titulo_complemento: "do violão 7 cordas,\nnão só os desenhos.",
+    titulo_complemento: "do violão 6 e 7 cordas,\nnão só os desenhos.",
     subtitulo: "Aqui você não recebe frases prontas pra copiar. Você recebe o raciocínio: como o arpejo se constrói, como a escala se move e onde o cromatismo entra. É esse entendimento que faz a baixaria parar de ser desenho decorado.",
     cards: [
-      { titulo: "Pensar em graus, não em posições", desc: "Primeira, terça, quinta, sétima. Quando cada nota tem nome e função, o braço deixa de ser um mapa decorado." },
+      { titulo: "Pensar em graus, não em posições", desc: "1ª, 3ª, 5ª, 7ª. Quando você sabe qual grau está tocando, o braço deixa de ser um mapa decorado." },
       { titulo: "Entender a baixaria que você ouve", desc: "Você analisa a frase, vê por que ela funciona naquele acorde e consegue levá-la pra outro tom." },
-      { titulo: "Montar as suas próprias frases", desc: "Com arpejo, escala e cromatismo no lugar certo, a baixaria deixa de ser cópia e passa a ser sua." },
+      { titulo: "Fazer a baixaria copiada virar sua", desc: "Copiar os mestres continua sendo parte do caminho. A diferença é que a frase copiada vira vocabulário, em vez de mais um desenho solto." },
     ],
   },
 
@@ -66,16 +66,16 @@ export const COPY = {
     titulo_complemento: "?",
     sim_label: "É pra você se:",
     sim_itens: [
-      "Já toca violão e quer entender a lógica por trás da linguagem do violão 7 cordas",
+      "Já toca violão e quer entender a lógica por trás da linguagem do violão 6 e 7 cordas",
       "Quer evoluir em 6 meses o que levaria 1 a 2 anos tentando sozinho",
       "Tem violão de 6 ou 7 cordas e está comprometido com a prática regular",
-      "Quer improvisar nas baixarias com confiança",
+      "Quer as ferramentas para entender as baixarias que sustentam o samba e o choro",
     ],
     nao_label: "Não é pra você se:",
     nao_itens: [
       "Nunca tocou violão — você precisa de conhecimento básico do instrumento",
       "Quer decorar padrões prontos — aqui você aprende a entender, não a memorizar",
-      "Busca um hack rápido em 7 dias — a linguagem leva prática, garantida em 6 meses",
+      "Busca um atalho de 7 dias, porque fundamento não se resolve em atalho",
       "Não está disposto a dedicar 20 a 30 minutos por dia de estudo",
     ],
   },
@@ -96,7 +96,7 @@ export const COPY = {
       {
         num: "01",
         titulo: "Mais de 120 vídeos em alta qualidade",
-        desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades. Dicas de um professor com +20 anos. Não só teoria — como aplicar na prática.",
+        desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +30 anos. Não só teoria, como aplicar na prática.",
       },
       {
         num: "02",
@@ -124,9 +124,9 @@ export const COPY = {
     titulo: "Depois do curso você vai:",
     itens: [
       { titulo: "Entender a lógica por trás dos arpejos e escalas", desc: "Não só decorar desenhos. Você vai construir qualquer arpejo partindo da teoria, em qualquer tom." },
-      { titulo: "Dominar cromatismos e bordaduras", desc: "As características que dão swing e profissionalismo à sua condução no choro e no samba." },
+      { titulo: "Dominar cromatismos e bordaduras", desc: "O detalhe que dá sotaque brasileiro à sua condução no choro e no samba." },
       { titulo: "Tocar baixarias com confiança", desc: "O que separa o amador do profissional no violão brasileiro. Você vai fazer isso fluir naturalmente." },
-      { titulo: "Improvisar nas baixarias", desc: "Quando você entende a lógica, consegue adaptar pra qualquer tom e contexto. Isso é liberdade musical." },
+      { titulo: "Levar a baixaria para qualquer tom", desc: "Entendendo a construção, a frase que você aprendeu num tom passa a servir em todos os outros." },
     ],
   },
 
@@ -140,13 +140,13 @@ export const COPY = {
       {
         num: "Bônus 01",
         titulo: "Masterclass: Cromatismos Essenciais",
-        desc: "2 aulas completas (47 min) + 4 apostilas em partitura e tablatura — maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam pra improvisar nas baixarias.",
+        desc: "2 aulas completas (50 min) + 4 apostilas em partitura e tablatura, maiores, menores, 6 e 7 cordas. Aprenda os cromatismos que profissionais usam nas baixarias.",
         valor: "R$147",
       },
       {
         num: "Bônus 02",
         titulo: "Bordaduras: O Toque Profissional",
-        desc: "4 aulas (22 min) + partituras e tablatura em todos os tons. As bordaduras que dão swing e deixam seu som profissional. O detalhe que separa o amador do músico experiente.",
+        desc: "4 aulas sobre as bordaduras que dão sotaque brasileiro ao seu som. O detalhe que separa o amador do músico experiente.",
         valor: "R$97",
       },
     ],
@@ -179,9 +179,9 @@ export const COPY = {
     rotulo: "Quem criou este método",
     nome: "José\nMiranda",
     paragrafos: [
-      "Violonista, compositor e professor diplomado pelo Conservatório de Tatuí, uma das maiores escolas de música clássica brasileira do país.",
-      "Com mais de 20 anos de experiência e dezenas de milhares de seguidores no YouTube, José tocou em rodas de choro, sambas e palcos por todo o Brasil.",
-      "Seus alunos elogiam consistentemente a qualidade do ensino — a precisão técnica e didática que só vem de quem viveu a música brasileira de dentro.",
+      "Violonista, compositor e professor diplomado pelo Conservatório de Tatuí, a maior escola de música e teatro da América Latina.",
+      "São mais de 30 anos de experiência e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Japão, na Holanda, na Espanha e na Itália.",
+      "O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.",
     ],
     credencial: "Diplomado em Choro · Conservatório de Tatuí/SP",
   },
