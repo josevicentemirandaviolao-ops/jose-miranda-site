@@ -279,13 +279,15 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 32%, rgba(6,6,6,0.45) 60%, rgba(6,6,6,0.9) 88%)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, #060606 0%, transparent 20%, transparent 65%, #060606 100%)" }} />
+        {/* Escurecedor atrás do texto, pra ler em cima da camisa clara */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 72% 48% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 55%, transparent 90%)" }} />
         <div className="relative z-10 text-center px-8 max-w-2xl">
           <div className="flex items-center justify-center gap-3 mb-8">
             <span className="h-px w-8 bg-[#d4a853]" />
             <span className="text-[11px] tracking-[0.3em] uppercase text-[#d4a853]">Para quem toca violão</span>
             <span className="h-px w-8 bg-[#d4a853]" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.85)" }}>
             Você sabe que precisa estudar arpejos e escalas, mas não sabe quais nem por onde começar.
           </h2>
           <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>O curso começa exatamente aí.</p>
