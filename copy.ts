@@ -67,7 +67,7 @@ export const COPY = {
     sim_label: "É pra você se:",
     sim_itens: [
       "Já toca violão e quer entender a lógica por trás da linguagem do violão 6 e 7 cordas",
-      "Quer evoluir em 6 meses o que levaria 1 a 2 anos tentando sozinho",
+      "Quer um caminho organizado, em vez de ficar juntando pedaços sozinho",
       "Tem violão de 6 ou 7 cordas e está comprometido com a prática regular",
       "Quer as ferramentas para entender as baixarias que sustentam o samba e o choro",
     ],
