@@ -115,8 +115,7 @@ export function AvisoCookies() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-[#2a2a2a] bg-[#161616f2] p-4 shadow-2xl sm:flex sm:items-center sm:gap-4"
     >
       <p className="text-[13px] leading-relaxed text-[#b8b0a0]">
-        Se você der OK, usamos cookies do Google Analytics, da Meta e do Microsoft Clarity para
-        medir as visitas e os anúncios.{" "}
+        Usamos cookies para medir as visitas e os anúncios.{" "}
         <a href="/privacidade" className="text-[#d4a853] underline">
           Saiba mais
         </a>
