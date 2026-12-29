@@ -608,6 +608,14 @@ export default function LandingPage() {
                 a: "Não! Você precisa apenas de um violão comum. Todos os vídeos, exercícios e apostilas são adaptadas para violão 6 e 7 cordas.",
               },
               {
+                q: "Que nível eu preciso ter?",
+                a: "Você precisa ter conhecimento básico do violão. Se nunca tocou, este curso ainda não é para você.",
+              },
+              {
+                q: "Quais são as formas de pagamento?",
+                a: "Cartão de crédito em até 12x (com juros), Pix, boleto ou PayPal.",
+              },
+              {
                 q: "Como funciona o prazo de garantia?",
                 a: "Você terá 15 dias para testar e solicitar o reembolso, não importa o motivo. Nenhuma pergunta será feita.",
               },
