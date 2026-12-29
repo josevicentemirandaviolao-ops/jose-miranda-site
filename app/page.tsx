@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import Lenis from "lenis";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { VideoYoutube } from "@/components/video-youtube";
+import { enviar, linkHotmart, observarPagina, PosicaoCompra } from "@/lib/rastreamento";
+import { BotaoPreferenciasCookies } from "@/components/cookies";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
 const VSL_ID = "mgEPakRqe3k";
@@ -24,11 +27,19 @@ function GoldLabel({ children }: { children: ReactNode }) {
   );
 }
 
-function CtaButton({ size = "lg" }: { size?: "lg" | "md" }) {
+// Parâmetros da URL (vazio no HTML gerado no build).
+const semAssinatura = () => () => {};
+function useParametros() {
+  return useSyncExternalStore(semAssinatura, () => window.location.search, () => "");
+}
+
+function CtaButton({ size = "lg", posicao }: { size?: "lg" | "md"; posicao: PosicaoCompra }) {
+  const parametros = useParametros();
   const pad = size === "lg" ? "px-10 py-5 text-base" : "px-8 py-4 text-sm";
   return (
     <a
-      href={CHECKOUT}
+      href={linkHotmart(CHECKOUT, parametros, posicao)}
+      onClick={() => enviar("clique_comprar", { posicao })}
       target="_blank"
       rel="noopener noreferrer"
       className={`btn-cta ${pad} block w-full max-w-md mx-auto`}
@@ -64,6 +75,8 @@ export default function LandingPage() {
     requestAnimationFrame(raf);
     return () => lenis.destroy();
   }, []);
+
+  useEffect(() => observarPagina(), []);
 
   return (
     <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
@@ -101,7 +114,7 @@ export default function LandingPage() {
             <p className="text-[#999] text-base leading-relaxed max-w-lg mx-auto mb-10">
               Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.
             </p>
-            <CtaButton size="lg" />
+            <CtaButton size="lg" posicao="topo" />
             <TrustBadges />
           </motion.div>
         </div>
@@ -118,13 +131,7 @@ export default function LandingPage() {
             <div className="relative rounded-2xl overflow-hidden aspect-video shadow-2xl ring-1 ring-[#d4a85325]"
               style={{ boxShadow: "0 0 60px rgba(212, 168, 83, 0.08), 0 20px 60px rgba(0,0,0,0.6)" }}
             >
-              <iframe
-                src={`https://www.youtube.com/embed/${VSL_ID}`}
-                title="Vídeo de vendas"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-              />
+              <VideoYoutube id={VSL_ID} titulo="Vídeo de vendas" video="vendas" />
             </div>
           </BlurFade>
         </div>
@@ -205,7 +212,7 @@ export default function LandingPage() {
             ))}
           </div>
           <BlurFade delay={0.2} inView>
-            <CtaButton />
+            <CtaButton posicao="solucao" />
             <TrustBadges />
           </BlurFade>
         </div>
@@ -359,7 +366,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── RESULTS ───────────────────────────────────── */}
-      <section className="py-24 px-4">
+      <section id="resultados" className="py-24 px-4">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Didática aprovada</GoldLabel>
@@ -464,7 +471,7 @@ export default function LandingPage() {
               <div className="text-6xl font-black text-[#d4a853] mb-1 tracking-tight tabular-nums">R$397</div>
               <div className="text-[#555550] text-sm mb-1">à vista</div>
               <div className="text-[#888880] text-sm mb-10 tabular-nums">ou 12x de R$39,92 no cartão</div>
-              <CtaButton size="lg" />
+              <CtaButton size="lg" posicao="preco" />
               <TrustBadges />
             </div>
           </BlurFade>
@@ -474,7 +481,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── TESTIMONIALS ─────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="depoimentos" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Resultado real</GoldLabel>
@@ -491,13 +498,7 @@ export default function LandingPage() {
                   style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
                 >
                   <div className="aspect-video">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${video.id}`}
-                      title="Depoimento de aluno"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                    />
+                    <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" />
                   </div>
                   <div className="px-4 py-3 border-t border-[#1e1e1e]">
                     <div className="text-[#555550] text-xs">{video.label}</div>
@@ -575,7 +576,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── FAQ ───────────────────────────────────────── */}
-      <section className="py-24 px-4">
+      <section id="faq" className="py-24 px-4">
         <div className="max-w-2xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <h2 className="text-3xl font-bold">Perguntas frequentes</h2>
@@ -611,6 +612,7 @@ export default function LandingPage() {
               Ficou com outra dúvida?{" "}
               <a
                 href={WHATSAPP}
+                onClick={() => enviar("clique_whatsapp", { posicao: "faq" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#d4a853] font-semibold underline underline-offset-4 decoration-[#d4a85350] hover:decoration-[#d4a853] transition-colors"
@@ -623,7 +625,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#111111]">
+      <section id="final" className="py-24 px-4 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
           <BlurFade inView>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -633,7 +635,7 @@ export default function LandingPage() {
             <p className="text-[#888880] mb-10">
               Junte-se a mais de 500 alunos que já transformaram sua forma de tocar.
             </p>
-            <CtaButton size="lg" />
+            <CtaButton size="lg" posicao="final" />
             <TrustBadges />
           </BlurFade>
         </div>
@@ -643,6 +645,7 @@ export default function LandingPage() {
       <footer className="py-12 px-4 border-t border-[#1e1e1e] text-center">
         <a
           href={WHATSAPP}
+          onClick={() => enviar("clique_whatsapp", { posicao: "rodape" })}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2.5 border border-[#d4a85350] hover:border-[#d4a853] hover:bg-[#d4a85310] rounded-xl px-7 py-4 text-[#d4a853] font-semibold text-sm transition-colors"
@@ -654,6 +657,15 @@ export default function LandingPage() {
           Ficou com dúvida? Fale comigo no WhatsApp
         </a>
         <p className="mt-8 text-[#444440] text-xs">© José Miranda Violão. Todos os direitos reservados.</p>
+        <p className="mt-2 text-[#888880] text-xs">
+          28.544.552 JOSE VICENTE MIRANDA FILHO · CNPJ 28.544.552/0001-80
+          <br />
+          <a href="mailto:suportejosemiranda@gmail.com" className="underline hover:text-[#d4a853]">suportejosemiranda@gmail.com</a>
+        </p>
+        <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[#888880]">
+          <a href="/privacidade" className="underline hover:text-[#d4a853]">Política de privacidade</a>
+          <BotaoPreferenciasCookies className="underline hover:text-[#d4a853] cursor-pointer" />
+        </div>
       </footer>
 
     </main>
@@ -666,6 +678,9 @@ function FaqItem({ question, answer, delay = 0 }: { question: string; answer: st
     <BlurFade delay={delay} inView>
       <details
         ref={ref}
+        onToggle={(e) => {
+          if (e.currentTarget.open) enviar("faq_aberta", { pergunta: question });
+        }}
         className="group bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden cursor-pointer"
         style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
       >
