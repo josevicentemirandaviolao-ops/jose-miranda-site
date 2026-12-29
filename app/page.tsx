@@ -478,7 +478,7 @@ export default function LandingPage() {
               <div className="text-[#555550] text-sm mb-2 line-through tabular-nums">de R$791</div>
               <div className="text-6xl font-black text-[#d4a853] mb-1 tracking-tight tabular-nums">R$397</div>
               <div className="text-[#555550] text-sm mb-1">à vista</div>
-              <div className="text-[#888880] text-sm mb-10 tabular-nums">ou 12x de R$39,92 no cartão</div>
+              <div className="text-[#888880] text-sm mb-10 tabular-nums">ou 12x de R$41,06 no cartão</div>
               <CtaButton size="lg" posicao="preco" />
               <TrustBadges />
             </div>

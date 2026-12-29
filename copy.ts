@@ -162,7 +162,7 @@ export const COPY = {
     de: "de R$791",
     por: "R$397",
     avista_label: "à vista",
-    parcelado: "ou 12x de R$39,92 no cartão",
+    parcelado: "ou 12x de R$41,06 no cartão",
   },
 
   // ── DEPOIMENTOS ────────────────────────────────────────────
