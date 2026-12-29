@@ -150,7 +150,7 @@ export default function LandingPage() {
               <span className="text-[#d4a853]">Mas a lógica por trás continua invisível.</span>
             </h2>
             <p className="text-[#888880] text-lg mb-10">
-              Dá pra decorar dezenas de frases e mesmo assim não saber por que elas funcionam. Sem esse entendimento, cada música nova começa do zero.
+              Baixaria é a frase que o violão faz nos graves, no choro, no samba e também em outros estilos. Dá pra decorar dezenas delas e mesmo assim não saber por que funcionam. Sem esse entendimento, cada música nova começa do zero.
             </p>
           </BlurFade>
           <div className="grid md:grid-cols-2 gap-3">

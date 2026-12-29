@@ -32,7 +32,7 @@ export const COPY = {
     rotulo: "O que trava a maioria",
     titulo_normal: "Você aprende baixaria atrás de baixaria.",
     titulo_destaque: "Mas a lógica por trás continua invisível.",
-    subtitulo: "Dá pra decorar dezenas de frases e mesmo assim não saber por que elas funcionam. Sem esse entendimento, cada música nova começa do zero.",
+    subtitulo: "Baixaria é a frase que o violão faz nos graves, no choro, no samba e também em outros estilos. Dá pra decorar dezenas delas e mesmo assim não saber por que funcionam. Sem esse entendimento, cada música nova começa do zero.",
     itens: [
       "Você toca a baixaria certa e não sabe explicar por que ela serve ali",
       "Quer montar a sua própria baixaria e não tem de onde partir",
