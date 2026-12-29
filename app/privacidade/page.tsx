@@ -62,6 +62,13 @@ export default function Privacidade() {
         Os dados das visitas são guardados por até 14 meses.
       </p>
 
+      <h2 style={titulo}>Contagem do aviso de cookies</h2>
+      <p>
+        Contamos quantas vezes o &quot;OK&quot; e o &quot;Não permito&quot; são clicados no aviso.
+        É um número anônimo, somado por dia, sem cookie, sem identificador e sem
+        guardar o seu endereço IP.
+      </p>
+
       <h2 style={titulo}>Como mudar sua escolha</h2>
       <p>
         Você pode mudar a sua escolha a qualquer momento, aqui ou no rodapé

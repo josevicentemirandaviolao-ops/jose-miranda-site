@@ -61,6 +61,10 @@ function apagarCookies() {
 }
 
 function escolher(escolha: Escolha) {
+  // Contagem anônima, só da primeira escolha (mudar depois não conta de novo).
+  if (lerEscolha() === "nenhuma") {
+    navigator.sendBeacon?.("/api/escolha", escolha === "aceito" ? "ok" : "nao");
+  }
   naMemoria = escolha;
   reaberto = false;
   try {
