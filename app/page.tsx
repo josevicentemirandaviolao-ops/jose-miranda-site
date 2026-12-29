@@ -612,6 +612,10 @@ export default function LandingPage() {
                 a: "Você precisa ter conhecimento básico do violão. Se nunca tocou, este curso ainda não é para você.",
               },
               {
+                q: "Preciso ler partitura?",
+                a: "Não. Todo o material tem partitura e tablatura, inclusive a apostila de arpejos. E você ainda conta com os diagramas do braço do violão.",
+              },
+              {
                 q: "Quais são as formas de pagamento?",
                 a: "Cartão de crédito em até 12x (com juros), Pix, boleto ou PayPal.",
               },
