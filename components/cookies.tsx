@@ -1,7 +1,7 @@
 "use client";
 
 // Aviso de cookies. O Tag Manager (e com ele GA4, Meta e Clarity) só é carregado
-// depois de "Aceitar". Os sinais que já estão no dataLayer são aproveitados.
+// depois do "OK". Os sinais que já estão no dataLayer são aproveitados.
 
 import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
@@ -104,9 +104,6 @@ export function AvisoCookies() {
   const naPagina = medir || caminho.startsWith("/privacidade");
   if (!naPagina || escolha === "servidor" || (escolha !== "nenhuma" && !aberto)) return null;
 
-  const botao =
-    "flex-1 sm:flex-none sm:w-32 rounded-lg border border-[#d4a853] px-4 py-2.5 text-sm font-semibold text-[#e8e0d0] hover:bg-[#d4a85320] transition-colors cursor-pointer";
-
   return (
     <div
       role="region"
@@ -114,21 +111,29 @@ export function AvisoCookies() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-[#2a2a2a] bg-[#161616f2] p-4 shadow-2xl sm:flex sm:items-center sm:gap-4"
     >
       <p className="text-[13px] leading-relaxed text-[#b8b0a0]">
-        Se você aceitar, usamos cookies do Google Analytics, da Meta e do Microsoft Clarity para
+        Se você der OK, usamos cookies do Google Analytics, da Meta e do Microsoft Clarity para
         medir as visitas e os anúncios.{" "}
         <a href="/privacidade" className="text-[#d4a853] underline">
           Saiba mais
         </a>
         {aberto && escolha !== "nenhuma" && (
-          <> · Sua escolha atual: {escolha === "aceito" ? "aceitar" : "recusar"}.</>
+          <> · Sua escolha atual: {escolha === "aceito" ? "permitido" : "não permitido"}.</>
         )}
       </p>
-      <div className="mt-3 flex gap-2 sm:mt-0 shrink-0">
-        <button type="button" className={botao} onClick={() => escolher("recusado")}>
-          Recusar
+      <div className="mt-3 flex flex-col items-center sm:mt-0 sm:shrink-0">
+        <button
+          type="button"
+          className="w-full sm:w-44 rounded-xl bg-[#d4a853] px-6 py-3.5 text-lg font-bold text-[#1a1200] hover:bg-[#e3bb6a] transition-colors cursor-pointer"
+          onClick={() => escolher("aceito")}
+        >
+          OK
         </button>
-        <button type="button" className={botao} onClick={() => escolher("aceito")}>
-          Aceitar
+        <button
+          type="button"
+          className="mt-1 px-3 py-2 text-xs text-[#9a9488] underline underline-offset-2 cursor-pointer"
+          onClick={() => escolher("recusado")}
+        >
+          Não permito
         </button>
       </div>
     </div>

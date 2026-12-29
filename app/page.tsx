@@ -506,7 +506,7 @@ export default function LandingPage() {
                   style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
                 >
                   <div className="aspect-video">
-                    <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" />
+                    <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" capa="/images/capa-depoimentos.webp" />
                   </div>
                   <div className="px-4 py-3 border-t border-[#1e1e1e]">
                     <div className="text-[#555550] text-xs">{video.label}</div>
@@ -528,6 +528,8 @@ export default function LandingPage() {
           <div className="lg:hidden absolute left-[49%] right-3 -top-4">
             <p className="text-[9px] tracking-[0.2em] uppercase leading-relaxed text-[#d4a853] mb-1.5">Quem criou este método</p>
             <h2 className="text-[clamp(26px,8.5vw,48px)] font-bold text-white leading-[1.0]">José<br />Miranda</h2>
+            {/* Filete amarelo, o mesmo das capas do Instagram */}
+            <span className="block w-6 h-[2px] bg-[#ffc100] mt-2" />
           </div>
         </div>
         {/* Vinheta borda */}
@@ -543,7 +545,8 @@ export default function LandingPage() {
         <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
         <div className="relative z-10 mx-auto max-w-xl px-6 pt-2 pb-12 lg:mx-0 lg:p-16 lg:absolute lg:bottom-16 lg:left-0">
           <p className="hidden lg:block text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
-          <h2 className="hidden lg:block text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+          <h2 className="hidden lg:block text-5xl font-bold text-white mb-3 leading-[1.0]">José<br />Miranda</h2>
+          <span className="hidden lg:block w-8 h-[3px] bg-[#ffc100] mb-5" />
           <p className="text-[#b0a890] leading-relaxed mb-4">
             Violonista, compositor e professor diplomado pelo{" "}
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.

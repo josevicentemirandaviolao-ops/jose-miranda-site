@@ -94,3 +94,24 @@ h1, h2, h3, h4 {
   height: 1px;
   background: linear-gradient(90deg, transparent, #d4a85360, transparent);
 }
+
+/* Reflexo discreto que passa no botão dos comentários a cada 4,5 segundos */
+.reflexo { position: relative; overflow: hidden; }
+.reflexo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: reflexo 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes reflexo {
+  0% { transform: translateX(-100%); }
+  30%, 100% { transform: translateX(100%); }
+}
+details[open] .reflexo::after,
+.reflexo:empty::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reflexo::after { display: none; }
+}

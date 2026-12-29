@@ -40,7 +40,7 @@ export function DepoimentosEscritos() {
           “Foi a melhor explicação sobre arpejos no sete cordas.”
         </span>
         <span className="block text-xs text-[#888880] mt-2">@eliasflorentino3010, no YouTube</span>
-        <span className="inline-flex items-center gap-2 mt-5 px-7 py-3.5 rounded-full bg-[#d4a853] text-[#1a1200] text-sm font-bold uppercase tracking-wide">
+        <span className="reflexo inline-flex items-center gap-2 mt-5 px-7 py-3.5 rounded-full bg-[#d4a853] text-[#1a1200] text-sm font-bold uppercase tracking-wide">
           <span className="group-open:hidden">Ver mais {depoimentos.length - 1} comentários</span>
           <span className="hidden group-open:inline">Fechar comentários</span>
           <span className="group-open:rotate-180 transition-transform duration-200">▾</span>

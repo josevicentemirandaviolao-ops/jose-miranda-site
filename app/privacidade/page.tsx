@@ -28,8 +28,8 @@ export default function Privacidade() {
       <h2 style={titulo}>Visitas a este site</h2>
       <p>
         Na página do curso, as ferramentas abaixo só são ligadas se você clicar
-        em &quot;Aceitar&quot; no aviso de cookies. A base legal é o seu consentimento.
-        Quem recusa navega e compra normalmente.
+        em &quot;OK&quot; no aviso de cookies. A base legal é o seu consentimento.
+        Quem não permite navega e compra normalmente.
       </p>
       <ul style={{ paddingLeft: 20, listStyle: "disc", marginTop: 12 }}>
         <li>
@@ -64,8 +64,8 @@ export default function Privacidade() {
 
       <h2 style={titulo}>Como mudar sua escolha</h2>
       <p>
-        Você pode aceitar ou recusar de novo a qualquer momento, aqui ou no rodapé
-        da página do curso. Ao recusar, deixamos de medir e apagamos os cookies de
+        Você pode mudar a sua escolha a qualquer momento, aqui ou no rodapé
+        da página do curso. Se você não permitir, deixamos de medir e apagamos os cookies de
         medição gravados no endereço deste site. Também é possível bloquear ou
         apagar cookies nas configurações do seu navegador.
       </p>
@@ -83,7 +83,7 @@ export default function Privacidade() {
         YouTube é carregado e pode gravar cookies próprios. A compra é feita na
         Hotmart, que tem sua própria política de privacidade. O link para a Hotmart
         leva a informação de origem da visita (por exemplo, o anúncio e o botão
-        clicado), mesmo para quem recusa os cookies.
+        clicado), mesmo para quem não permite os cookies.
       </p>
 
       <h2 style={titulo}>Seus direitos</h2>
