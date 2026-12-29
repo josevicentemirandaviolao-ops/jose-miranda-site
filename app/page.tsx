@@ -98,7 +98,7 @@ export default function LandingPage() {
             style={{ background: `radial-gradient(ellipse 60% 60% at 50% 38%, rgba(212,168,83,0.18) 0%, transparent 65%)` }}
           />
         </div>
-        <div className="relative z-10 flex flex-col items-center text-center px-6 -mt-20 pb-16">
+        <div className="relative z-10 flex flex-col items-center text-center px-6 -mt-20 pb-8 lg:pb-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── VSL ─────────────────────────────────────── */}
-      <section id="vsl" className="py-20 px-4">
+      <section id="vsl" className="py-10 lg:py-20 px-4">
         <div className="max-w-3xl mx-auto">
           <BlurFade className="text-center mb-10" inView>
             <GoldLabel>Assista antes de decidir</GoldLabel>
@@ -140,7 +140,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── PAIN POINTS ───────────────────────────────── */}
-      <section id="dor" className="py-24 px-4 bg-[#111111]">
+      <section id="dor" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-3xl mx-auto">
           <BlurFade inView>
             <GoldLabel>O que trava a maioria</GoldLabel>
@@ -181,7 +181,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── SOLUTION ─────────────────────────────────── */}
-      <section id="solucao" className="py-24 px-4">
+      <section id="solucao" className="py-12 lg:py-24 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <BlurFade inView>
             <GoldLabel>A diferença</GoldLabel>
@@ -221,7 +221,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── FOR WHO ───────────────────────────────────── */}
-      <section id="para_quem" className="py-24 px-4 bg-[#111111]">
+      <section id="para_quem" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <h2 className="text-3xl md:text-4xl font-bold">
@@ -280,21 +280,28 @@ export default function LandingPage() {
       </section>
 
       {/* ── 7 STRINGS DOUBT — layout D2 cinematográfico ── */}
-      <section id="pergunta" className="relative bg-[#060606] overflow-hidden min-h-[85vh] flex items-center justify-center">
-        <div className="absolute inset-0" style={{ filter: "brightness(0.8) contrast(1.1) saturate(0.75)" }}>
-          <Image src="/images/ze-pergunta-2.webp" alt="José Miranda" fill className="object-contain object-center" />
+      <section id="pergunta" className="relative bg-[#060606] overflow-hidden flex flex-col items-center pt-10 pb-12 lg:py-0 lg:min-h-[85vh] lg:justify-center">
+        {/* Celular e tablet: rótulo acima da foto */}
+        <div className="lg:hidden flex items-center justify-center gap-3 mb-4">
+          <span className="h-px w-8 bg-[#d4a853]" />
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#d4a853]">Para quem toca violão</span>
+          <span className="h-px w-8 bg-[#d4a853]" />
         </div>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 32%, rgba(6,6,6,0.45) 60%, rgba(6,6,6,0.9) 88%)" }} />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, #060606 0%, transparent 20%, transparent 65%, #060606 100%)" }} />
+        <div className="relative w-full max-w-xl aspect-[1261/1006] lg:max-w-none lg:aspect-auto lg:absolute lg:inset-0" style={{ filter: "brightness(0.8) contrast(1.1) saturate(0.75)" }}>
+          <Image src="/images/ze-pergunta-2.webp" alt="José Miranda" fill className="object-contain object-center" />
+          <div className="lg:hidden absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-t from-[#060606] to-transparent" />
+        </div>
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 32%, rgba(6,6,6,0.45) 60%, rgba(6,6,6,0.9) 88%)" }} />
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, #060606 0%, transparent 20%, transparent 65%, #060606 100%)" }} />
         {/* Escurecedor atrás do texto, pra ler em cima da camisa clara */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 72% 48% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 55%, transparent 90%)" }} />
-        <div className="relative z-10 text-center px-8 max-w-2xl">
-          <div className="flex items-center justify-center gap-3 mb-8">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 72% 48% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 55%, transparent 90%)" }} />
+        <div className="relative z-10 text-center px-6 lg:px-8 max-w-2xl">
+          <div className="hidden lg:flex items-center justify-center gap-3 mb-8">
             <span className="h-px w-8 bg-[#d4a853]" />
             <span className="text-[11px] tracking-[0.3em] uppercase text-[#d4a853]">Para quem toca violão</span>
             <span className="h-px w-8 bg-[#d4a853]" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-6" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.85)" }}>
+          <h2 className="text-3xl md:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1] mb-4 lg:mb-6" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.85)" }}>
             Você sabe que precisa estudar arpejos e escalas, mas não sabe quais nem por onde começar.
           </h2>
           <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>O curso começa exatamente aí.</p>
@@ -304,7 +311,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── WHAT YOU GET ─────────────────────────────── */}
-      <section id="o_que_recebe" className="py-24 px-4 bg-[#111111]">
+      <section id="o_que_recebe" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-14" inView>
             <GoldLabel>O que você vai receber</GoldLabel>
@@ -366,7 +373,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── RESULTS ───────────────────────────────────── */}
-      <section id="resultados" className="py-24 px-4">
+      <section id="resultados" className="py-12 lg:py-24 px-4">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Didática aprovada</GoldLabel>
@@ -397,7 +404,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── BONUSES ───────────────────────────────────── */}
-      <section id="bonus" className="py-24 px-4 bg-[#111111]">
+      <section id="bonus" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Bônus exclusivos</GoldLabel>
@@ -453,7 +460,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── PRICING ───────────────────────────────────── */}
-      <section id="preco" className="py-24 px-4">
+      <section id="preco" className="py-12 lg:py-24 px-4">
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div
@@ -481,7 +488,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── TESTIMONIALS ─────────────────────────────── */}
-      <section id="depoimentos" className="py-24 px-4 bg-[#111111]">
+      <section id="depoimentos" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-4xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Resultado real</GoldLabel>
@@ -511,20 +518,23 @@ export default function LandingPage() {
       </section>
 
       {/* ── BIO — layout VX cinematográfico ──────────── */}
-      <section id="bio" className="relative overflow-hidden bg-[#080808]" style={{ height: "115vh" }}>
-        <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-cover object-[62%_top]" />
+      <section id="bio" className="relative overflow-hidden bg-[#080808] pt-8 lg:pt-0 lg:h-[115vh]">
+        <div className="relative w-full max-w-xl mx-auto aspect-[1471/1019] lg:static lg:max-w-none lg:aspect-auto">
+          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-contain lg:object-cover lg:object-[62%_top]" />
+          <div className="lg:hidden absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-t from-[#080808] to-transparent" />
+        </div>
         {/* Vinheta borda */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
         {/* Radial VA do canto */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)` }} />
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 115% 95% at -5% 115%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.70) 35%, rgba(0,0,0,0.40) 52%, rgba(0,0,0,0.12) 68%, transparent 85%)` }} />
         {/* Linear VB */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)` }} />
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(to top right, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.65) 30%, rgba(0,0,0,0.35) 48%, rgba(0,0,0,0.08) 62%, transparent 75%)` }} />
         {/* Backlight sutil atrás de José */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 36%, rgba(212,168,83,0.10) 0%, transparent 70%)` }} />
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 45% 50% at 62% 36%, rgba(212,168,83,0.10) 0%, transparent 70%)` }} />
         {/* Clareador rosto — posicionado via editor interativo */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 8% 24% at 35.1% 29.4%, rgba(255,230,190,0.10) 0%, rgba(255,230,190,0.03) 60%, transparent 100%)` }} />
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
-        <div className="absolute bottom-16 left-0 z-10 p-8 md:p-16 max-w-xl">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 8% 24% at 35.1% 29.4%, rgba(255,230,190,0.10) 0%, rgba(255,230,190,0.03) 60%, transparent 100%)` }} />
+        <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
+        <div className="relative z-10 mx-auto max-w-xl px-6 pt-2 pb-12 lg:mx-0 lg:p-16 lg:absolute lg:bottom-16 lg:left-0">
           <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
           <p className="text-[#b0a890] leading-relaxed mb-4">
@@ -547,7 +557,7 @@ export default function LandingPage() {
       <div className="gold-line" />
 
       {/* ── GUARANTEE ────────────────────────────────── */}
-      <section id="garantia" className="py-24 px-4 bg-[#111111]">
+      <section id="garantia" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div className="bg-[#0a1806] border-2 border-[#1e3a12] rounded-3xl p-8 md:p-10 text-center">
@@ -576,7 +586,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── FAQ ───────────────────────────────────────── */}
-      <section id="faq" className="py-24 px-4">
+      <section id="faq" className="py-12 lg:py-24 px-4">
         <div className="max-w-2xl mx-auto">
           <BlurFade className="text-center mb-12" inView>
             <h2 className="text-3xl font-bold">Perguntas frequentes</h2>
@@ -625,7 +635,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────── */}
-      <section id="final" className="py-24 px-4 bg-[#111111]">
+      <section id="final" className="py-12 lg:py-24 px-4 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
           <BlurFade inView>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
