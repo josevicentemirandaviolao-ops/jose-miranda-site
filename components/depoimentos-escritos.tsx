@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import depoimentos from "@/lib/depoimentos.json";
 import { enviar } from "@/lib/rastreamento";
 
@@ -10,17 +11,25 @@ const ROSTOS = ["A03", "A05", "A02", "A06", "B16"];
 // A lista e as fotos só são montadas depois que o bloco é aberto.
 export function DepoimentosEscritos() {
   const [aberto, setAberto] = useState(false);
+  const bloco = useRef<HTMLDetailsElement>(null);
+
+  function fecharPeloFim() {
+    if (!bloco.current) return;
+    bloco.current.open = false;
+    bloco.current.scrollIntoView({ block: "center" });
+  }
 
   return (
     <details
+      ref={bloco}
       onToggle={(e) => {
         const abriu = e.currentTarget.open;
         setAberto(abriu);
         if (abriu) enviar("depoimentos_abertos", { quantidade: depoimentos.length });
       }}
-      className="group mt-6"
+      className="group mt-6 max-w-2xl mx-auto rounded-3xl border border-[#d4a85350] bg-[#141008] overflow-hidden shadow-[0_0_50px_rgba(212,168,83,0.12)]"
     >
-      <summary className="max-w-2xl mx-auto block text-center p-6 rounded-3xl border border-[#d4a85350] bg-gradient-to-b from-[#241a04] to-[#141008] list-none [&::-webkit-details-marker]:hidden select-none cursor-pointer shadow-[0_0_50px_rgba(212,168,83,0.12)]">
+      <summary className="block text-center p-6 bg-gradient-to-b from-[#241a04] to-[#141008] list-none [&::-webkit-details-marker]:hidden select-none cursor-pointer">
         <span className="flex justify-center -space-x-3 mb-4">
           {ROSTOS.map((foto) => (
             // eslint-disable-next-line @next/next/no-img-element
@@ -38,18 +47,35 @@ export function DepoimentosEscritos() {
         </span>
       </summary>
       {aberto && (
-        <ul className="mt-4 columns-1 md:columns-2 gap-3">
-          {depoimentos.filter((d) => d.foto !== "B01").map((d) => (
-            <li key={d.foto} className="break-inside-avoid mb-3 bg-[#161616] border border-[#242424] rounded-2xl p-4">
-              <div className="flex items-center gap-3 mb-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/depoimentos/${d.foto}.webp`} alt="" width={36} height={36} loading="lazy" className="rounded-full" />
-                <span className="text-xs text-[#888880] break-all">{d.autor}</span>
-              </div>
-              <p className="text-[#c0b8a8] text-sm leading-relaxed whitespace-pre-line">{d.texto}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="px-3 pb-5">
+          <div className="h-px mx-6 mb-4 bg-gradient-to-r from-transparent via-[#d4a85350] to-transparent" />
+          <ul className="space-y-3">
+            {depoimentos.filter((d) => d.foto !== "B01").map((d, i) => (
+              <motion.li
+                key={d.foto}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: Math.min(i, 4) * 0.08 }}
+                className="bg-[#1b1608] border border-[#d4a85320] rounded-2xl p-4"
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/images/depoimentos/${d.foto}.webp`} alt="" width={40} height={40} loading="lazy" className="rounded-full ring-1 ring-[#d4a85380]" />
+                  <span className="text-xs text-[#a89c7c] break-all">{d.autor}</span>
+                </div>
+                <p className="text-[#d0c8b4] text-sm leading-relaxed whitespace-pre-line">{d.texto}</p>
+              </motion.li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={fecharPeloFim}
+            className="block mx-auto mt-5 px-6 py-3 rounded-full border border-[#d4a85380] text-[#d4a853] text-sm font-bold uppercase tracking-wide cursor-pointer"
+          >
+            Fechar comentários ▴
+          </button>
+        </div>
       )}
     </details>
   );
