@@ -8,6 +8,7 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { VideoYoutube } from "@/components/video-youtube";
 import { enviar, linkHotmart, observarPagina, PosicaoCompra } from "@/lib/rastreamento";
 import { BotaoPreferenciasCookies } from "@/components/cookies";
+import { DepoimentosEscritos } from "@/components/depoimentos-escritos";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
 const VSL_ID = "mgEPakRqe3k";
@@ -514,6 +515,7 @@ export default function LandingPage() {
               </BlurFade>
             ))}
           </div>
+          <DepoimentosEscritos />
         </div>
       </section>
 
@@ -522,6 +524,11 @@ export default function LandingPage() {
         <div className="relative w-full max-w-xl mx-auto aspect-[1471/1019] lg:static lg:max-w-none lg:aspect-auto">
           <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-contain lg:object-cover lg:object-[62%_top]" />
           <div className="lg:hidden absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-t from-[#080808] to-transparent" />
+          {/* Celular e tablet: nome ao lado da cabeça, acima do braço do violão */}
+          <div className="lg:hidden absolute left-[49%] right-3 -top-4">
+            <p className="text-[9px] tracking-[0.2em] uppercase leading-relaxed text-[#d4a853] mb-1.5">Quem criou este método</p>
+            <h2 className="text-[clamp(26px,8.5vw,48px)] font-bold text-white leading-[1.0]">José<br />Miranda</h2>
+          </div>
         </div>
         {/* Vinheta borda */}
         <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(0,0,0,0.45) 100%)` }} />
@@ -535,8 +542,8 @@ export default function LandingPage() {
         <div className="hidden lg:block absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 8% 24% at 35.1% 29.4%, rgba(255,230,190,0.10) 0%, rgba(255,230,190,0.03) 60%, transparent 100%)` }} />
         <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#080808] to-transparent" />
         <div className="relative z-10 mx-auto max-w-xl px-6 pt-2 pb-12 lg:mx-0 lg:p-16 lg:absolute lg:bottom-16 lg:left-0">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
+          <p className="hidden lg:block text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
+          <h2 className="hidden lg:block text-5xl font-bold text-white mb-5 leading-[1.0]">José<br />Miranda</h2>
           <p className="text-[#b0a890] leading-relaxed mb-4">
             Violonista, compositor e professor diplomado pelo{" "}
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
