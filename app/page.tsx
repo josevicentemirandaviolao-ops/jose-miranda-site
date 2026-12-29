@@ -9,6 +9,7 @@ import { VideoYoutube } from "@/components/video-youtube";
 import { enviar, linkHotmart, observarPagina, PosicaoCompra } from "@/lib/rastreamento";
 import { BotaoPreferenciasCookies } from "@/components/cookies";
 import { DepoimentosEscritos } from "@/components/depoimentos-escritos";
+import { AbrirDeslizando, FileteCorpo, FileteDourado } from "@/components/efeitos";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
 const VSL_ID = "mgEPakRqe3k";
@@ -18,7 +19,7 @@ const WHATSAPP = "https://api.whatsapp.com/send/?phone=5514981450413&text=Ol%C3%
 
 function GoldLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 mb-5">
+    <div className="flex items-center justify-center gap-3 mb-5">
       <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#d4a85350] max-w-[40px]" />
       <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#d4a853]">
         {children}
@@ -36,7 +37,7 @@ function useParametros() {
 
 function CtaButton({ size = "lg", posicao }: { size?: "lg" | "md"; posicao: PosicaoCompra }) {
   const parametros = useParametros();
-  const pad = size === "lg" ? "px-10 py-5 text-base" : "px-8 py-4 text-sm";
+  const pad = size === "lg" ? "px-6 md:px-10 py-5 text-base" : "px-8 py-4 text-sm";
   return (
     <a
       href={linkHotmart(CHECKOUT, parametros, posicao)}
@@ -46,7 +47,7 @@ function CtaButton({ size = "lg", posicao }: { size?: "lg" | "md"; posicao: Posi
       className={`btn-cta ${pad} block w-full max-w-md mx-auto`}
     >
       QUERO DOMINAR O VIOLÃO BRASILEIRO
-      <div className="text-xs font-normal opacity-70 mt-1 tracking-wide tabular-nums">
+      <div className="text-[11px] md:text-xs font-normal opacity-70 mt-1 tracking-wide tabular-nums whitespace-nowrap">
         R$397 à vista &nbsp;·&nbsp; ou parcelado em até 12x
       </div>
     </a>
@@ -81,42 +82,55 @@ export default function LandingPage() {
 
   return (
     <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
+      <AbrirDeslizando />
 
       {/* ── HERO — layout C5 (retrato) ───────────────── */}
-      <section id="hero" className="relative min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
-        <div className="relative w-full" style={{ height: "65vh" }}>
-          <Image
-            src="/images/ze-capa.webp"
-            alt="José Miranda"
-            fill
-            className="object-cover object-[center_15%]"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0800] via-transparent to-[#0a0800]" />
-          <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0a0800] to-transparent" />
+      <section id="hero" className="relative min-h-[100svh] md:min-h-screen overflow-hidden bg-[#0a0800] flex flex-col">
+        <div className="relative w-full overflow-hidden flex-1 min-h-[30svh] md:flex-none md:h-[65vh]">
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: `radial-gradient(ellipse 60% 60% at 50% 38%, rgba(212,168,83,0.18) 0%, transparent 65%)` }}
+            style={{ background: `radial-gradient(ellipse 55% 55% at 50% 36%, rgba(255,200,110,0.30), rgba(212,168,83,0.10) 55%, transparent 100%)` }}
           />
+          {/* Foto e filete na mesma caixa, para se mexerem juntos */}
+          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-0 md:scale-100 max-md:[mask-image:linear-gradient(to_bottom,#000_65%,transparent_84%)]">
+            <Image
+              src="/images/ze-capa.webp"
+              alt="José Miranda"
+              fill
+              className="object-cover object-[center_15%]"
+              priority
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0800] via-transparent to-[#0a0800]" />
+          <div className="absolute -bottom-px left-0 right-0 h-48 bg-gradient-to-t from-[#0a0800] from-[2px] to-transparent" />
+          {/* Acima dos degradês, para o filete aparecer no corpo todo */}
+          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-0 md:scale-100 pointer-events-none">
+            <FileteCorpo />
+          </div>
         </div>
-        <div className="relative z-10 flex flex-col items-center text-center px-6 -mt-20 pb-8 lg:pb-16">
+        <div className="relative z-10 flex flex-col items-center text-center px-6 -mt-14 md:-mt-20 pb-5 md:pb-8 lg:pb-16">
           <motion.div
+            className="flex flex-col items-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-5">
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-3 md:mb-5">
               Conservatório de Tatuí · +30 anos de ensino
             </p>
-            <h1 className="text-4xl md:text-6xl font-bold leading-[1.05] text-white mb-5">
-              Mapeie os arpejos, escalas<br />e cromatismos do{" "}
-              <span className="text-[#d4a853]">violão brasileiro</span>
+            <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
+              Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
+              <span className="text-[#d4a853] whitespace-nowrap">violão brasileiro</span>
             </h1>
-            <p className="text-[#999] text-base leading-relaxed max-w-lg mx-auto mb-10">
+            <p className="text-[#999] text-sm md:text-base leading-relaxed max-w-lg mx-auto order-2 mt-4 md:order-none md:mt-0 md:mb-10">
               Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.
             </p>
-            <CtaButton size="lg" posicao="topo" />
-            <TrustBadges />
+            <div className="order-1 md:order-none w-full">
+              <CtaButton size="lg" posicao="topo" />
+            </div>
+            <div className="order-3 md:order-none">
+              <TrustBadges />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -138,7 +152,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="gold-line" />
+      <FileteDourado />
 
       {/* ── PAIN POINTS ───────────────────────────────── */}
       <section id="dor" className="py-12 lg:py-24 px-4 bg-[#111111]">
@@ -219,7 +233,61 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="gold-line" />
+      {/* ── TESTIMONIALS ─────────────────────────────── */}
+      <section id="depoimentos" className="py-12 lg:py-24 px-4 bg-[#111111]">
+        <div className="max-w-4xl mx-auto">
+          <BlurFade className="text-center mb-12" inView>
+            <GoldLabel>Resultado real</GoldLabel>
+            <h2 className="text-3xl md:text-4xl font-bold">
+              O que os alunos dizem
+            </h2>
+          </BlurFade>
+          <div className="max-w-2xl mx-auto">
+            {[
+              { id: "LGyxic3d7yg", label: "Compilado de alunos" },
+            ].map((video, i) => (
+              <BlurFade key={video.id} delay={i * 0.1} inView>
+                <div className="bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden"
+                  style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
+                >
+                  <div className="aspect-video">
+                    <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" capa="/images/capa-depoimentos.webp" />
+                  </div>
+                  <div className="px-4 py-3 border-t border-[#1e1e1e]">
+                    <div className="text-[#555550] text-xs">{video.label}</div>
+                  </div>
+                </div>
+              </BlurFade>
+            ))}
+          </div>
+          <DepoimentosEscritos />
+        </div>
+      </section>
+
+      {/* ── POR DENTRO ────────────────────────────── */}
+      <section id="por_dentro" className="py-12 lg:py-24 px-4">
+        <div className="max-w-3xl mx-auto text-center">
+          <BlurFade inView>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Veja o curso por dentro</h2>
+            <figure className="mb-6">
+              <Image src="/images/curso-aula.webp" alt="Aula do curso: José com o violão, o diagrama do braço e a mão em detalhe" width={1280} height={720} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
+              <div className="grid grid-cols-2 gap-3 mt-3">
+                <Image src="/images/curso-aula-2.webp" alt="Aula do curso com os graus do arpejo na partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
+                <Image src="/images/curso-aula-3.webp" alt="Aula do curso com a mão no braço em detalhe e a partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
+              </div>
+              <figcaption className="text-xs text-[#888880] mt-2">Trechos das aulas em vídeo</figcaption>
+            </figure>
+            <figure className="max-w-[260px] mx-auto mb-10">
+              <Image src="/images/curso-apostila.webp" alt="Página da apostila com partitura, tablatura e diagramas do braço" width={900} height={1490} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
+              <figcaption className="text-xs text-[#888880] mt-2">Uma página da apostila</figcaption>
+            </figure>
+            <CtaButton posicao="conteudo" />
+            <TrustBadges />
+          </BlurFade>
+        </div>
+      </section>
+
+      <FileteDourado />
 
       {/* ── FOR WHO ───────────────────────────────────── */}
       <section id="para_quem" className="py-12 lg:py-24 px-4 bg-[#111111]">
@@ -309,7 +377,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="gold-line" />
+      <FileteDourado />
 
       {/* ── WHAT YOU GET ─────────────────────────────── */}
       <section id="o_que_recebe" className="py-12 lg:py-24 px-4 bg-[#111111]">
@@ -370,6 +438,10 @@ export default function LandingPage() {
               </div>
             </div>
           </BlurFade>
+          <BlurFade inView className="mt-10">
+            <CtaButton posicao="conteudo" />
+            <TrustBadges />
+          </BlurFade>
         </div>
       </section>
 
@@ -379,7 +451,7 @@ export default function LandingPage() {
           <BlurFade className="text-center mb-12" inView>
             <GoldLabel>Didática aprovada</GoldLabel>
             <h2 className="text-3xl md:text-4xl font-bold">
-              Depois do curso você vai:
+              Depois do curso<br />você vai:
             </h2>
           </BlurFade>
           <div className="grid md:grid-cols-2 gap-5">
@@ -402,7 +474,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="gold-line" />
+      <FileteDourado />
 
       {/* ── BONUSES ───────────────────────────────────── */}
       <section id="bonus" className="py-12 lg:py-24 px-4 bg-[#111111]">
@@ -465,7 +537,7 @@ export default function LandingPage() {
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div
-              className="bg-[#161616] border border-[#d4a85330] rounded-3xl p-8 md:p-12 text-center"
+              className="fio-luz bg-[#161616] border border-[#d4a85330] rounded-3xl p-8 md:p-12 text-center"
               style={{ boxShadow: "0 0 80px rgba(212,168,83,0.08), 0 20px 60px rgba(0,0,0,0.5)" }}
             >
               <div className="inline-flex items-center gap-2 mb-8">
@@ -486,38 +558,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="gold-line" />
-
-      {/* ── TESTIMONIALS ─────────────────────────────── */}
-      <section id="depoimentos" className="py-12 lg:py-24 px-4 bg-[#111111]">
-        <div className="max-w-4xl mx-auto">
-          <BlurFade className="text-center mb-12" inView>
-            <GoldLabel>Resultado real</GoldLabel>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              O que os alunos dizem
-            </h2>
-          </BlurFade>
-          <div className="max-w-2xl mx-auto">
-            {[
-              { id: "LGyxic3d7yg", label: "Compilado de alunos" },
-            ].map((video, i) => (
-              <BlurFade key={video.id} delay={i * 0.1} inView>
-                <div className="bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden"
-                  style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
-                >
-                  <div className="aspect-video">
-                    <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" capa="/images/capa-depoimentos.webp" />
-                  </div>
-                  <div className="px-4 py-3 border-t border-[#1e1e1e]">
-                    <div className="text-[#555550] text-xs">{video.label}</div>
-                  </div>
-                </div>
-              </BlurFade>
-            ))}
-          </div>
-          <DepoimentosEscritos />
-        </div>
-      </section>
+      <FileteDourado />
 
       {/* ── BIO — layout VX cinematográfico ──────────── */}
       <section id="bio" className="relative overflow-hidden bg-[#080808] pt-8 lg:pt-0 lg:h-[115vh]">
@@ -529,7 +570,7 @@ export default function LandingPage() {
             <p className="text-[9px] tracking-[0.2em] uppercase leading-relaxed text-[#d4a853] mb-1.5">Quem criou este método</p>
             <h2 className="text-[clamp(26px,8.5vw,48px)] font-bold text-white leading-[1.0]">José<br />Miranda</h2>
             {/* Filete amarelo, o mesmo das capas do Instagram */}
-            <span className="block w-6 h-[2px] bg-[#ffc100] mt-2" />
+            <span className="block w-11 h-px scale-y-50 bg-[#d4a853] mt-3" />
           </div>
         </div>
         {/* Vinheta borda */}
@@ -546,7 +587,7 @@ export default function LandingPage() {
         <div className="relative z-10 mx-auto max-w-xl px-6 pt-2 pb-12 lg:mx-0 lg:p-16 lg:absolute lg:bottom-16 lg:left-0">
           <p className="hidden lg:block text-[10px] tracking-[0.25em] uppercase text-[#d4a853] mb-3">Quem criou este método</p>
           <h2 className="hidden lg:block text-5xl font-bold text-white mb-3 leading-[1.0]">José<br />Miranda</h2>
-          <span className="hidden lg:block w-8 h-[3px] bg-[#ffc100] mb-5" />
+          <span className="hidden lg:block w-14 h-px scale-y-50 bg-[#d4a853] mb-5" />
           <p className="text-[#b0a890] leading-relaxed mb-4">
             Violonista, compositor e professor diplomado pelo{" "}
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
@@ -559,12 +600,12 @@ export default function LandingPage() {
           </p>
           <div className="mt-5 flex items-center gap-3">
             <span className="h-px w-8 bg-[#d4a85350]" />
-            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro · Conservatório de Tatuí/SP</span>
+            <span className="text-[10px] tracking-[0.2em] uppercase text-[#d4a853]">Diplomado em Choro<br />Conservatório de Tatuí/SP</span>
           </div>
         </div>
       </section>
 
-      <div className="gold-line" />
+      <FileteDourado />
 
       {/* ── GUARANTEE ────────────────────────────────── */}
       <section id="garantia" className="py-12 lg:py-24 px-4 bg-[#111111]">
@@ -621,11 +662,11 @@ export default function LandingPage() {
               },
               {
                 q: "Como funciona o prazo de garantia?",
-                a: "Você terá 15 dias para testar e solicitar o reembolso, não importa o motivo. Nenhuma pergunta será feita.",
+                a: "Você terá 15 dias para testar e solicitar o reembolso, não importa o motivo.",
               },
               {
                 q: "Como acessar o produto?",
-                a: "Você receberá um email com seu acesso logo após a compra. Basta fazer login na Hotmart, ir em Minhas compras e clicar no curso. Funciona em computador, celular, tablet.",
+                a: "Você receberá um email com seu acesso logo após a compra. Basta fazer login na Hotmart, ir em “Minhas compras” e clicar no curso. Funciona em computador, celular, tablet.",
               },
               {
                 q: "Por quanto tempo terei acesso?",
@@ -680,17 +721,16 @@ export default function LandingPage() {
           onClick={() => enviar("clique_whatsapp", { posicao: "rodape" })}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 border border-[#d4a85350] hover:border-[#d4a853] hover:bg-[#d4a85310] rounded-xl px-7 py-4 text-[#d4a853] font-semibold text-sm transition-colors"
+          className="inline-flex items-center gap-2.5 border border-[#d4a85350] hover:border-[#d4a853] hover:bg-[#d4a85310] rounded-2xl px-8 py-5 text-[#d4a853] font-semibold text-base leading-relaxed transition-colors"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7 shrink-0" aria-hidden="true">
             <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z" />
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.21-8.24 8.21z" />
           </svg>
-          Ficou com dúvida? Fale comigo no WhatsApp
+          <span className="text-center">Ficou com dúvida?<br />Fale comigo no WhatsApp</span>
         </a>
-        <p className="mt-8 text-[#444440] text-xs">© José Miranda Violão. Todos os direitos reservados.</p>
-        <p className="mt-2 text-[#888880] text-xs">
-          28.544.552 JOSE VICENTE MIRANDA FILHO · CNPJ 28.544.552/0001-80
+        <p className="mt-8 text-[#888880] text-xs leading-relaxed">
+          © Jose Vicente Miranda Filho · CNPJ 28.544.552/0001-80
           <br />
           <a href="mailto:suportejosemiranda@gmail.com" className="underline hover:text-[#d4a853]">suportejosemiranda@gmail.com</a>
         </p>

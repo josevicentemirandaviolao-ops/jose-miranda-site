@@ -2,7 +2,7 @@
 // quem repassa para GA4, Meta e afins é o Tag Manager (instalado à parte).
 // Nomes e detalhes: EMPRESA/Site e Paginas de Venda/RASTREAMENTO_pagina_arpejos.md
 
-export type PosicaoCompra = "topo" | "solucao" | "preco" | "final";
+export type PosicaoCompra = "topo" | "solucao" | "conteudo" | "preco" | "final";
 export type PosicaoWhatsapp = "faq" | "rodape";
 export type NomeVideo = "vendas" | "depoimento";
 
