@@ -169,9 +169,11 @@ export function Arpejo() {
   const [rodada, setRodada] = useState(0);
   const repetir = () => setRodada((r) => r + 1);
   return (
-    <svg ref={ref} viewBox="0 0 320 168" className="w-full max-w-sm mx-auto mt-7 overflow-visible cursor-pointer select-none"
+    <svg ref={ref} viewBox="0 0 320 168" className="w-full max-w-sm mx-auto mt-7 overflow-visible cursor-pointer select-none outline-none focus-visible:outline-2 focus-visible:outline-[#d4a853]"
       role="button" tabIndex={0} aria-label="Um arpejo se formando no braço do violão. Toque para ver de novo."
       onClick={repetir}
+      onMouseDown={(e) => e.preventDefault()}
+      style={{ WebkitTapHighlightColor: "transparent" }}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); repetir(); } }}
     >
       {/* área de toque: o braço inteiro, e não só as linhas */}
