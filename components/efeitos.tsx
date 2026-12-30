@@ -165,8 +165,17 @@ export function Arpejo() {
   const visivel = useInView(ref, { once: true, margin: "-110px" });
   const calmo = useReducedMotion();
   const junto = visivel || !!calmo;
+  // cada toque no braço conta uma rodada nova, e as notas voltam a se juntar
+  const [rodada, setRodada] = useState(0);
+  const repetir = () => setRodada((r) => r + 1);
   return (
-    <svg ref={ref} viewBox="0 0 320 168" className="w-full max-w-sm mx-auto mt-7 overflow-visible" role="img" aria-label="Um arpejo se formando no braço do violão">
+    <svg ref={ref} viewBox="0 0 320 168" className="w-full max-w-sm mx-auto mt-7 overflow-visible cursor-pointer select-none"
+      role="button" tabIndex={0} aria-label="Um arpejo se formando no braço do violão. Toque para ver de novo."
+      onClick={repetir}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); repetir(); } }}
+    >
+      {/* área de toque: o braço inteiro, e não só as linhas */}
+      <rect x="0" y="0" width="320" height="168" fill="transparent" />
       {[0, 1, 2, 3, 4, 5].map((s) => (
         <line key={s} x1="20" x2="300" y1={cordaY(s)} y2={cordaY(s)} stroke="#d4a853" strokeOpacity="0.4" strokeWidth={0.8 + s * 0.25} />
       ))}
@@ -177,6 +186,7 @@ export function Arpejo() {
         <text key={n} x={casaX(n)} y="164" textAnchor="middle" fontSize="10" fill="#888880">{n}ª</text>
       ))}
       <motion.polyline
+        key={`linha-${rodada}`}
         points={NOTAS.map(([s, f]) => `${casaX(f)},${cordaY(s)}`).join(" ")}
         fill="none" stroke="#fff3d0" strokeWidth="1.5"
         initial={{ pathLength: 0, opacity: 0 }}
@@ -185,7 +195,7 @@ export function Arpejo() {
       />
       {NOTAS.map(([s, f, grau, dx, dy], i) => (
         <motion.g
-          key={i}
+          key={`${rodada}-${i}`}
           initial={{ x: dx, y: dy, opacity: 0.35 }}
           animate={junto ? { x: 0, y: 0, opacity: 1 } : undefined}
           transition={calmo ? { duration: 0 } : { delay: 0.7 + i * 0.32, type: "spring", stiffness: 90, damping: 14 }}
