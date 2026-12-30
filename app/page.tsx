@@ -116,7 +116,7 @@ export default function LandingPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-3 md:mb-5">
-              Conservatório de Tatuí · +30 anos de violão
+              Conservatório de Tatuí · +30 anos de música
             </p>
             <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
               Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
@@ -405,7 +405,7 @@ export default function LandingPage() {
               {
                 num: "01",
                 title: "Mais de 120 vídeos em alta qualidade",
-                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +30 anos. Não só teoria, como aplicar na prática.",
+                desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +20 anos de ensino. Não só teoria, como aplicar na prática.",
               },
               {
                 num: "02",

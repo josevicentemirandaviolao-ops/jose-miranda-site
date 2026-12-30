@@ -12,7 +12,7 @@ export const COPY = {
 
   // ── CAPA ───────────────────────────────────────────────────
   hero: {
-    rotulo: "Conservatório de Tatuí · +30 anos de violão",
+    rotulo: "Conservatório de Tatuí · +30 anos de música",
     titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
     subtitulo: "Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",
@@ -96,7 +96,7 @@ export const COPY = {
       {
         num: "01",
         titulo: "Mais de 120 vídeos em alta qualidade",
-        desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +30 anos. Não só teoria, como aplicar na prática.",
+        desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +20 anos de ensino. Não só teoria, como aplicar na prática.",
       },
       {
         num: "02",
