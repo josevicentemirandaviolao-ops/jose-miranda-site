@@ -116,7 +116,7 @@ export default function LandingPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-3 md:mb-5">
-              Conservatório de Tatuí · +30 anos de música
+              Conservatório de Tatuí · 100 mil inscritos no YouTube
             </p>
             <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
               Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
@@ -607,7 +607,7 @@ export default function LandingPage() {
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
           </p>
           <p className="text-[#b0a890] leading-relaxed mb-4">
-            São mais de <strong className="text-[#e8e0d0] tabular-nums"><Contar ate={30} /> anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.
+            São mais de <strong className="text-[#e8e0d0] tabular-nums"><Contar ate={30} /> anos de experiência</strong> e <strong className="text-[#e8e0d0] tabular-nums">100 mil inscritos</strong> no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.
           </p>
           <p className="text-[#b0a890] leading-relaxed">
             O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.

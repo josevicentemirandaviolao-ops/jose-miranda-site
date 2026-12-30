@@ -12,7 +12,7 @@ export const COPY = {
 
   // ── CAPA ───────────────────────────────────────────────────
   hero: {
-    rotulo: "Conservatório de Tatuí · +30 anos de música",
+    rotulo: "Conservatório de Tatuí · 100 mil inscritos no YouTube",
     titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
     subtitulo: "Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",
@@ -180,7 +180,7 @@ export const COPY = {
     nome: "José\nMiranda",
     paragrafos: [
       "Violonista, compositor e professor diplomado pelo Conservatório de Tatuí, a maior escola de música e teatro da América Latina.",
-      "São mais de 30 anos de experiência e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.",
+      "São mais de 30 anos de experiência e 100 mil inscritos no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.",
       "O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.",
     ],
     credencial: "Diplomado em Choro · Conservatório de Tatuí/SP",
