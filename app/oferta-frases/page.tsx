@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Montserrat } from "next/font/google";
 import { CaixaHotmart } from "./caixa";
 import { VideoOferta } from "./video";
+import { SeteCordas } from "./cordas";
 
 // Oferta que aparece depois da compra do Arpejos (primeira etapa do funil da Hotmart).
 export const metadata: Metadata = {
@@ -35,30 +36,6 @@ const EFEITOS = `
 .aviso-pulsa p:first-child { animation: balanca 1.6s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .aviso-pulsa, .aviso-pulsa p:first-child { animation: none } }
 `;
-
-// Sete cordas que vibram uma depois da outra, como num dedilhado.
-function SeteCordas() {
-  return (
-    <svg viewBox="0 0 300 78" className="w-full max-w-sm mx-auto" aria-hidden="true">
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
-        const y = 9 + i * 10;
-        const corda = (desvio: number) => `M4 ${y} Q150 ${y + desvio} 296 ${y}`;
-        return (
-          <path key={i} d={corda(0)} fill="none" stroke="#d4a853" strokeWidth={0.6 + i * 0.2} strokeLinecap="round" opacity={0.85}>
-            <animate
-              attributeName="d"
-              dur="3s"
-              begin={`${i * 0.16}s`}
-              repeatCount="indefinite"
-              keyTimes="0;0.04;0.08;0.12;0.16;0.2;0.25;0.3;1"
-              values={[0, -13, 11, -9, 7, -4, 2, 0, 0].map(corda).join(";")}
-            />
-          </path>
-        );
-      })}
-    </svg>
-  );
-}
 
 function Filete() {
   return <span className="block h-px w-full max-w-xs mx-auto bg-gradient-to-r from-transparent via-[#d4a853] to-transparent" />;
