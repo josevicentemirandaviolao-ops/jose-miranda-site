@@ -9,7 +9,7 @@ import { VideoYoutube } from "@/components/video-youtube";
 import { enviar, linkHotmart, observarPagina, PosicaoCompra } from "@/lib/rastreamento";
 import { BotaoPreferenciasCookies } from "@/components/cookies";
 import { DepoimentosEscritos } from "@/components/depoimentos-escritos";
-import { AbrirDeslizando, Contar, Cresce, FileteCorpo, FileteDourado, GanhaFoco } from "@/components/efeitos";
+import { AbrirDeslizando, Arpejo, Assenta, Chega, Contar, DiasGarantia, FileteCorpo, FileteDourado, Retrato, Revela, Traco, Numero } from "@/components/efeitos";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
 const VSL_ID = "mgEPakRqe3k";
@@ -81,7 +81,7 @@ export default function LandingPage() {
   useEffect(() => observarPagina(), []);
 
   return (
-    <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-hidden">
+    <main className="bg-[#0d0d0d] text-[#e8e0d0] overflow-x-clip">
       <AbrirDeslizando />
 
       {/* ── HERO — layout C5 (retrato) ───────────────── */}
@@ -161,7 +161,7 @@ export default function LandingPage() {
             <GoldLabel>O que trava a maioria</GoldLabel>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Você aprende baixaria atrás de baixaria.
-              <GanhaFoco className="text-[#d4a853]">Mas a lógica por trás continua invisível.</GanhaFoco>
+              <Revela className="text-[#d4a853]" texto="Mas a lógica por trás continua invisível." />
             </h2>
             <p className="text-[#888880] text-lg mb-10">
               Baixaria é a frase que o violão faz nos graves, no choro, no samba e também em outros estilos. Dá pra decorar dezenas delas e mesmo assim não saber por que funcionam. Sem esse entendimento, cada música nova começa do zero.
@@ -215,15 +215,15 @@ export default function LandingPage() {
               { title: "Entender a baixaria que você ouve", desc: "Você analisa a frase, vê por que ela funciona naquele acorde e consegue levá-la pra outro tom." },
               { title: "Fazer a baixaria copiada virar sua", desc: "Copiar os mestres continua sendo parte do caminho. A diferença é que a frase copiada vira vocabulário, em vez de mais um desenho solto." },
             ].map((card, i) => (
-              <BlurFade key={i} delay={i * 0.1} inView className="h-full">
+              <Chega key={i} ordem={i}>
                 <div className="bg-[#161616] border border-[#d4a85318] rounded-2xl p-6 text-left h-full"
                   style={{ boxShadow: "inset 0 1px 0 rgba(212,168,83,0.08)" }}
                 >
-                  <div className="text-[#d4a853] text-xs font-bold tracking-widest mb-4 opacity-50">0{i + 1}</div>
+                  <Numero ordem={i}>0{i + 1}</Numero>
                   <h3 className="font-bold text-[#e8e0d0] mb-2">{card.title}</h3>
                   <p className="text-[#888880] text-sm leading-relaxed">{card.desc}</p>
                 </div>
-              </BlurFade>
+              </Chega>
             ))}
           </div>
           <BlurFade delay={0.2} inView>
@@ -247,9 +247,7 @@ export default function LandingPage() {
               { id: "LGyxic3d7yg", label: "Compilado de alunos" },
             ].map((video, i) => (
               <BlurFade key={video.id} delay={i * 0.1} inView>
-                <div className="bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden"
-                  style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
-                >
+                <div className="acende bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden">
                   <div className="aspect-video">
                     <VideoYoutube id={video.id} titulo="Depoimento de aluno" video="depoimento" capa="/images/capa-depoimentos.webp" />
                   </div>
@@ -269,18 +267,30 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto text-center">
           <BlurFade inView>
             <h2 className="text-3xl md:text-4xl font-bold mb-8">Veja o curso por dentro</h2>
-            <Cresce className="mb-6"><figure>
-              <Image src="/images/curso-aula.webp" alt="Aula do curso: José com o violão, o diagrama do braço e a mão em detalhe" width={1280} height={720} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
+            <figure className="mb-10">
+              <Assenta deitar={45}>
+                <div className="reflexo-passa rounded-2xl" style={{ boxShadow: "0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(212,168,83,0.18)" }}>
+                  <Image src="/images/curso-aula.webp" alt="Aula do curso: José com o violão, o diagrama do braço e a mão em detalhe" width={1280} height={720} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85360]" />
+                </div>
+              </Assenta>
               <div className="grid grid-cols-2 gap-3 mt-3">
-                <Image src="/images/curso-aula-2.webp" alt="Aula do curso com os graus do arpejo na partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
-                <Image src="/images/curso-aula-3.webp" alt="Aula do curso com a mão no braço em detalhe e a partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
+                <Assenta lado={-110} girar={-10}>
+                  <Image src="/images/curso-aula-2.webp" alt="Aula do curso com os graus do arpejo na partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85360]" />
+                </Assenta>
+                <Assenta lado={110} girar={10}>
+                  <Image src="/images/curso-aula-3.webp" alt="Aula do curso com a mão no braço em detalhe e a partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85360]" />
+                </Assenta>
               </div>
               <figcaption className="text-xs text-[#888880] mt-2">Trechos das aulas em vídeo</figcaption>
-            </figure></Cresce>
-            <Cresce className="max-w-[260px] mx-auto mb-10"><figure>
-              <Image src="/images/curso-apostila.webp" alt="Página da apostila com partitura, tablatura e diagramas do braço" width={900} height={1490} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
-              <figcaption className="text-xs text-[#888880] mt-2">Uma página da apostila</figcaption>
-            </figure></Cresce>
+            </figure>
+            <figure className="max-w-[280px] mx-auto mb-10">
+              <Assenta virar={-55} girar={-7}>
+                <div className="reflexo-passa rounded-2xl" style={{ boxShadow: "0 30px 70px rgba(0,0,0,0.7), 0 0 70px rgba(212,168,83,0.30)" }}>
+                  <Image src="/images/curso-apostila.webp" alt="Página da apostila com partitura, tablatura e diagramas do braço" width={900} height={1490} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85360]" />
+                </div>
+              </Assenta>
+              <figcaption className="text-xs text-[#888880] mt-4">Uma página da apostila</figcaption>
+            </figure>
             <CtaButton posicao="conteudo" />
             <TrustBadges />
           </BlurFade>
@@ -374,6 +384,7 @@ export default function LandingPage() {
             Você sabe que precisa estudar arpejos e escalas, mas não sabe quais nem por onde começar.
           </h2>
           <p className="text-[#aaa] text-sm" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>O curso começa exatamente aí.</p>
+          <Arpejo />
         </div>
       </section>
 
@@ -438,7 +449,7 @@ export default function LandingPage() {
               </div>
             </div>
           </BlurFade>
-          <BlurFade inView className="mt-10">
+          <BlurFade inView className="mt-10 text-center">
             <CtaButton posicao="conteudo" />
             <TrustBadges />
           </BlurFade>
@@ -462,9 +473,10 @@ export default function LandingPage() {
               { title: "Levar a baixaria para qualquer tom", desc: "Entendendo a construção, a frase que você aprendeu num tom passa a servir em todos os outros." },
             ].map((item, i) => (
               <BlurFade key={i} delay={i * 0.1} inView>
-                <div className="bg-[#161616] rounded-2xl p-6 h-full border-l-2 border-l-[#d4a853] border border-[#242424]"
+                <div className="relative overflow-hidden bg-[#161616] rounded-2xl p-6 h-full border border-[#242424]"
                   style={{ boxShadow: "-4px 0 20px rgba(212,168,83,0.06)" }}
                 >
+                  <Traco atraso={i * 0.12} />
                   <h3 className="font-bold text-[#e8e0d0] mb-2 text-base">{item.title}</h3>
                   <p className="text-[#888880] text-sm leading-relaxed">{item.desc}</p>
                 </div>
@@ -563,7 +575,9 @@ export default function LandingPage() {
       {/* ── BIO — layout VX cinematográfico ──────────── */}
       <section id="bio" className="relative overflow-hidden bg-[#080808] pt-8 lg:pt-0 lg:h-[115vh]">
         <div className="relative w-full max-w-xl mx-auto aspect-[1471/1019] lg:static lg:max-w-none lg:aspect-auto">
-          <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-contain lg:object-cover lg:object-[62%_top]" />
+          <Retrato>
+            <Image src="/images/ze-foto-7.webp" alt="José Miranda" fill className="object-contain lg:object-cover lg:object-[62%_top]" />
+          </Retrato>
           <div className="lg:hidden absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-t from-[#080808] to-transparent" />
           {/* Celular e tablet: nome ao lado da cabeça, acima do braço do violão */}
           <div className="lg:hidden absolute left-[49%] right-3 -top-4">
@@ -593,7 +607,7 @@ export default function LandingPage() {
             <strong className="text-[#e8e0d0]">Conservatório de Tatuí</strong>, a maior escola de música e teatro da América Latina.
           </p>
           <p className="text-[#b0a890] leading-relaxed mb-4">
-            São mais de <strong className="text-[#e8e0d0]">30 anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.
+            São mais de <strong className="text-[#e8e0d0] tabular-nums"><Contar ate={30} /> anos de experiência</strong> e dezenas de milhares de seguidores no YouTube. O violão brasileiro levou José a palcos no Brasil, Japão, Holanda, Bélgica, França, Inglaterra, Espanha e Itália.
           </p>
           <p className="text-[#b0a890] leading-relaxed">
             O que os alunos mais elogiam é a forma de explicar. José desmonta o que parece complicado e mostra a lógica que sustenta cada frase, com a precisão de quem viveu a música brasileira de dentro.
@@ -612,15 +626,7 @@ export default function LandingPage() {
         <div className="max-w-2xl mx-auto">
           <BlurFade inView>
             <div className="bg-[#0a1806] border-2 border-[#1e3a12] rounded-3xl p-8 md:p-10 text-center">
-              {/* Badge numérico */}
-              <div className="w-24 h-24 rounded-full border-2 border-[#2a5018] bg-[#0d2008] flex items-center justify-center mx-auto mb-6"
-                style={{ boxShadow: "inset 0 0 0 5px #0a1806, inset 0 0 0 6px #1e3a12" }}
-              >
-                <div className="flex flex-col items-center justify-center leading-none">
-                  <span className="text-[#5aaa30] text-[30px] font-black leading-none tabular-nums tracking-tight">15</span>
-                  <span className="text-[#3a7a18] text-[9px] uppercase tracking-[0.18em] font-bold mt-1">dias</span>
-                </div>
-              </div>
+              <DiasGarantia dias={15} />
               <p className="text-[#5aaa30] font-black text-xl uppercase tracking-wide mb-5">
                 Garantia 100% sem risco
               </p>

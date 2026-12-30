@@ -145,3 +145,33 @@ details[open] .reflexo::after,
   .btn-cta::before, .fio-luz::before { display: none; }
   .filete-corpo { display: none; }
 }
+
+/* Um brilho atravessa a imagem de tempos em tempos */
+.reflexo-passa { position: relative; overflow: hidden; }
+.reflexo-passa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 243, 208, 0.35) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: passa 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes passa { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .reflexo-passa::after { display: none; } }
+
+/* A moldura do vídeo de depoimentos respira um dourado bem leve */
+.acende { animation: acende 4s ease-in-out infinite; }
+@keyframes acende {
+  0%, 100% { box-shadow: 0 0 0 rgba(212, 168, 83, 0); border-color: #242424; }
+  50% { box-shadow: 0 0 36px rgba(212, 168, 83, 0.22); border-color: rgba(212, 168, 83, 0.45); }
+}
+@media (prefers-reduced-motion: reduce) { .acende { animation: none; } }
+
+/* Onda leve pelos rostos dos alunos */
+.rosto { animation: onda 6s ease-in-out infinite; }
+@keyframes onda {
+  0%, 18%, 100% { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+  9% { transform: translateY(-6px); box-shadow: 0 8px 18px rgba(212,168,83,0.45); }
+}
+@media (prefers-reduced-motion: reduce) { .rosto { animation: none; } }

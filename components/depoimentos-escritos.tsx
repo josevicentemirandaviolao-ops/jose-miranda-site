@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import depoimentos from "@/lib/depoimentos.json";
 import { enviar } from "@/lib/rastreamento";
 
+// Só quem comentou no YouTube com foto de rosto. Os alunos do vídeo já estão no card de cima.
 const ROSTOS = ["A03", "A05", "A02", "A06", "B16"];
 
 // Comentários reais do YouTube, com o texto como a pessoa escreveu.
@@ -12,6 +13,7 @@ const ROSTOS = ["A03", "A05", "A02", "A06", "B16"];
 export function DepoimentosEscritos() {
   const [aberto, setAberto] = useState(false);
   const bloco = useRef<HTMLDetailsElement>(null);
+  const calmo = useReducedMotion();
 
   function fecharPeloFim() {
     if (!bloco.current) return;
@@ -30,11 +32,31 @@ export function DepoimentosEscritos() {
       className="group mt-6 max-w-2xl mx-auto rounded-3xl border border-[#d4a85350] bg-[#141008] overflow-hidden shadow-[0_0_50px_rgba(212,168,83,0.12)]"
     >
       <summary className="block text-center p-6 bg-gradient-to-b from-[#241a04] to-[#141008] list-none [&::-webkit-details-marker]:hidden select-none cursor-pointer">
-        <span className="flex justify-center -space-x-3 mb-4">
-          {ROSTOS.map((foto) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={foto} src={`/images/depoimentos/${foto}.webp`} alt="" width={52} height={52} loading="lazy" className="w-13 h-13 rounded-full ring-2 ring-[#d4a853]" />
-          ))}
+        <span className="block mb-5">
+          {/* Os rostos chegam do meio para as pontas; depois uma onda leve passa por eles */}
+          <span className="flex justify-center -space-x-2">
+            {ROSTOS.map((foto, i) => (
+              <motion.span
+                key={foto}
+                className="relative block"
+                initial={calmo ? false : { opacity: 0, scale: 0.2, x: (2 - i) * 48, y: 26 }}
+                whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+                viewport={{ once: true, margin: "-90px" }}
+                transition={{ delay: 0.25 + Math.abs(2 - i) * 0.2, type: "spring", stiffness: 160, damping: 14 }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/images/depoimentos/${foto}.webp`}
+                  alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="rosto w-16 h-16 max-w-none rounded-full object-cover"
+                  style={{ border: "2px solid #d4a853", animationDelay: `${2 + i * 0.25}s` }}
+                />
+              </motion.span>
+            ))}
+          </span>
         </span>
         <span className="block font-[family-name:var(--font-playfair)] text-xl md:text-2xl font-bold text-white leading-snug">
           “Foi a melhor explicação sobre arpejos no sete cordas.”

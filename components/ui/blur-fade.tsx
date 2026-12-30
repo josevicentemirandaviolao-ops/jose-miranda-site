@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
+import { motion, useInView, Variants } from "framer-motion";
 import { useRef, ReactNode } from "react";
 
 interface BlurFadeProps {
@@ -17,26 +17,25 @@ interface BlurFadeProps {
 export function BlurFade({
   children,
   className,
-  duration = 0.8,
+  duration = 0.9,
   delay = 0,
   yOffset = 36,
   xOffset = 0,
   inView = false,
   inViewMargin = "-80px",
-  blur = "8px",
+  blur = "0px",
 }: BlurFadeProps) {
   const ref = useRef(null);
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin as `${number}px` });
   const isVisible = !inView || inViewResult;
 
   const variants: Variants = {
-    hidden: { x: xOffset, y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { x: 0, y: 0, opacity: 1, filter: "blur(0px)" },
+    hidden: { x: xOffset, y: yOffset, opacity: 0, ...(blur !== "0px" && { filter: `blur(${blur})` }) },
+    visible: { x: 0, y: 0, opacity: 1, ...(blur !== "0px" && { filter: "blur(0px)" }) },
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
+    <motion.div
         ref={ref}
         initial="hidden"
         animate={isVisible ? "visible" : "hidden"}
@@ -45,7 +44,6 @@ export function BlurFade({
         className={className}
       >
         {children}
-      </motion.div>
-    </AnimatePresence>
+    </motion.div>
   );
 }
