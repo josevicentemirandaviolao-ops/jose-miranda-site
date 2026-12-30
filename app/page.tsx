@@ -9,7 +9,7 @@ import { VideoYoutube } from "@/components/video-youtube";
 import { enviar, linkHotmart, observarPagina, PosicaoCompra } from "@/lib/rastreamento";
 import { BotaoPreferenciasCookies } from "@/components/cookies";
 import { DepoimentosEscritos } from "@/components/depoimentos-escritos";
-import { AbrirDeslizando, FileteCorpo, FileteDourado } from "@/components/efeitos";
+import { AbrirDeslizando, Contar, Cresce, FileteCorpo, FileteDourado, GanhaFoco } from "@/components/efeitos";
 
 const CHECKOUT = "https://pay.hotmart.com/U88185022F?checkoutMode=10&hotfeature=51";
 const VSL_ID = "mgEPakRqe3k";
@@ -160,8 +160,8 @@ export default function LandingPage() {
           <BlurFade inView>
             <GoldLabel>O que trava a maioria</GoldLabel>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Você aprende baixaria atrás de baixaria.<br />
-              <span className="text-[#d4a853]">Mas a lógica por trás continua invisível.</span>
+              Você aprende baixaria atrás de baixaria.
+              <GanhaFoco className="text-[#d4a853]">Mas a lógica por trás continua invisível.</GanhaFoco>
             </h2>
             <p className="text-[#888880] text-lg mb-10">
               Baixaria é a frase que o violão faz nos graves, no choro, no samba e também em outros estilos. Dá pra decorar dezenas delas e mesmo assim não saber por que funcionam. Sem esse entendimento, cada música nova começa do zero.
@@ -176,7 +176,7 @@ export default function LandingPage() {
               "Olha uma tablatura nova e enxerga números, não enxerga o raciocínio",
               "Decora uma posição nova e esquece a anterior, porque nada se liga a nada",
             ].map((text, i) => (
-              <BlurFade key={i} delay={i * 0.07} inView className="h-full">
+              <BlurFade key={i} delay={i * 0.07} xOffset={i % 2 ? 70 : -70} yOffset={0} inView className="h-full">
                 <div className="bg-[#141414] border border-[#252525] rounded-xl p-4 flex gap-3 items-start h-full">
                   <span className="text-[#d4a85340] mt-0.5 shrink-0 font-light">•</span>
                   <span className="text-[#c0b8a8] text-sm leading-relaxed">{text}</span>
@@ -269,18 +269,18 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto text-center">
           <BlurFade inView>
             <h2 className="text-3xl md:text-4xl font-bold mb-8">Veja o curso por dentro</h2>
-            <figure className="mb-6">
+            <Cresce className="mb-6"><figure>
               <Image src="/images/curso-aula.webp" alt="Aula do curso: José com o violão, o diagrama do braço e a mão em detalhe" width={1280} height={720} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
               <div className="grid grid-cols-2 gap-3 mt-3">
                 <Image src="/images/curso-aula-2.webp" alt="Aula do curso com os graus do arpejo na partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
                 <Image src="/images/curso-aula-3.webp" alt="Aula do curso com a mão no braço em detalhe e a partitura" width={900} height={506} className="w-full h-auto rounded-xl ring-1 ring-[#d4a85330]" />
               </div>
               <figcaption className="text-xs text-[#888880] mt-2">Trechos das aulas em vídeo</figcaption>
-            </figure>
-            <figure className="max-w-[260px] mx-auto mb-10">
+            </figure></Cresce>
+            <Cresce className="max-w-[260px] mx-auto mb-10"><figure>
               <Image src="/images/curso-apostila.webp" alt="Página da apostila com partitura, tablatura e diagramas do braço" width={900} height={1490} className="w-full h-auto rounded-2xl ring-1 ring-[#d4a85330]" />
               <figcaption className="text-xs text-[#888880] mt-2">Uma página da apostila</figcaption>
-            </figure>
+            </figure></Cresce>
             <CtaButton posicao="conteudo" />
             <TrustBadges />
           </BlurFade>
@@ -298,7 +298,7 @@ export default function LandingPage() {
             </h2>
           </BlurFade>
           <div className="grid md:grid-cols-2 gap-6 items-stretch">
-            <BlurFade delay={0.1} inView className="h-full">
+            <BlurFade delay={0.1} xOffset={-70} yOffset={0} inView className="h-full">
               <div className="bg-[#0a1806] border border-[#1e3a12] rounded-2xl p-6 h-full">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-5 h-5 rounded-full bg-[#1e3a12] border border-[#2a5018] flex items-center justify-center">
@@ -321,7 +321,7 @@ export default function LandingPage() {
                 </ul>
               </div>
             </BlurFade>
-            <BlurFade delay={0.2} inView className="h-full">
+            <BlurFade delay={0.2} xOffset={70} yOffset={0} inView className="h-full">
               <div className="bg-[#160808] border border-[#3a1212] rounded-2xl p-6 h-full">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-5 h-5 rounded-full bg-[#3a1212] border border-[#4a1a1a] flex items-center justify-center">
@@ -433,7 +433,7 @@ export default function LandingPage() {
                 <span className="text-[#5aaa30] text-xs font-black leading-none">+</span>
               </div>
               <div className="text-center">
-                <p className="text-[#5aaa30] font-bold leading-tight tabular-nums">+500 alunos atendidos</p>
+                <p className="text-[#5aaa30] font-bold leading-tight tabular-nums">+<Contar ate={500} /> alunos atendidos</p>
                 <p className="text-[#888880] text-xs mt-1">Didática aprovada e resultado comprovado</p>
               </div>
             </div>

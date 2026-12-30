@@ -8,6 +8,7 @@ interface BlurFadeProps {
   duration?: number;
   delay?: number;
   yOffset?: number;
+  xOffset?: number;
   inView?: boolean;
   inViewMargin?: string;
   blur?: string;
@@ -16,11 +17,12 @@ interface BlurFadeProps {
 export function BlurFade({
   children,
   className,
-  duration = 0.5,
+  duration = 0.8,
   delay = 0,
-  yOffset = 8,
+  yOffset = 36,
+  xOffset = 0,
   inView = false,
-  inViewMargin = "-60px",
+  inViewMargin = "-80px",
   blur = "8px",
 }: BlurFadeProps) {
   const ref = useRef(null);
@@ -28,8 +30,8 @@ export function BlurFade({
   const isVisible = !inView || inViewResult;
 
   const variants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
+    hidden: { x: xOffset, y: yOffset, opacity: 0, filter: `blur(${blur})` },
+    visible: { x: 0, y: 0, opacity: 1, filter: "blur(0px)" },
   };
 
   return (

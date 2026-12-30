@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { ReactNode, useEffect, useRef } from "react";
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { CONTORNO } from "@/components/contorno";
 
 // Filete dourado que se abre do meio para os lados ao aparecer.
@@ -102,4 +102,49 @@ export function FileteCorpo() {
       <path d={CONTORNO} pathLength={1000} stroke="#fff3d0" strokeWidth={5} />
     </svg>
   );
+}
+
+// A frase começa embaçada e ganha foco conforme a pessoa desce.
+export function GanhaFoco({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const calmo = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.55"] });
+  const filter = useTransform(scrollYProgress, [0, 1], ["blur(9px)", "blur(0px)"]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
+  return (
+    <motion.span ref={ref} className={`block ${className}`} style={calmo ? undefined : { filter, opacity }}>
+      {children}
+    </motion.span>
+  );
+}
+
+// A imagem cresce junto com a rolagem.
+export function Cresce({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const calmo = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={calmo ? undefined : { scale }}>{children}</motion.div>
+    </div>
+  );
+}
+
+// O número conta de zero até o valor quando aparece.
+export function Contar({ ate }: { ate: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const visivel = useInView(ref, { once: true, margin: "-80px" });
+  const calmo = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !visivel || calmo) return;
+    const conta = animate(0, ate, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => { el.textContent = String(Math.round(v)); },
+    });
+    return () => conta.stop();
+  }, [visivel, calmo, ate]);
+  return <span ref={ref}>{ate}</span>;
 }
