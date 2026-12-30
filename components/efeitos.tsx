@@ -272,7 +272,7 @@ export function DiasGarantia({ dias }: { dias: number }) {
   useEffect(() => {
     if (calmo) return;
     if (!visivel) { setDia(0); return; }
-    const conta = animate(0, dias, { duration: 4, ease: "linear", onUpdate: (v) => setDia(Math.floor(v)) });
+    const conta = animate(0, dias, { duration: 3, ease: "linear", onUpdate: (v) => setDia(Math.floor(v)) });
     return () => conta.stop();
   }, [visivel, calmo, dias]);
   return (

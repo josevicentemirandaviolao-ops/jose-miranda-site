@@ -183,3 +183,8 @@ details[open] .reflexo::after,
   50% { transform: scale(1.05); box-shadow: 0 0 0 9px rgba(255, 0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .chama-play { animation: none; } }
+
+/* O presente sobe e desce bem de leve */
+.flutua { animation: flutua 5s ease-in-out infinite; }
+@keyframes flutua { 0%, 100% { translate: var(--tw-translate-x, 0) 0; } 50% { translate: var(--tw-translate-x, 0) -8px; } }
+@media (prefers-reduced-motion: reduce) { .flutua { animation: none; } }

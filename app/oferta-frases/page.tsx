@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Montserrat } from "next/font/google";
 import { CaixaHotmart } from "./caixa";
+import { VideoOferta } from "./video";
 
 // Oferta que aparece depois da compra do Arpejos (primeira etapa do funil da Hotmart).
 export const metadata: Metadata = {
@@ -65,49 +66,50 @@ function Filete() {
 
 export default function OfertaFrases() {
   return (
-    <main className="bg-[#0d0d0d] text-[#e8e0d0] min-h-screen">
+    <main className="bg-[#0d0d0d] text-[#e8e0d0] min-h-screen overflow-x-clip">
       <style>{EFEITOS}</style>
-      <div className="aviso-pulsa relative z-10 bg-[#c80f0f] px-4 py-6 text-center">
-        <p className="text-white font-black uppercase leading-[1.05] text-[34px] md:text-6xl tracking-tight">
+      {/* Primeira tela: cabe inteira no celular, e o vídeo fica com a altura que sobrar */}
+      <div className="flex flex-col h-[100svh] min-h-[540px] max-h-[960px]">
+      <div className="aviso-pulsa relative z-10 bg-[#c80f0f] px-4 py-3 md:py-5 text-center">
+        <p className="text-white font-black uppercase leading-[1.05] text-[clamp(24px,4.2svh,34px)] md:text-5xl tracking-tight">
           Não feche esta página agora!
         </p>
-        <p className="text-white text-sm md:text-lg font-semibold mt-3">
+        <p className="text-white text-[13px] md:text-lg leading-snug font-semibold mt-1.5 md:mt-2">
           Essa oferta só aparece uma vez. Se fechar a página, você perde o desconto.
         </p>
       </div>
 
-      <section className="px-4 pt-8 pb-6 text-center">
+      <section className="px-4 pt-3 pb-3 md:pt-5 text-center">
         <div className="max-w-2xl mx-auto">
-          <p className="text-[11px] tracking-[0.25em] uppercase text-[#d4a853] mb-4">
+          <p className="text-[10px] md:text-[11px] tracking-[0.2em] uppercase text-[#d4a853] mb-1.5 md:mb-3">
             Parabéns por esse investimento
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold leading-[1.12] text-white mb-4">
+          <h1 className="text-[clamp(20px,3.5svh,28px)] md:text-4xl font-bold leading-[1.12] text-white mb-1.5 md:mb-3">
             Você acabou de pegar o mapa. Agora aprenda a{" "}
-            <span className="text-[#d4a853]">fazer baixaria com ele.</span>
+            <span className="text-[#d4a853]">fazer baixarias com ele.</span>
           </h1>
-          <p className="text-[#e8e0d0] text-base md:text-lg font-semibold">
+          <p className="text-[#e8e0d0] text-sm md:text-lg font-semibold">
             Veja o vídeo até o fim antes de decidir.
           </p>
         </div>
       </section>
 
-      <section className="px-4 pb-10">
-        <div className="mx-auto w-full max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden bg-black ring-1 ring-[#d4a85340]"
+      <section className="relative flex-1 min-h-0 mb-3">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-full max-h-[560px] aspect-[9/16] rounded-2xl overflow-hidden bg-black ring-1 ring-[#d4a85340]"
           style={{ boxShadow: "0 0 60px rgba(212,168,83,0.12), 0 20px 60px rgba(0,0,0,0.6)" }}
         >
-          <iframe
-            src={`https://www.youtube.com/embed/${VIDEO}?autoplay=1&mute=1&playsinline=1&rel=0`}
-            title="Oferta: Frases dos Mestres"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="w-full h-full"
-          />
+          <VideoOferta id={VIDEO} titulo="Oferta: Frases dos Mestres" />
         </div>
       </section>
+      </div>
 
       {/* Caixa de compra da Hotmart: os botões de aceitar e recusar ficam dentro dela */}
-      <section id="comprar" className="px-4 pb-12 scroll-mt-4">
+      <section id="comprar" className="px-4 pt-6 pb-12 scroll-mt-4">
         <div className="max-w-xl mx-auto">
+          <p className="mb-4 text-center text-base text-[#c0b8a8] tabular-nums">
+            De <span className="line-through">R$ 997</span> por{" "}
+            <strong className="text-2xl font-black text-[#d4a853]">R$ 697</strong>, só agora
+          </p>
           <CaixaHotmart />
         </div>
       </section>
@@ -136,7 +138,7 @@ export default function OfertaFrases() {
               height={793}
               className="w-[120%] max-w-none -ml-[14%] h-auto [mask-image:linear-gradient(to_bottom,#000_55%,transparent_95%)]"
             />
-            <h3 className="relative uppercase leading-none -mt-16 md:-mt-28 mb-3" style={{ fontFamily: montserrat.style.fontFamily }}>
+            <h3 className="relative uppercase leading-none -mt-6 md:-mt-12 mb-3" style={{ fontFamily: montserrat.style.fontFamily }}>
               <span className="block text-2xl md:text-3xl font-semibold tracking-[0.3em] text-white mb-2">Frases dos</span>
               <span className="block text-6xl md:text-8xl font-extrabold tracking-tight text-[#d4a853]">Mestres</span>
             </h3>

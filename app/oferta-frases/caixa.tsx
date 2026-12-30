@@ -31,5 +31,5 @@ export function CaixaHotmart() {
     return () => script.removeEventListener("load", montar);
   }, []);
 
-  return <div id={ALVO} />;
+  return <div id={ALVO} className="[&_iframe]:!max-w-full" />;
 }
