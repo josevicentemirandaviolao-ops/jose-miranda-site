@@ -46,8 +46,8 @@ const SECOES = [
     id: "para_quem",
     label: "PARA QUEM É",
     campos: [
-      { key: "sim", label: "Bullets SIM (um por linha)", valor: "Já toca violão e quer entender a lógica por trás da linguagem do violão 7 cordas\nQuer evoluir em 6 meses o que levaria 1 a 2 anos tentando sozinho\nTem violão de 6 ou 7 cordas e está comprometido com a prática regular\nQuer improvisar nas baixarias com confiança", multiline: true },
-      { key: "nao", label: "Bullets NÃO (um por linha)", valor: "Nunca tocou violão — você precisa de conhecimento básico do instrumento\nQuer decorar padrões prontos — aqui você aprende a entender, não a memorizar\nBusca um hack rápido em 7 dias — a linguagem leva prática, garantida em 6 meses\nNão está disposto a dedicar 20 a 30 minutos por dia de estudo", multiline: true },
+      { key: "sim", label: "Bullets SIM (um por linha)", valor: "Já toca violão e quer entender a lógica por trás da linguagem do violão 6 e 7 cordas\nQuer um caminho organizado, em vez de ficar juntando pedaços sozinho\nTem violão de 6 ou 7 cordas e está comprometido com a prática regular\nQuer as ferramentas para entender as baixarias que sustentam o samba e o choro", multiline: true },
+      { key: "nao", label: "Bullets NÃO (um por linha)", valor: "Nunca tocou violão: você precisa de conhecimento básico do instrumento\nQuer decorar padrões prontos: aqui você aprende a entender, não a memorizar\nBusca um atalho de 7 dias, porque fundamento não se resolve em atalho\nNão está disposto a dedicar 20 a 30 minutos por dia de estudo", multiline: true },
     ],
   },
   {
@@ -94,7 +94,7 @@ const SECOES = [
       { key: "rotulo", label: "Rótulo", valor: "Acesso imediato · Preço de lançamento" },
       { key: "de", label: "Preço riscado (de)", valor: "de R$791" },
       { key: "por", label: "Preço principal (por)", valor: "R$397" },
-      { key: "parcelado", label: "Parcelamento", valor: "ou 12x de R$39,92" },
+      { key: "parcelado", label: "Parcelamento", valor: "ou 12x de R$41,06 no cartão" },
       { key: "cta", label: "Botão CTA", valor: "QUERO DOMINAR O VIOLÃO BRASILEIRO" },
     ],
   },
@@ -114,8 +114,8 @@ const SECOES = [
     label: "GARANTIA",
     campos: [
       { key: "rotulo", label: "Rótulo", valor: "Risco zero" },
-      { key: "titulo", label: "Título", valor: "Garantia de 30 dias ou seu dinheiro de volta" },
-      { key: "texto", label: "Texto", valor: "Se em 30 dias você não sentir que o curso valeu cada centavo, é só pedir o reembolso. Sem burocracia, sem perguntas. O risco é 100% nosso.", multiline: true },
+      { key: "titulo", label: "Título", valor: "Garantia de 15 dias ou seu dinheiro de volta" },
+      { key: "texto", label: "Texto", valor: "Se em 15 dias você não sentir que o curso valeu cada centavo, é só pedir o reembolso. Sem burocracia, sem perguntas. O risco é 100% nosso.", multiline: true },
       { key: "cta", label: "Botão final", valor: "QUERO COMEÇAR AGORA" },
     ],
   },
