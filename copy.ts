@@ -12,7 +12,7 @@ export const COPY = {
 
   // ── CAPA ───────────────────────────────────────────────────
   hero: {
-    rotulo: "Conservatório de Tatuí · 100 mil inscritos no YouTube",
+    rotulo: "Conservatório de Tatuí · +30 anos de música",
     titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
     subtitulo: "Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",

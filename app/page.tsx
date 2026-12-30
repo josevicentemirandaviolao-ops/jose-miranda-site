@@ -116,7 +116,7 @@ export default function LandingPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-3 md:mb-5">
-              Conservatório de Tatuí · 100 mil inscritos no YouTube
+              Conservatório de Tatuí · +30 anos de música
             </p>
             <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
               Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
@@ -259,6 +259,18 @@ export default function LandingPage() {
             ))}
           </div>
           <DepoimentosEscritos />
+          <BlurFade className="mt-12 text-center" inView>
+            <p className="flex items-center justify-center gap-3">
+              <svg viewBox="0 0 28 20" className="w-11 h-8 shrink-0" aria-hidden="true">
+                <rect width="28" height="20" rx="5" fill="#ff0000" />
+                <path d="M11 5.5v9l8-4.5z" fill="white" />
+              </svg>
+              <span className="text-5xl md:text-6xl font-black leading-none text-white whitespace-nowrap tabular-nums">
+                <Contar ate={100} /> mil
+              </span>
+            </p>
+            <p className="mt-3 text-base text-[#c0b8a8]">inscritos no canal do José no YouTube</p>
+          </BlurFade>
         </div>
       </section>
 
