@@ -188,3 +188,8 @@ details[open] .reflexo::after,
 .flutua { animation: flutua 5s ease-in-out infinite; }
 @keyframes flutua { 0%, 100% { translate: var(--tw-translate-x, 0) 0; } 50% { translate: var(--tw-translate-x, 0) -8px; } }
 @media (prefers-reduced-motion: reduce) { .flutua { animation: none; } }
+
+/* Sem a setinha do navegador nas perguntas e comentários: o "+" já indica que abre */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ""; }

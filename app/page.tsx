@@ -774,9 +774,11 @@ function FaqItem({ question, answer, delay = 0 }: { question: string; answer: st
         className="group bg-[#161616] border border-[#242424] rounded-2xl overflow-hidden cursor-pointer"
         style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)" }}
       >
-        <summary className="flex items-center justify-between p-5 font-semibold text-[#e8e0d0] list-none select-none">
-          {question}
-          <span className="text-[#d4a853] text-xl group-open:rotate-45 transition-transform duration-200 shrink-0 ml-3 font-light">+</span>
+        <summary className="block p-5 font-semibold text-[#e8e0d0] list-none select-none">
+          <span className="flex items-center gap-3">
+            <span className="flex-1 min-w-0 leading-snug">{question}</span>
+            <span className="shrink-0 text-[#d4a853] text-xl leading-none font-light group-open:rotate-45 transition-transform duration-200">+</span>
+          </span>
         </summary>
         <div className="px-5 pb-5 text-[#888880] text-sm leading-relaxed border-t border-[#1e1e1e] pt-4">
           {answer}
