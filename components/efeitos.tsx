@@ -42,7 +42,7 @@ export function AbrirDeslizando() {
   return null;
 }
 
-// Filete de luz no contorno do José. Faz a mesma conta do "cover" com 15% do topo,
+// Filete de luz no contorno do José. Faz a mesma conta do "cover" alinhada pelo topo,
 // para ficar exatamente em cima da foto. Sem script, não aparece.
 export function FileteCorpo() {
   const ref = useRef<SVGSVGElement>(null);
@@ -59,7 +59,7 @@ export function FileteCorpo() {
         width: `${largura}px`,
         height: `${altura}px`,
         left: `${(caixa.clientWidth - largura) * 0.5}px`,
-        top: `${(caixa.clientHeight - altura) * 0.15}px`,
+        top: "0px",
       });
     };
     const tamanho = new ResizeObserver(medir);

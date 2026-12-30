@@ -92,19 +92,19 @@ export default function LandingPage() {
             style={{ background: `radial-gradient(ellipse 55% 55% at 50% 36%, rgba(255,200,110,0.30), rgba(212,168,83,0.10) 55%, transparent 100%)` }}
           />
           {/* Foto e filete na mesma caixa, para se mexerem juntos */}
-          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-0 md:scale-100 max-md:[mask-image:linear-gradient(to_bottom,#000_65%,transparent_84%)]">
+          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-6 md:scale-100 max-md:[mask-image:linear-gradient(to_bottom,#000_65%,transparent_84%)]">
             <Image
               src="/images/ze-capa.webp"
               alt="José Miranda"
               fill
-              className="object-cover object-[center_15%]"
+              className="object-cover object-top"
               priority
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0800] via-transparent to-[#0a0800]" />
           <div className="absolute -bottom-px left-0 right-0 h-48 bg-gradient-to-t from-[#0a0800] from-[2px] to-transparent" />
           {/* Acima dos degradês, para o filete aparecer no corpo todo */}
-          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-0 md:scale-100 pointer-events-none">
+          <div className="absolute inset-0 translate-y-7 scale-[1.08] origin-top md:translate-y-6 md:scale-100 pointer-events-none">
             <FileteCorpo />
           </div>
         </div>
