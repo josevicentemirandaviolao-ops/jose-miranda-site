@@ -116,7 +116,7 @@ export default function LandingPage() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-[#d4a853] mb-3 md:mb-5">
-              Conservatório de Tatuí · +30 anos de ensino
+              Conservatório de Tatuí · +30 anos de violão
             </p>
             <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
               Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
