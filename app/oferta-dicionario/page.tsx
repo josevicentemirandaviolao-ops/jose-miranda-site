@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   title: "Um presente: Dominando os Acordes | José Miranda",
   description: "Um presente para o seu estudo de violão.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Um presente: Dominando os Acordes | José Miranda",
+    description: "Um presente para o seu estudo de violão.",
+    type: "website",
+    images: [{ url: "/images/og-arpejos.jpg", width: 1200, height: 630, alt: "José Miranda" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Um presente: Dominando os Acordes | José Miranda",
+    description: "Um presente para o seu estudo de violão.",
+    images: ["/images/og-arpejos.jpg"],
+  },
 };
 
 const VIDEO = "trw1594KDrs";

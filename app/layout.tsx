@@ -16,6 +16,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://arpejos.josemirandaviolao.com.br"),
   title: "Arpejos e Escalas 6 e 7 Cordas | José Miranda",
   description:
     "Mapeie os arpejos, escalas e cromatismos do violão brasileiro. Método do professor José Miranda, formado no Conservatório de Tatuí/SP.",
@@ -24,6 +25,23 @@ export const metadata: Metadata = {
     description:
       "Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda. +500 alunos. Garantia de 15 dias.",
     type: "website",
+    locale: "pt_BR",
+    siteName: "José Miranda",
+    images: [
+      {
+        url: "/images/og-arpejos.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Arpejos e Escalas 6 e 7 Cordas | José Miranda",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arpejos e Escalas 6 e 7 Cordas | José Miranda",
+    description:
+      "Aprenda a linguagem do violão 7 cordas e toque com maestria em qualquer roda. +500 alunos. Garantia de 15 dias.",
+    images: ["/images/og-arpejos.jpg"],
   },
 };
 

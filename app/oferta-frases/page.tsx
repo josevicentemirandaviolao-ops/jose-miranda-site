@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   title: "Oferta: Frases dos Mestres | José Miranda",
   description: "Oferta especial do Frases dos Mestres para quem acabou de comprar.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Oferta: Frases dos Mestres | José Miranda",
+    description: "Oferta especial do Frases dos Mestres para quem acabou de comprar.",
+    type: "website",
+    images: [{ url: "/images/og-arpejos.jpg", width: 1200, height: 630, alt: "José Miranda" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Oferta: Frases dos Mestres | José Miranda",
+    description: "Oferta especial do Frases dos Mestres para quem acabou de comprar.",
+    images: ["/images/og-arpejos.jpg"],
+  },
 };
 
 const VIDEO = "xvKHgT8QsWQ";
