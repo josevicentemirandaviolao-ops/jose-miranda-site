@@ -119,11 +119,11 @@ export default function LandingPage() {
               Conservatório de Tatuí · +30 anos de música
             </p>
             <h1 className="text-[28px] md:text-6xl font-bold leading-[1.1] md:leading-[1.05] text-white mb-3 md:mb-5">
-              Mapeie os arpejos, escalas{" "}<br className="hidden md:block" />e cromatismos do{" "}
-              <span className="text-[#d4a853] whitespace-nowrap">violão brasileiro</span>
+              Você decora a baixaria.{" "}<br className="hidden md:block" />Muda uma coisa, e{" "}
+              <span className="text-[#d4a853] whitespace-nowrap">se perde.</span>
             </h1>
             <p className="text-[#999] text-sm md:text-base leading-relaxed max-w-lg mx-auto order-2 mt-4 md:order-none md:mt-0 md:mb-10">
-              Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.
+              Aprenda os arpejos, escalas e cromatismos do violão brasileiro de 6 e 7 cordas e entenda cada baixaria, em qualquer tom.
             </p>
             <div className="order-1 md:order-none w-full">
               <CtaButton size="lg" posicao="topo" />

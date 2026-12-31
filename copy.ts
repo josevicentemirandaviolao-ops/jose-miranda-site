@@ -13,8 +13,8 @@ export const COPY = {
   // ── CAPA ───────────────────────────────────────────────────
   hero: {
     rotulo: "Conservatório de Tatuí · +30 anos de música",
-    titulo: "Mapeie os arpejos, escalas\ne cromatismos do violão brasileiro",
-    subtitulo: "Aprenda a linguagem do violão brasileiro de 6 e 7 cordas e entenda a lógica por trás de cada baixaria, em qualquer tom, sem depender de cifra.",
+    titulo: "Você decora a baixaria.\nMuda uma coisa, e se perde.",
+    subtitulo: "Aprenda os arpejos, escalas e cromatismos do violão brasileiro de 6 e 7 cordas e entenda cada baixaria, em qualquer tom.",
     cta: "QUERO DOMINAR O VIOLÃO BRASILEIRO",
     preco_avista: "R$397 à vista",
     preco_parcelado: "ou parcelado em até 12x",
