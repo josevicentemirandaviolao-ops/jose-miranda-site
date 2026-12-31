@@ -3,11 +3,23 @@
 // Vídeo da oferta: começa sozinho sem som (o navegador não deixa começar com som).
 // Um toque liga o som e volta o vídeo ao começo.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { acompanharVideo, observarPagina } from "@/lib/rastreamento";
 
 export function VideoOferta({ id, titulo }: { id: string; titulo: string }) {
   const quadro = useRef<HTMLIFrameElement>(null);
   const [comSom, setComSom] = useState(false);
+  const caminho = usePathname();
+  const nome = caminho.includes("dicionario") ? "oferta_dicionario" : caminho.includes("arpejos") ? "oferta_arpejos" : "oferta_frases";
+
+  // Medição das duas páginas de oferta: este vídeo é o que elas têm em comum.
+  useEffect(() => observarPagina(), []);
+
+  // O vídeo só conta depois do toque: antes disso ele toca sozinho, sem som.
+  useEffect(() => {
+    if (comSom && quadro.current) return acompanharVideo(quadro.current, nome);
+  }, [comSom, nome]);
 
   const comando = (func: string, args: unknown[] = []) =>
     quadro.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");

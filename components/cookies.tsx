@@ -98,14 +98,16 @@ export function AvisoCookies() {
   const escolha = useSyncExternalStore(assinar, lerEscolha, (): Estado => "servidor");
   const aberto = useSyncExternalStore(assinar, () => reaberto, () => false);
 
-  // A medição é só da página de vendas (as etiquetas do contêiner são dela).
-  const medir = caminho === "/";
+  // A medição é da página de vendas e das duas ofertas que vêm depois da compra.
+  const medir = ["/", "/oferta-frases", "/oferta-dicionario"].includes(caminho.replace(/(.)\/$/, "$1"));
 
   useEffect(() => {
     if (medir && escolha === "aceito") carregarTagManager();
   }, [medir, escolha]);
 
-  const naPagina = medir || caminho.startsWith("/privacidade");
+  // Nas ofertas o aviso não aparece, porque no celular cobria o botão do vídeo:
+  // lá só é medido quem já tocou em "OK" na página de vendas.
+  const naPagina = caminho === "/" || caminho.startsWith("/privacidade");
   if (!naPagina || escolha === "servidor" || (escolha !== "nenhuma" && !aberto)) return null;
 
   return (
