@@ -138,42 +138,12 @@ export function observarPagina() {
 
 /* ── Vídeos do YouTube ────────────────────────────────────── */
 
-type Player = {
-  getPlayerState?: () => number;
-  getCurrentTime: () => number;
-  getDuration: () => number;
-};
-
-declare global {
-  interface Window {
-    YT?: { Player: new (alvo: HTMLIFrameElement) => Player };
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
 const MARCOS_VIDEO = [10, 25, 50, 75, 95];
 const MARCOS_SEGUNDOS = [5, 15, 30, 45, 60, 90, 120, 180, 240, 300, 420, 600, 900, 1200, 1800];
 const TOCANDO = 1;
 
-let apiDoYoutube: Promise<void> | null = null;
-
-// A API do player só é baixada depois do primeiro toque num vídeo.
-function carregarApiDoYoutube() {
-  apiDoYoutube ??= new Promise<void>((pronta) => {
-    if (window.YT?.Player) return pronta();
-    window.onYouTubeIframeAPIReady = () => pronta();
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(script);
-  });
-  return apiDoYoutube;
-}
-
 /** Acompanha um iframe do YouTube (com enablejsapi=1). Devolve a função que para. */
 export function acompanharVideo(iframe: HTMLIFrameElement, video: NomeVideo) {
-  let relogio: number | undefined;
-  let parado = false;
-
   // Segundos realmente tocados (pular para a frente não conta) e ponto em que parou.
   let segundos = 0;
   let ultimaBatida: number | null = null;
@@ -199,38 +169,57 @@ export function acompanharVideo(iframe: HTMLIFrameElement, video: NomeVideo) {
   document.addEventListener("visibilitychange", aoMudarVisibilidade);
   window.addEventListener("pagehide", resumir);
 
-  carregarApiDoYoutube().then(() => {
-    if (parado || !window.YT) return;
-    const player = new window.YT.Player(iframe);
-    relogio = window.setInterval(() => {
-      if (player.getPlayerState?.() !== TOCANDO) {
-        ultimaBatida = null;
-        return;
+  // Lê o player pelas mensagens que o próprio iframe manda. Não usa a API do
+  // YouTube: o medidor de vídeo do GA4 cria um player no mesmo iframe e o nosso
+  // ficava sem resposta.
+  let estado = -1;
+  let respondeu = false;
+  function ouvir(mensagem: MessageEvent) {
+    if (mensagem.source !== iframe.contentWindow || typeof mensagem.data !== "string") return;
+    let info;
+    try {
+      info = JSON.parse(mensagem.data).info;
+    } catch {
+      return;
+    }
+    if (!info) return;
+    respondeu = true;
+    if (typeof info.playerState === "number") estado = info.playerState;
+    if (typeof info.currentTime === "number") posicao = info.currentTime;
+    if (typeof info.duration === "number") duracao = info.duration;
+  }
+  window.addEventListener("message", ouvir);
+
+  const relogio = window.setInterval(() => {
+    // Enquanto o iframe não responde, pede de novo para ele começar a avisar.
+    if (!respondeu) {
+      iframe.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: video, channel: "widget" }), "*");
+    }
+    if (estado !== TOCANDO) {
+      ultimaBatida = null;
+      return;
+    }
+    const agora = performance.now();
+    if (ultimaBatida !== null) segundos += Math.min(agora - ultimaBatida, 2000) / 1000;
+    ultimaBatida = agora;
+    enviarUmaVez(`inicio:${video}`, "video_inicio", { video });
+    for (const marco of MARCOS_SEGUNDOS) {
+      if (segundos >= marco) {
+        enviarUmaVez(`tempo:${video}:${marco}`, "video_tempo", { video, segundos: marco });
       }
-      const agora = performance.now();
-      if (ultimaBatida !== null) segundos += Math.min(agora - ultimaBatida, 2000) / 1000;
-      ultimaBatida = agora;
-      posicao = player.getCurrentTime();
-      duracao = player.getDuration();
-      enviarUmaVez(`inicio:${video}`, "video_inicio", { video });
-      for (const marco of MARCOS_SEGUNDOS) {
-        if (segundos >= marco) {
-          enviarUmaVez(`tempo:${video}:${marco}`, "video_tempo", { video, segundos: marco });
-        }
+    }
+    if (!duracao) return;
+    const assistido = (posicao / duracao) * 100;
+    for (const marco of MARCOS_VIDEO) {
+      if (assistido >= marco) {
+        enviarUmaVez(`progresso:${video}:${marco}`, "video_progresso", { video, porcentagem: marco });
       }
-      if (!duracao) return;
-      const assistido = (posicao / duracao) * 100;
-      for (const marco of MARCOS_VIDEO) {
-        if (assistido >= marco) {
-          enviarUmaVez(`progresso:${video}:${marco}`, "video_progresso", { video, porcentagem: marco });
-        }
-      }
-    }, 500);
-  });
+    }
+  }, 500);
 
   return () => {
-    parado = true;
     window.clearInterval(relogio);
+    window.removeEventListener("message", ouvir);
     document.removeEventListener("visibilitychange", aoMudarVisibilidade);
     window.removeEventListener("pagehide", resumir);
     resumir();
