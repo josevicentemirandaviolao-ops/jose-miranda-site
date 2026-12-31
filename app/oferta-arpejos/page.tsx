@@ -85,8 +85,8 @@ export default function OfertaArpejos() {
         <div className="max-w-xl mx-auto">
           <BlurFade inView>
             <p className="mb-4 text-center text-base text-[#c0b8a8] tabular-nums">
-              De <span className="line-through">R$ 347</span> por{" "}
-              <strong className="text-2xl font-black text-[#d4a853]">R$ 173,50</strong>, só agora
+              De <span className="line-through">R$ 397</span> por{" "}
+              <strong className="text-2xl font-black text-[#d4a853]">R$ 167</strong>, ou 12x de R$ 17,27, só agora
             </p>
           </BlurFade>
           <CaixaHotmart />
@@ -162,8 +162,9 @@ export default function OfertaArpejos() {
             style={{ boxShadow: "0 0 80px rgba(212,168,83,0.08), 0 20px 60px rgba(0,0,0,0.5)" }}
           >
             <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#d4a853] mb-6">50% de desconto, só agora</p>
-            <p className="text-[#555550] text-sm mb-2 line-through tabular-nums">de R$ 347</p>
-            <p className="text-6xl font-black text-[#d4a853] tracking-tight tabular-nums mb-8">R$ 173,50</p>
+            <p className="text-[#555550] text-sm mb-2 line-through tabular-nums">de R$ 397</p>
+            <p className="text-6xl font-black text-[#d4a853] tracking-tight tabular-nums mb-2">R$ 167</p>
+            <p className="text-[#c0b8a8] text-base tabular-nums mb-8">ou 12x de R$ 17,27</p>
             <a href="#comprar" className="btn-cta block w-full max-w-md mx-auto px-6 py-5 text-lg">
               SIM, QUERO ESSA OFERTA AGORA
             </a>
