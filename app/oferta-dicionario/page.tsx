@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { CaixaHotmart } from "../oferta-frases/caixa";
 import { Capa } from "./capa";
-import Image from "next/image";
+import { Presente } from "./presente";
 import { VideoOferta } from "../oferta-frases/video";
 
 // Oferta do funil da Hotmart: segunda oferta de quem comprou Arpejos e primeira de quem comprou Técnica.
@@ -33,16 +33,8 @@ export default function OfertaDicionario() {
     >
       {/* Primeira tela: cabe inteira no celular, e o vídeo fica com a altura que sobrar */}
       <div className="flex flex-col h-[100svh] min-h-[540px] max-h-[960px]">
-      <header className="px-5 pt-2 pb-3 text-center" style={{ background: "radial-gradient(90% 55% at 50% 30%, #33151a 0%, #1c0a0d 100%)" }}>
-        {/* As bordas da foto somem no fundo da página */}
-        <Image
-          src="/images/presente.webp"
-          alt="Caixa de presente com laço dourado, se abrindo"
-          width={1024}
-          height={1024}
-          preload
-          className="flutua mx-auto mb-1 h-[clamp(130px,25svh,300px)] w-auto aspect-[6/5] object-cover object-[50%_70%] [mask-image:radial-gradient(closest-side,#000_84%,transparent_100%)]"
-        />
+      <header className="overflow-x-clip px-5 pt-2 pb-3 text-center" style={{ background: "radial-gradient(90% 55% at 50% 30%, #33151a 0%, #1c0a0d 100%)" }}>
+        <Presente className="mx-auto mb-1 h-[clamp(130px,25svh,300px)]" />
         <h1 className="mx-auto max-w-xl text-[clamp(22px,3.8svh,32px)] md:text-4xl font-bold leading-[1.15]">
           Antes de ir, quero te entregar <span className="text-[var(--destaque)]">um presente.</span>
         </h1>

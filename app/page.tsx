@@ -139,14 +139,13 @@ export default function LandingPage() {
       <section id="vsl" className="py-10 lg:py-20 px-4">
         <div className="max-w-3xl mx-auto">
           <BlurFade className="text-center mb-10" inView>
-            <GoldLabel>Assista antes de decidir</GoldLabel>
             <h2 className="text-2xl md:text-3xl font-bold text-[#e8e0d0]">Veja como o método funciona</h2>
           </BlurFade>
           <BlurFade delay={0.1} inView>
             <div className="relative rounded-2xl overflow-hidden aspect-video shadow-2xl ring-1 ring-[#d4a85325]"
               style={{ boxShadow: "0 0 60px rgba(212, 168, 83, 0.08), 0 20px 60px rgba(0,0,0,0.6)" }}
             >
-              <VideoYoutube id={VSL_ID} titulo="Vídeo de vendas" video="vendas" />
+              <VideoYoutube id={VSL_ID} titulo="Vídeo de vendas" video="vendas" chamada="Assista antes de decidir" />
             </div>
           </BlurFade>
         </div>
@@ -481,7 +480,7 @@ export default function LandingPage() {
             {[
               { title: "Entender a lógica por trás dos arpejos e escalas", desc: "Não só decorar desenhos. Você vai construir qualquer arpejo partindo da teoria, em qualquer tom." },
               { title: "Dominar cromatismos e bordaduras", desc: "O detalhe que dá sotaque brasileiro à sua condução no choro e no samba." },
-              { title: "Tocar baixarias com confiança", desc: "O que separa o amador do profissional no violão brasileiro. Você vai fazer isso fluir naturalmente." },
+              { title: "Reconhecer a lógica de qualquer baixaria", desc: "Ouvir uma baixaria e entender de onde ela vem, em vez de só copiar de ouvido." },
               { title: "Levar a baixaria para qualquer tom", desc: "Entendendo a construção, a frase que você aprendeu num tom passa a servir em todos os outros." },
             ].map((item, i) => (
               <BlurFade key={i} delay={i * 0.1} inView>

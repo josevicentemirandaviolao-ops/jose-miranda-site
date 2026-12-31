@@ -125,7 +125,7 @@ export const COPY = {
     itens: [
       { titulo: "Entender a lógica por trás dos arpejos e escalas", desc: "Não só decorar desenhos. Você vai construir qualquer arpejo partindo da teoria, em qualquer tom." },
       { titulo: "Dominar cromatismos e bordaduras", desc: "O detalhe que dá sotaque brasileiro à sua condução no choro e no samba." },
-      { titulo: "Tocar baixarias com confiança", desc: "O que separa o amador do profissional no violão brasileiro. Você vai fazer isso fluir naturalmente." },
+      { titulo: "Reconhecer a lógica de qualquer baixaria", desc: "Ouvir uma baixaria e entender de onde ela vem, em vez de só copiar de ouvido." },
       { titulo: "Levar a baixaria para qualquer tom", desc: "Entendendo a construção, a frase que você aprendeu num tom passa a servir em todos os outros." },
     ],
   },

@@ -27,9 +27,13 @@ export function DepoimentosEscritos() {
       onToggle={(e) => {
         const abriu = e.currentTarget.open;
         setAberto(abriu);
-        if (abriu) enviar("depoimentos_abertos", { quantidade: depoimentos.length });
+        if (!abriu) return;
+        enviar("depoimentos_abertos", { quantidade: depoimentos.length });
+        // o bloco vai para o topo da tela, para ficar claro que algo abriu
+        const caixa = e.currentTarget;
+        setTimeout(() => caixa.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" }), 80);
       }}
-      className="group mt-6 max-w-2xl mx-auto rounded-3xl border border-[#d4a85350] bg-[#141008] overflow-hidden shadow-[0_0_50px_rgba(212,168,83,0.12)]"
+      className="group scroll-mt-3 mt-6 max-w-2xl mx-auto rounded-3xl border border-[#d4a85350] bg-[#141008] overflow-hidden shadow-[0_0_50px_rgba(212,168,83,0.12)]"
     >
       <summary className="block text-center p-6 bg-gradient-to-b from-[#241a04] to-[#141008] list-none [&::-webkit-details-marker]:hidden select-none cursor-pointer">
         <span className="block mb-5">
@@ -69,7 +73,12 @@ export function DepoimentosEscritos() {
         </span>
       </summary>
       {aberto && (
-        <div className="px-3 pb-5">
+        <motion.div
+          className="px-3 pb-5"
+          initial={calmo ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+        >
           <div className="h-px mx-6 mb-4 bg-gradient-to-r from-transparent via-[#d4a85350] to-transparent" />
           <ul className="space-y-3">
             {depoimentos.filter((d) => d.foto !== "B01").map((d, i) => (
@@ -78,7 +87,7 @@ export function DepoimentosEscritos() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: Math.min(i, 4) * 0.08 }}
+                transition={{ duration: 0.7, delay: 0.2 + Math.min(i, 4) * 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-[#1b1608] border border-[#d4a85320] rounded-2xl p-4"
               >
                 <div className="flex items-center gap-3 mb-2">
@@ -97,7 +106,7 @@ export function DepoimentosEscritos() {
           >
             Fechar comentários ▴
           </button>
-        </div>
+        </motion.div>
       )}
     </details>
   );

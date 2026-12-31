@@ -26,7 +26,9 @@ export function AbrirDeslizando() {
     function deslizar(d: HTMLDetailsElement, de: number, ate: number, fim?: () => void) {
       d.getAnimations().forEach((a) => a.cancel());
       d.style.overflow = "hidden";
-      const a = d.animate({ height: [`${de}px`, `${ate}px`] }, { duration: 450, easing: "ease" });
+      // quanto mais coisa abre, mais devagar, para não parecer um salto
+      const duracao = ate > de ? Math.min(900, Math.max(450, (ate - de) * 0.6)) : 450;
+      const a = d.animate({ height: [`${de}px`, `${ate}px`] }, { duration: duracao, easing: "ease" });
       a.onfinish = () => { d.style.overflow = ""; fim?.(); };
     }
     function aoClicar(ev: MouseEvent) {

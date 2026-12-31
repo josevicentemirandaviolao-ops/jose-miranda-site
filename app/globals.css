@@ -184,10 +184,51 @@ details[open] .reflexo::after,
 }
 @media (prefers-reduced-motion: reduce) { .chama-play { animation: none; } }
 
-/* O presente sobe e desce bem de leve */
-.flutua { animation: flutua 5s ease-in-out infinite; }
-@keyframes flutua { 0%, 100% { translate: var(--tw-translate-x, 0) 0; } 50% { translate: var(--tw-translate-x, 0) -8px; } }
-@media (prefers-reduced-motion: reduce) { .flutua { animation: none; } }
+/* O presente: fechado, a tampa treme e abre uma vez, a luz escapa em raios e depois tudo pulsa.
+   Tempos em segundos: 0,5 treme; 1 abre; 2,5 aberta; 3,2 começa a pulsar. */
+.presente { container-type: inline-size; }
+.presente .tampa { transform-origin: 16% 47.6%; transform: translateX(0.8%) rotate(7deg); }
+.presente .acesa, .presente .raios, .presente .clarao, .presente .faisca { opacity: 0; }
+/* a luz nasce na fresta da caixa */
+.presente .raios { position: absolute; left: -24%; top: -14%; width: 150%; aspect-ratio: 1; mix-blend-mode: screen; filter: blur(3px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.55) 40%, transparent 92%); mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.55) 40%, transparent 92%); }
+.presente .clarao { position: absolute; left: 12%; top: 38%; width: 78%; height: 46%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,244,208,.95), rgba(255,196,96,.4) 45%, transparent); }
+.presente .faisca { position: absolute; left: 51%; top: 60%; border-radius: 50%; background: #ffe9b0; box-shadow: 0 0 8px 2px rgba(255,206,110,.8); }
+
+.presente.abrindo { animation: pulsa-presente 3.2s ease-in-out 3.2s infinite; }
+.presente.abrindo .tampa { animation: abre-tampa 2.6s 0.2s both; }
+.presente.abrindo .acesa { animation: acende 1.5s ease-in 0.7s both; }
+.presente.abrindo .raios { animation: raios 2.8s ease-out 0.8s both, raios-calmos 3.2s ease-in-out 3.6s infinite; }
+.presente.abrindo .raios-fora { animation: raios-fora 2.6s ease-out 1s both; }
+.presente.abrindo .clarao { animation: clarao 2.4s ease-out 0.7s both, clarao-calmo 3.2s ease-in-out 3.2s infinite; }
+.presente.abrindo .faisca { animation: faisca 1.7s cubic-bezier(.2,.7,.3,1) both; }
+
+@keyframes abre-tampa {
+  0%, 12% { transform: translateX(.8%) rotate(7deg); }
+  16% { transform: translateX(.8%) rotate(5.9deg); }
+  20% { transform: translateX(.8%) rotate(7.5deg); }
+  24% { transform: translateX(.8%) rotate(5.6deg); }
+  28% { transform: translateX(.8%) rotate(7.3deg); }
+  33% { transform: translateX(.8%) rotate(7deg); animation-timing-function: cubic-bezier(.55,0,.25,1); }
+  76% { transform: translateX(0) rotate(-2deg); animation-timing-function: ease-in-out; }
+  89% { transform: translateX(0) rotate(.6deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+@keyframes acende { 0% { opacity: 0; } 25% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes raios { 0% { opacity: 0; scale: .2; rotate: -14deg; } 30% { opacity: .9; } 62% { opacity: .85; scale: 1; } 100% { opacity: .22; scale: .92; rotate: 6deg; } }
+@keyframes raios-calmos { 0%, 100% { opacity: .22; scale: .92; rotate: 6deg; } 50% { opacity: .42; scale: 1; rotate: 2deg; } }
+@keyframes raios-fora { 0% { opacity: 0; scale: .25; rotate: 10deg; } 38% { opacity: .5; } 100% { opacity: 0; scale: 1.12; rotate: -6deg; } }
+@keyframes clarao { 0% { opacity: 0; scale: .2; } 14% { opacity: .55; scale: .45; } 24% { opacity: .3; } 55% { opacity: 1; scale: 1.15; } 100% { opacity: .16; scale: 1; } }
+@keyframes clarao-calmo { 0%, 100% { opacity: .16; scale: 1; } 50% { opacity: .4; scale: 1.08; } }
+@keyframes faisca { 0% { opacity: 0; translate: 0 0; scale: .4; } 25% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: var(--x) var(--y); scale: .5; } }
+@keyframes pulsa-presente { 0%, 100% { translate: 0 0; scale: 1; filter: brightness(1); } 50% { translate: 0 -6px; scale: 1.045; filter: brightness(1.14); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .presente.abrindo, .presente.abrindo * { animation: none !important; }
+  .presente .tampa { transform: none; }
+  .presente .acesa { opacity: 1; }
+}
 
 /* Sem a setinha do navegador nas perguntas e comentários: o "+" já indica que abre */
 summary { list-style: none; }
