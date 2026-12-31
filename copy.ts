@@ -95,7 +95,7 @@ export const COPY = {
     itens: [
       {
         num: "01",
-        titulo: "Mais de 120 vídeos em alta qualidade",
+        titulo: "Mais de 130 vídeos em alta qualidade",
         desc: "Cada arpejo, escala, cromatismo e bordadura analisado em todos os tons e qualidades, para violão de 6 e 7 cordas. Dicas de um professor com +20 anos de ensino. Não só teoria, como aplicar na prática.",
       },
       {
