@@ -98,8 +98,8 @@ export function AvisoCookies() {
   const escolha = useSyncExternalStore(assinar, lerEscolha, (): Estado => "servidor");
   const aberto = useSyncExternalStore(assinar, () => reaberto, () => false);
 
-  // A medição é da página de vendas e das duas ofertas que vêm depois da compra.
-  const medir = ["/", "/oferta-frases", "/oferta-dicionario"].includes(caminho.replace(/(.)\/$/, "$1"));
+  // A medição é da página de vendas e das ofertas que vêm depois da compra.
+  const medir = ["/", "/oferta-frases", "/oferta-dicionario", "/oferta-arpejos"].includes(caminho.replace(/(.)\/$/, "$1"));
 
   useEffect(() => {
     if (medir && escolha === "aceito") carregarTagManager();
