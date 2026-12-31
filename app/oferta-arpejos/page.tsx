@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const VIDEO = "0URLAgyWxqY";
+const VIDEO = "f0WfxrUbI6M";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "800"] });
 
